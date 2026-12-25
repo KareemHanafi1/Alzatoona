@@ -142,14 +142,14 @@
       <h3 style="font-size:16px;margin-bottom:10px;">مراجعة الإجابات النموذجية وشرحها</h3>
       <div id="reviewList"></div>
       <div style="text-align:center;font-size:13px;color:#475569;margin-top:12px;font-weight:700;">
-        مع أطيب التمنيات بالتفوق والنجاح — مستر : كريم حنفي ❤️
+        مع أطيب التمنيات بالتفوق والنجاح — مستر : كريم حنفي
       </div>
     </div>
   </div>
 
   <div class="admin-toggle no-print"><button class="admin-link" onclick="openAdminModal()">⚙️ إدارة الواجب</button></div>
 
-  <div id="adminPanel" class="card no-print">
+  <div id="adminPanel" class="card no-print hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
       <h2 style="font-size:18px;">لوحة تحكم المعلم</h2>
       <button class="btn btn-secondary btn-sm" onclick="closeAdmin()">إغلاق ✖</button>
@@ -192,7 +192,7 @@ const DEFAULT_CONFIG = {
   "lesson1": "الباب الثالث: الاتزان الكيميائي",
   "lesson2": "حاصل الإذابة (Ksp) — 45 سؤالاً",
   "minutes": 0,
-  "sheetUrl": "https://script.google.com/macros/s/AKfycbwrv0wPbJum1TClrWStE3lpsUrRWJchFjMe1ho5BMGL8qzTUlUBBtWu19AQJe7qoAQ6/exec",
+  "sheetUrl": "https://script.google.com/macros/s/AKfycbwlvtNutfYcHG0ZcwLk7jDtN8MYMKLDX4ESIF_fOhJj1LhqrtZv04jufmDlWcfY2Iun/exec",
   "logo": "",
   "questions": [
     {
@@ -701,6 +701,7 @@ function applyConfigUI() {
   document.getElementById("hdrTitle").textContent = config.title;
   document.getElementById("hdrSub").textContent = config.lesson1 + " — " + config.lesson2;
   document.getElementById("lockedMsg").classList.toggle("hidden", localStorage.getItem("zatoon_ksp45_locked") !== "1");
+  document.getElementById("adminPanel").classList.add("hidden");
 }
 
 function shuffle(arr) {
@@ -742,7 +743,7 @@ function updateTimerText(sec) {
   document.getElementById("timerText").textContent = `⏱️ ${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
 }
 function selectOpt(el) { el.parentElement.querySelectorAll(".option").forEach(o => o.classList.remove("selected")); el.classList.add("selected"); }
-function getGrade(p) { return p >= 90 ? "ممتاز 🌟" : p >= 80 ? "جيد جداً 👍" : p >= 65 ? "جيد" : p >= 50 ? "مقبول" : "يحتاج مراجعة"; }
+function getGrade(p) { return p >= 90 ? "ممتاز" : p >= 80 ? "جيد جداً" : p >= 65 ? "جيد" : p >= 50 ? "مقبول" : "يحتاج مراجعة"; }
 function formatDuration(s) { return s < 60 ? `${s} ثانية` : `${Math.floor(s/60)} دقيقة${s%60 ? ` و ${s%60} ثانية` : ""}`; }
 function formatWaNumber(num) {
   let d = String(num).replace(/\D/g, "");
@@ -752,21 +753,24 @@ function formatWaNumber(num) {
 }
 
 function buildParentMessage(r) {
-  return `السلام عليكم ورحمة الله وبركاته
-ولي أمر الطالب/ة: *${r.name}* 🌹
-تحية طيبة من منصة *الزتونة في الكيمياء* 🧪
-
-${config.lesson1}
-${config.lesson2}
-
-نتيجة الطالب في *(${config.title})*:
-🎯 *الدرجة:* ${r.score} من ${r.total}
-📈 *النسبة:* ${r.pct}%
-🏅 *التقدير:* ${r.grade}
-⏱️ *الزمن:* ${r.duration}
-
-مع أطيب التمنيات بالتفوق والنجاح ✨
-مستر : كريم حنفي ❤️`;
+  const star = "\u2B50";
+  const line = "━━━━━━━━━━━━━━";
+  return [
+    "السلام عليكم ورحمة الله وبركاته",
+    `ولي أمر الطالب/ة: *${r.name}*`,
+    `تحية طيبة من منصة *الزتونة في الكيمياء*`,
+    line,
+    `*${config.title}*`,
+    `${config.lesson1} | ${config.lesson2}`,
+    line,
+    `• *الدرجة:* ${r.score} من ${r.total}`,
+    `• *النسبة:* ${r.pct}%`,
+    `• *التقدير:* ${r.grade}`,
+    `• *الزمن:* ${r.duration}`,
+    line,
+    `مع أطيب التمنيات بالتفوق والنجاح ${star}`,
+    `*مستر : كريم حنفي*`
+  ].join("\n");
 }
 
 function submitQuiz() {
@@ -783,7 +787,7 @@ function submitQuiz() {
         <div style="font-weight:700;margin-bottom:4px;">${q.text}</div>
         <div style="font-size:13px;">إجابتك: ${sel >= 0 ? q.shuffledOpts[sel].text : "لم تتم الإجابة"} ${ok ? "✅" : "❌"}</div>
         ${!ok ? `<div style="font-size:13px;color:#15803d;font-weight:700;">الإجابة الصحيحة: ${q.shuffledOpts.find(o => o.isCorrect).text}</div>` : ""}
-        ${q.explain ? `<div class="explain-box">💡 <b>الشرح:</b> ${q.explain}</div>` : ""}
+        ${q.explain ? `<div class="explain-box"><b>الشرح:</b> ${q.explain}</div>` : ""}
       </div>`;
   }).join("");
 
@@ -829,7 +833,7 @@ function downloadCertificatePNG() {
   ctx.fillStyle = "#f0fdfa"; ctx.fillRect(0, 0, c.width, c.height);
   ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 14; ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
   ctx.fillStyle = "#0f172a"; ctx.textAlign = "center";
-  ctx.font = "bold 36px Tahoma, Arial"; ctx.fillText("الزتونة في الكيمياء 🧪", c.width / 2, 100);
+  ctx.font = "bold 36px Tahoma, Arial"; ctx.fillText("الزتونة في الكيمياء", c.width / 2, 100);
   ctx.fillStyle = "#0f766e"; ctx.font = "bold 28px Tahoma, Arial"; ctx.fillText(`${config.title}`, c.width / 2, 160);
   ctx.fillStyle = "#1e293b"; ctx.font = "bold 34px Tahoma, Arial"; ctx.fillText(`الطالب/ة: ${r.name}`, c.width / 2, 240);
   ctx.fillStyle = "#0f766e"; ctx.font = "bold 56px Tahoma, Arial"; ctx.fillText(`${r.score} من ${r.total}  (${r.pct}%)`, c.width / 2, 330);
@@ -858,7 +862,7 @@ function switchTab(id, btn) {
 function renderAdminResults() {
   const body = document.getElementById("resultsBody");
   if (!results.length) { body.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);">لا توجد نتائج مسجلة محلياً.</td></tr>`; return; }
-  body.innerHTML = results.map(r => `<tr><td><b>${r.name}</b><br><span style="font-size:11px;color:#64748b;">${r.parentPhone}</span></td><td>${r.score}/${r.total} (${r.pct}%)</td><td>${r.duration}</td><td><a class="btn btn-success btn-sm" target="_blank" href="${r.waUrl}">📲 واتساب</a></td></tr>`).join("");
+  body.innerHTML = results.map(r => `<tr><td><b>${r.name}</b><br><span style="font-size:11px;color:#64748b;">${r.parentPhone}</span></td><td>${r.score}/${r.total} (${r.pct}%)</td><td>${r.duration}</td><td><a class="btn btn-success btn-sm" target="_blank" href="${r.waUrl}">واتساب</a></td></tr>`).join("");
 }
 function unlockDevice() { localStorage.removeItem("zatoon_ksp45_locked"); applyConfigUI(); alert("تم فك القفل!"); }
 function clearResults() { if (!confirm("مسح جميع النتائج المحلية؟")) return; results = []; localStorage.setItem("zatoon_ksp45_res", "[]"); renderAdminResults(); }
@@ -869,9 +873,10 @@ function saveSettings() {
   config.lesson2 = document.getElementById("cfgLesson2").value.trim();
   config.minutes = Number(document.getElementById("cfgMinutes").value) || 0;
   localStorage.setItem("zatoon_ksp45_cfg", JSON.stringify(config));
-  applyConfigUI(); alert("تم حفظ الإعدادات!");
+  alert("تم حفظ الإعدادات!");
 }
 function exportStandaloneHTML() {
+  document.getElementById("adminPanel").classList.add("hidden");
   const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
     /const DEFAULT_CONFIG = [\s\S]*?\n\};/,
     "const DEFAULT_CONFIG = " + JSON.stringify(config, null, 2) + ";"
