@@ -3,15 +3,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>واجب كيمياء — حاصل الإذابة (45 سؤال) | الزتونة في الكيمياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
       --primary: #0f766e; --primary-dark: #115e59; --primary-light: #ccfbf1;
       --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
       --border: #e2e8f0; --danger: #dc2626;
+      --font-ar: "Cairo", "IBM Plex Sans Arabic", sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; line-height: 1.65; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-ar); }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
     .container { max-width: 780px; margin: 0 auto; }
     .top-nav { margin-bottom: 10px; }
     .back-link { color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 700; }
@@ -67,15 +71,34 @@
     }
     .option.selected { border-color: var(--primary); background: #ccfbf1; font-weight: 700; }
     .option input { accent-color: var(--primary); transform: scale(1.15); }
+
+    /* تقرير مودرن متناسق مع هوية المنصة (فاتح + زمردي) */
     .score-box {
-      background: linear-gradient(160deg, #0b2528 0%, #0f172a 100%);
-      border: 1px solid rgba(45, 212, 191, 0.32);
-      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
       padding: 22px;
-      margin-bottom: 16px;
-      color: #f0fdfa;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       text-align: right;
+    }
+    .score-box::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0f766e, #10b981);
+    }
+    .report-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
     }
     .report-kicker {
       display: inline-flex;
@@ -83,49 +106,46 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 800;
-      color: #5eead4;
-      background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(94, 234, 212, 0.25);
+      color: var(--primary);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
     }
-    .report-hero {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    .score-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.3px;
     }
-    .score-num { font-size: 36px; font-weight: 900; color: #2dd4bf; line-height: 1.1; }
     .report-rows { display: flex; flex-direction: column; gap: 8px; }
     .report-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
+      gap: 14px;
+      padding: 11px 14px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       font-size: 14px;
     }
-    .report-row span:first-child { color: #94a3b8; font-weight: 700; }
-    .report-row span:last-child { color: #ffffff; font-weight: 800; }
+    .report-row span:first-child { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+    .report-row span:last-child { color: var(--text); font-weight: 800; text-align: left; }
+
     .review-item { padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; page-break-inside: avoid; }
     .review-item.ok { background: #f0fdf4; border-color: #bbf7d0; }
     .review-item.bad { background: #fef2f2; border-color: #fecaca; }
     .explain-box { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #eff6ff; border-right: 4px solid #2563eb; color: #1e3a8a; font-size: 13px; }
-    .chem { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    .chem { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif; font-weight: 600; }
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .err-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; font-weight: 700; }
     .sync-status { font-size: 13px; font-weight: 700; text-align: center; padding: 8px; border-radius: 8px; margin-bottom: 12px; background: #ecfdf5; color: #065f46; }
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; padding: 0; }
-      .score-box { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .score-box { box-shadow: none; }
     }
   </style>
 </head>
@@ -167,9 +187,8 @@
 
     <div id="pdfReportArea">
       <div class="score-box">
-        <div class="report-kicker">الزتونة في الكيمياء • تقرير الأداء</div>
-        <div class="report-hero">
-          <span style="font-size:14px;color:#cbd5e1;font-weight:700;">النتيجة النهائية</span>
+        <div class="report-top">
+          <div class="report-kicker">الزتونة في الكيمياء • تقرير الأداء</div>
           <div class="score-num" id="resScore">0 / 45</div>
         </div>
         <div class="report-rows">
@@ -355,12 +374,12 @@ function downloadCertificatePNG() {
   const r = lastStudentResult, c = document.getElementById("certCanvas"), ctx = c.getContext("2d");
   ctx.fillStyle = "#f0fdfa"; ctx.fillRect(0, 0, c.width, c.height);
   ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 14; ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
-  ctx.fillStyle = "#0f172a"; ctx.textAlign = "center"; ctx.font = "bold 36px Tahoma"; ctx.fillText("الزتونة في الكيمياء", 450, 100);
-  ctx.fillStyle = "#0f766e"; ctx.font = "bold 28px Tahoma"; ctx.fillText(config.title, 450, 160);
-  ctx.fillStyle = "#1e293b"; ctx.font = "bold 34px Tahoma"; ctx.fillText(`الطالب/ة: ${r.studentName}`, 450, 240);
-  ctx.fillStyle = "#0f766e"; ctx.font = "bold 56px Tahoma"; ctx.fillText(`${r.score} من ${r.total} (${r.percent}%)`, 450, 330);
-  ctx.fillStyle = "#334155"; ctx.font = "bold 26px Tahoma"; ctx.fillText(`التقدير: ${r.grade} | الزمن: ${r.duration}`, 450, 410);
-  ctx.fillStyle = "#475569"; ctx.font = "22px Tahoma"; ctx.fillText("مع أطيب التمنيات بالتفوق والنجاح — أ/ كريم نصر حنفي", 450, 500);
+  ctx.fillStyle = "#0f172a"; ctx.textAlign = "center"; ctx.font = "bold 36px Cairo, Tahoma"; ctx.fillText("الزتونة في الكيمياء", 450, 100);
+  ctx.fillStyle = "#0f766e"; ctx.font = "bold 28px Cairo, Tahoma"; ctx.fillText(config.title, 450, 160);
+  ctx.fillStyle = "#1e293b"; ctx.font = "bold 34px Cairo, Tahoma"; ctx.fillText(`الطالب/ة: ${r.studentName}`, 450, 240);
+  ctx.fillStyle = "#0f766e"; ctx.font = "bold 56px Cairo, Tahoma"; ctx.fillText(`${r.score} من ${r.total} (${r.percent}%)`, 450, 330);
+  ctx.fillStyle = "#334155"; ctx.font = "bold 26px Cairo, Tahoma"; ctx.fillText(`التقدير: ${r.grade} | الزمن: ${r.duration}`, 450, 410);
+  ctx.fillStyle = "#475569"; ctx.font = "22px Cairo, Tahoma"; ctx.fillText("مع أطيب التمنيات بالتفوق والنجاح — أ/ كريم نصر حنفي", 450, 500);
   const a = document.createElement("a"); a.download = `نتيجة_${r.studentName}.png`; a.href = c.toDataURL("image/png"); a.click();
 }
 </script>
