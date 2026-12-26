@@ -201,7 +201,8 @@ function startQuiz() {
   }, 1000);
 }
 function updateTimerText(sec) {
-  document.getElementById("timerText").textContent = `⏱️ ${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
+  const s = Math.max(0, sec);
+  document.getElementById("timerText").textContent = `⏱️ ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
 }
 function selectOpt(el, qIdx) {
   el.parentElement.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));

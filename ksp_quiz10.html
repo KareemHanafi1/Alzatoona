@@ -221,6 +221,14 @@ let shuffledQuestions = [], startTime = 0, timerInterval = null, alarmPlayed = f
 let currentStudent = { code: "-", name: "", stPhone: "", parentPhone: "" };
 const STORAGE_KEY = "alzatoona_ksp_quiz10_results";
 
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 function formatChem(str) {
   if (!str) return "";
   return String(str).replace(/([A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%]+(?:\s+[A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%]+)*)/g, m =>
@@ -391,7 +399,7 @@ function renderLocalResults() {
     body.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);">لا توجد نتائج مسجلة محلياً.</td></tr>`;
     return;
   }
-  body.innerHTML = list.map(r => `<tr><td>${r.studentName}</td><td>${r.score}/${r.total}</td><td>${r.duration}</td><td>${r.parentPhone || "-"}</td></tr>`).join("");
+  body.innerHTML = list.map(r => `<tr><td>${escapeHtml(r.studentName)}</td><td>${escapeHtml(r.score)}/${escapeHtml(r.total)}</td><td>${escapeHtml(r.duration)}</td><td>${escapeHtml(r.parentPhone || "-")}</td></tr>`).join("");
 }
 function clearResults() {
   localStorage.removeItem(STORAGE_KEY);
