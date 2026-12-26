@@ -516,11 +516,10 @@ function submitQuiz() {
     const syncMsg = document.getElementById("syncMsg"); syncMsg.classList.remove("hidden");
     syncMsg.textContent = "⏳ جارٍ تسجيل النتيجة لدى المعلم...";
     fetch(config.sheetUrl, {
-  method: "POST",
-  mode: "no-cors",
-  headers: { "Content-Type": "text/plain;charset=utf-8" },
-  body: JSON.stringify(rec)
-})
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(rec)
+    })
       .then(() => { syncMsg.textContent = "✅ تم تسجيل نتيجتك وإرسالها إلى المعلم بنجاح."; })
       .catch(() => { syncMsg.textContent = "⚠️ تعذر الإرسال التلقائي — احتفظ بالتقرير PDF."; });
   }
