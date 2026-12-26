@@ -40,18 +40,9 @@
       position: relative;
     }
 
-    /* Animated 3D Floating Hexagons Background */
-    .chem-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
+    .chem-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .hex {
-      position: absolute;
-      width: 110px;
-      height: 110px;
+      position: absolute; width: 110px; height: 110px;
       border: 1.5px solid rgba(45, 212, 191, 0.14);
       clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
       background: linear-gradient(135deg, rgba(20, 184, 166, 0.06), transparent);
@@ -67,257 +58,121 @@
       50% { transform: translateY(-28px) rotate(18deg) scale(1.08); opacity: 0.85; }
     }
 
-    /* Header / Hero */
     .hero {
-      position: relative;
-      z-index: 2;
-      padding: 36px 20px 54px;
+      position: relative; z-index: 2; padding: 36px 20px 54px;
       background: linear-gradient(180deg, rgba(13, 148, 136, 0.22) 0%, rgba(6, 19, 26, 0) 100%);
       border-bottom: 1px solid var(--border);
     }
     .hero-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+      max-width: 1060px; margin: 0 auto; display: flex;
+      align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 20px; }
     .logo-wrap {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 20px;
-      padding: 3px;
+      position: relative; width: 78px; height: 78px; border-radius: 20px; padding: 3px;
       background: linear-gradient(135deg, #2dd4bf, #f59e0b);
-      box-shadow: 0 0 28px var(--primary-glow);
-      flex-shrink: 0;
+      box-shadow: 0 0 28px var(--primary-glow); flex-shrink: 0;
     }
-    .logo-wrap img {
-      width: 100%; height: 100%;
-      border-radius: 17px;
-      object-fit: cover;
-      background: #06131a;
-      display: block;
-    }
+    .logo-wrap img { width: 100%; height: 100%; border-radius: 17px; object-fit: cover; background: #06131a; display: block; }
     .brand h1 {
-      font-size: 1.9rem;
-      font-weight: 900;
+      font-size: 1.9rem; font-weight: 900;
       background: linear-gradient(90deg, #ffffff, #5eead4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.3px;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.3px;
     }
     .brand p { font-size: 0.95rem; color: #cbd5e1; margin-top: 4px; }
-
     .hero-right { display: flex; align-items: center; gap: 18px; }
 
-    /* 3D Rotating Atom */
-    .atom-3d {
-      position: relative;
-      width: 82px;
-      height: 82px;
-      perspective: 600px;
-      transform-style: preserve-3d;
-    }
+    .atom-3d { position: relative; width: 82px; height: 82px; perspective: 600px; transform-style: preserve-3d; }
     .nucleus {
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 14px; height: 14px;
-      margin: -7px 0 0 -7px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b);
+      position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+      border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b);
       box-shadow: 0 0 18px #f59e0b;
     }
-    .orbit {
-      position: absolute;
-      inset: 0;
-      border: 2px solid rgba(45, 212, 191, 0.7);
-      border-radius: 50%;
-      transform-style: preserve-3d;
-    }
+    .orbit { position: absolute; inset: 0; border: 2px solid rgba(45, 212, 191, 0.7); border-radius: 50%; transform-style: preserve-3d; }
     .orbit::after {
-      content: "";
-      position: absolute;
-      top: -4px; left: 50%;
-      width: 8px; height: 8px;
-      margin-left: -4px;
-      border-radius: 50%;
-      background: #5eead4;
-      box-shadow: 0 0 12px #2dd4bf;
+      content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px;
+      border-radius: 50%; background: #5eead4; box-shadow: 0 0 12px #2dd4bf;
     }
     .orbit-1 { animation: spin1 3.2s linear infinite; }
     .orbit-2 { animation: spin2 3.8s linear infinite; }
     .orbit-3 { animation: spin3 4.4s linear infinite; }
-
     @keyframes spin1 { from { transform: rotateX(68deg) rotateY(20deg) rotateZ(0deg); } to { transform: rotateX(68deg) rotateY(20deg) rotateZ(360deg); } }
     @keyframes spin2 { from { transform: rotateX(68deg) rotateY(-40deg) rotateZ(120deg); } to { transform: rotateX(68deg) rotateY(-40deg) rotateZ(480deg); } }
     @keyframes spin3 { from { transform: rotateX(68deg) rotateY(80deg) rotateZ(240deg); } to { transform: rotateX(68deg) rotateY(80deg) rotateZ(600deg); } }
 
     .admin-trigger {
-      background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.45);
-      color: #ccfbf1;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: 0.25s;
+      background: rgba(20, 184, 166, 0.14); border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #ccfbf1; padding: 10px 18px; border-radius: 12px; font-size: 0.9rem; font-weight: 800;
+      cursor: pointer; backdrop-filter: blur(8px); transition: 0.25s;
     }
-    .admin-trigger:hover {
-      background: var(--primary);
-      color: #042f2e;
-      box-shadow: 0 0 22px var(--primary-glow);
-      transform: translateY(-2px);
-    }
+    .admin-trigger:hover { background: var(--primary); color: #042f2e; box-shadow: 0 0 22px var(--primary-glow); transform: translateY(-2px); }
 
-    /* Container */
-    .container {
-      max-width: 1060px;
-      width: 100%;
-      margin: -26px auto 50px;
-      padding: 0 18px;
-      flex: 1;
-      position: relative;
-      z-index: 3;
-    }
+    .container { max-width: 1060px; width: 100%; margin: -26px auto 50px; padding: 0 18px; flex: 1; position: relative; z-index: 3; }
 
-    /* Toolbar */
     .toolbar {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
-      margin-bottom: 24px;
+      background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 18px; display: flex; gap: 12px; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; box-shadow: 0 14px 36px rgba(0,0,0,0.35); margin-bottom: 24px;
     }
     .search-box { flex: 1; min-width: 220px; }
     .search-box input {
-      width: 100%;
-      padding: 11px 16px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 12px;
-      font-size: 0.92rem;
-      background: rgba(6, 19, 26, 0.7);
-      color: #fff;
-      outline: none;
-      transition: 0.2s;
+      width: 100%; padding: 11px 16px; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px;
+      font-size: 0.92rem; background: rgba(6, 19, 26, 0.7); color: #fff; outline: none; transition: 0.2s;
     }
     .search-box input::placeholder { color: #64748b; }
     .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(20,184,166,0.2); }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(6, 19, 26, 0.55);
-      color: #cbd5e1;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
+      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(6, 19, 26, 0.55); color: #cbd5e1; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
     .filter-btn.active {
       background: linear-gradient(135deg, var(--primary), #0d9488);
-      color: #042f2e;
-      border-color: transparent;
-      box-shadow: 0 0 16px var(--primary-glow);
+      color: #042f2e; border-color: transparent; box-shadow: 0 0 16px var(--primary-glow);
     }
 
-    /* Folders */
     .folder {
-      background: var(--bg-card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      overflow: hidden;
-      transition: border-color 0.25s;
+      background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden; transition: border-color 0.25s;
     }
     .folder:hover { border-color: rgba(45, 212, 191, 0.45); }
     .folder-header {
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      user-select: none;
-      border-bottom: 1px solid transparent;
-      transition: 0.2s;
+      padding: 18px 22px; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; user-select: none; border-bottom: 1px solid transparent; transition: 0.2s;
     }
-    .folder.open .folder-header {
-      border-bottom-color: var(--border);
-      background: rgba(20, 184, 166, 0.08);
-    }
+    .folder.open .folder-header { border-bottom-color: var(--border); background: rgba(20, 184, 166, 0.08); }
     .folder-title-wrap { display: flex; align-items: center; gap: 14px; }
     .folder-icon {
-      width: 46px; height: 46px;
-      border-radius: 13px;
+      width: 46px; height: 46px; border-radius: 13px;
       background: linear-gradient(135deg, rgba(20,184,166,0.28), rgba(14,116,144,0.22));
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      display: grid;
-      place-items: center;
-      font-size: 1.35rem;
+      border: 1px solid rgba(45, 212, 191, 0.35); display: grid; place-items: center; font-size: 1.35rem;
       box-shadow: 0 6px 14px rgba(0,0,0,0.25);
     }
     .folder-title { font-size: 1.12rem; font-weight: 800; color: #f0fdfa; }
     .folder-sub { font-size: 0.84rem; color: var(--muted); }
     .folder-meta { display: flex; align-items: center; gap: 12px; }
     .count-badge {
-      background: rgba(20, 184, 166, 0.16);
-      color: #5eead4;
-      border: 1px solid rgba(45, 212, 191, 0.3);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.3);
+      font-size: 0.78rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
     }
     .chevron { font-size: 0.9rem; color: #5eead4; transition: transform 0.25s; }
     .folder.open .chevron { transform: rotate(180deg); }
 
     .folder-body { display: none; padding: 20px 22px; perspective: 1000px; }
-    .folder.open .folder-body {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-    }
+    .folder.open .folder-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 
-    /* 3D Item Card */
     .card {
       background: linear-gradient(145deg, rgba(16, 40, 52, 0.92), rgba(7, 21, 29, 0.92));
-      border: 1px solid rgba(45, 212, 191, 0.22);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transform-style: preserve-3d;
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      border: 1px solid rgba(45, 212, 191, 0.22); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transform-style: preserve-3d; transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
     .card:hover {
-      transform: translateY(-6px) rotateX(4deg) rotateY(-2deg);
-      border-color: #2dd4bf;
+      transform: translateY(-6px) rotateX(4deg) rotateY(-2deg); border-color: #2dd4bf;
       box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(20, 184, 166, 0.22);
     }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .type-badge {
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
+    .type-badge { font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
     .type-hw { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
     .type-quiz { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
     .status-dot { font-size: 0.75rem; font-weight: 700; color: #34d399; }
@@ -327,58 +182,27 @@
     .card-meta { font-size: 0.82rem; color: #94a3b8; display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
     .card-actions { display: flex; gap: 8px; }
     .btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      transition: 0.22s;
+      flex: 1; text-align: center; text-decoration: none; padding: 10px 14px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 800; border: none; cursor: pointer; transition: 0.22s;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, #14b8a6, #0d9488);
-      color: #042f2e;
-    }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #2dd4bf, #14b8a6);
-      box-shadow: 0 0 18px var(--primary-glow);
-    }
+    .btn-primary { background: linear-gradient(135deg, #14b8a6, #0d9488); color: #042f2e; }
+    .btn-primary:hover { background: linear-gradient(135deg, #2dd4bf, #14b8a6); box-shadow: 0 0 18px var(--primary-glow); }
     .btn-disabled { background: rgba(148, 163, 184, 0.14); color: #64748b; pointer-events: none; }
     .btn-copy {
-      flex: 0 0 auto;
-      background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      color: #5eead4;
-      padding: 10px 13px;
+      flex: 0 0 auto; background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35); color: #5eead4; padding: 10px 13px;
     }
     .btn-copy:hover { background: rgba(20, 184, 166, 0.28); }
 
-    /* Admin Modal */
     .modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(2, 8, 12, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(2, 8, 12, 0.78); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
     .modal-backdrop.show { display: flex; }
     .modal {
-      background: var(--bg-card-solid);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 100%;
-      max-width: 740px;
-      max-height: 88vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      background: var(--bg-card-solid); border: 1px solid var(--border); color: var(--text);
+      width: 100%; max-width: 740px; max-height: 88vh; overflow-y: auto; border-radius: 18px;
+      padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .modal-head h2 { font-size: 1.15rem; font-weight: 900; color: #5eead4; }
@@ -392,14 +216,13 @@
     .admin-box { background: rgba(6, 19, 26, 0.7); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
     .admin-box h4 { font-size: 0.94rem; margin-bottom: 10px; color: #5eead4; }
     .admin-list-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       padding: 9px 12px; background: rgba(12, 29, 38, 0.9); border: 1px solid var(--border); border-radius: 9px; margin-bottom: 6px; font-size: 0.84rem;
     }
     .mini-btn { padding: 5px 9px; border-radius: 7px; border: none; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
     .mini-del { background: rgba(239,68,68,0.2); color: #fca5a5; }
     .mini-copy { background: rgba(20,184,166,0.2); color: #5eead4; }
 
-    /* Toast */
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
       background: #14b8a6; color: #042f2e; padding: 10px 20px; border-radius: 10px;
@@ -409,30 +232,17 @@
     .toast.show { display: block; }
 
     footer {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 20px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      background: rgba(6, 19, 26, 0.85);
+      position: relative; z-index: 2; text-align: center; padding: 20px; font-size: 0.84rem;
+      color: var(--muted); border-top: 1px solid var(--border); background: rgba(6, 19, 26, 0.85);
     }
 
-    @media (max-width: 600px) {
-      .atom-3d { display: none; }
-      .brand h1 { font-size: 1.45rem; }
-    }
+    @media (max-width: 600px) { .atom-3d { display: none; } .brand h1 { font-size: 1.45rem; } }
   </style>
 </head>
 <body>
 
-  <!-- Floating 3D Chemistry Hexagons -->
   <div class="chem-bg">
-    <div class="hex"></div>
-    <div class="hex"></div>
-    <div class="hex"></div>
-    <div class="hex"></div>
+    <div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div>
   </div>
 
   <header class="hero">
@@ -510,7 +320,7 @@
       </div>
 
       <div class="admin-box">
-        <h4>📋 المحتوى الحالي (نسخ رابط الطالب / حذف)</h4>
+        <h4>📋 المحتوى الحالي (تبديل الترتيب / نسخ الرابط / حذف)</h4>
         <div id="adminList"></div>
       </div>
 
@@ -519,7 +329,7 @@
         <div class="form-grid">
           <div class="field" style="grid-column: span 2;">
             <label>رابط Google Apps Script (Web App URL)</label>
-            <input id="reportsSheetUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            <input id="reportsSheetUrl" value="https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec">
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
@@ -540,6 +350,7 @@
 
   <script id="portalDataScript">
     const ADMIN_PASS = "12345678kk";
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec";
     const BASE_URL = window.location.origin + window.location.pathname.replace(/index\.html$/i, "");
 
     let PORTAL_DATA = /*PORTAL_DATA_START*/[
@@ -566,6 +377,32 @@
             meta: "10 أسئلة عشوائية • 20 دقيقة",
             status: "open",
             publishAt: ""
+          }
+        ]
+      },
+      {
+        id: "ch4",
+        title: "الباب الرابع: الكيمياء الكهربية",
+        subtitle: "الخلايا الجلفانية وخلية دانيال",
+        open: true,
+        items: [
+          {
+            id: "daniell_hw",
+            type: "hw",
+            title: "واجب خلية دانيال",
+            url: "daniell_hw.html",
+            meta: "35 سؤالاً • تدريب شامل",
+            status: "open",
+            publishAt: "2026-12-27T20:00"
+          },
+          {
+            id: "daniell_quiz15",
+            type: "quiz",
+            title: "اختبار خلية دانيال الشامل",
+            url: "daniell_quiz15.html",
+            meta: "15 سؤالاً • 25 دقيقة",
+            status: "open",
+            publishAt: "2026-12-29T17:00"
           }
         ]
       }
@@ -671,8 +508,8 @@
     function openAdmin() {
       const p = prompt("أدخل كلمة مرور المعلم:");
       if (p !== ADMIN_PASS) return showToast("كلمة المرور غير صحيحة");
-      const savedUrl = localStorage.getItem("alzatoona_sheet_url") || "";
-      if (savedUrl) document.getElementById("reportsSheetUrl").value = savedUrl;
+      const savedUrl = localStorage.getItem("alzatoona_sheet_url") || DEFAULT_SHEET_URL;
+      document.getElementById("reportsSheetUrl").value = savedUrl;
       renderAdmin();
       document.getElementById("adminModal").classList.add("show");
     }
@@ -689,10 +526,12 @@
             <span>📁 ${f.title}</span>
             <button class="mini-btn mini-del" onclick="deleteFolder('${f.id}')">حذف الفولدر</button>
           </div>
-          ${f.items.map(it => `
+          ${f.items.map((it, idx) => `
             <div class="admin-list-item" style="margin-right:16px;">
               <span>${it.type === 'hw' ? '🧪' : '⚡'} ${it.title}${it.publishAt ? ` <small style="color:#fbbf24;">(${it.publishAt.replace('T',' ')})</small>` : ''}</span>
-              <div style="display:flex;gap:6px;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="mini-btn mini-copy" title="تحريك لأعلى" onclick="moveItem('${f.id}', ${idx}, -1)">⬆️</button>
+                <button class="mini-btn mini-copy" title="تحريك لأسفل" onclick="moveItem('${f.id}', ${idx}, 1)">⬇️</button>
                 <button class="mini-btn mini-copy" onclick="copyStudentLink('${it.url}')">🔗 نسخ الرابط</button>
                 <button class="mini-btn mini-del" onclick="deleteItem('${f.id}','${it.id}')">حذف</button>
               </div>
@@ -700,6 +539,19 @@
           `).join("")}
         </div>
       `).join("");
+    }
+
+    function moveItem(fid, idx, dir) {
+      const folder = PORTAL_DATA.find(f => f.id === fid);
+      if (!folder) return;
+      const newIdx = idx + dir;
+      if (newIdx < 0 || newIdx >= folder.items.length) return;
+      const temp = folder.items[idx];
+      folder.items[idx] = folder.items[newIdx];
+      folder.items[newIdx] = temp;
+      renderAdmin();
+      renderFolders();
+      showToast("تم تغيير الترتيب — اضغط تحميل index.html للحفظ");
     }
 
     function addFolder() {
@@ -761,7 +613,7 @@
 
     function loadStudentReports() {
       const urlInput = document.getElementById("reportsSheetUrl");
-      const url = (urlInput.value || localStorage.getItem("alzatoona_sheet_url") || "").trim();
+      const url = (urlInput.value || localStorage.getItem("alzatoona_sheet_url") || DEFAULT_SHEET_URL).trim();
       if (!url || !url.startsWith("https://")) return showToast("أدخل رابط Google Apps Script أولاً");
       localStorage.setItem("alzatoona_sheet_url", url);
       urlInput.value = url;
