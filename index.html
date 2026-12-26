@@ -195,6 +195,7 @@
     .type-quiz { background: var(--accent-light); color: var(--accent); }
     .status-dot { font-size: 0.74rem; font-weight: 700; color: var(--success); }
     .status-soon { color: var(--muted); }
+    .status-sched { color: var(--accent); }
     .card h3 { font-size: 1rem; font-weight: 800; color: var(--text); margin-top: 8px; line-height: 1.4; }
     .card-meta { font-size: 0.8rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
     .card-actions { display: flex; gap: 8px; }
@@ -331,6 +332,7 @@
           <div class="field"><label>اسم الملف أو الرابط</label><input id="itemUrl" placeholder="مثال: galvanic_quiz.html"></div>
           <div class="field"><label>عدد الأسئلة / المدة</label><input id="itemMeta" placeholder="مثال: 15 سؤال • 20 دقيقة"></div>
           <div class="field"><label>الحالة</label><select id="itemStatus"><option value="open">مفتوح</option><option value="soon">قريباً</option></select></div>
+          <div class="field"><label>وقت النشر التلقائي (اختياري)</label><input type="datetime-local" id="itemPublishAt"></div>
         </div>
         <button class="btn btn-primary" onclick="addItem()">إضافة العنصر</button>
       </div>
@@ -381,7 +383,8 @@
             title: "واجب حاصل الإذابة (Ksp)",
             url: "ksp.html",
             meta: "45 سؤالاً • تدريب شامل",
-            status: "open"
+            status: "open",
+            publishAt: ""
           },
           {
             id: "ksp_q10",
@@ -389,7 +392,8 @@
             title: "اختبار حاصل الإذابة الشامل",
             url: "ksp_quiz10.html",
             meta: "10 أسئلة عشوائية • 20 دقيقة",
-            status: "open"
+            status: "open",
+            publishAt: ""
           }
         ]
       }
@@ -456,30 +460,36 @@
             </div>
           </div>
           <div class="folder-body">
-            ${items.length ? items.map(it => `
+            ${items.length ? items.map(it => {
+              const publishTime = it.publishAt ? new Date(it.publishAt).getTime() : 0;
+              const isScheduled = publishTime && Date.now() < publishTime;
+              const isOpen = it.status === 'open' && !isScheduled;
+              const scheduleLabel = isScheduled ? new Date(it.publishAt).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+              return `
               <div class="card">
                 <div>
                   <div class="card-top">
                     <span class="type-badge ${it.type === 'hw' ? 'type-hw' : 'type-quiz'}">
                       ${it.type === 'hw' ? '📘 واجب' : '📝 اختبار'}
                     </span>
-                    <span class="status-dot ${it.status === 'soon' ? 'status-soon' : ''}">
-                      ${it.status === 'open' ? '● متاح الآن' : '○ قريباً'}
+                    <span class="status-dot ${isOpen ? '' : (isScheduled ? 'status-sched' : 'status-soon')}">
+                      ${isOpen ? '● متاح الآن' : (isScheduled ? `⏳ يُتاح ${scheduleLabel}` : '○ قريباً')}
                     </span>
                   </div>
                   <h3>${it.title}</h3>
                   <div class="card-meta">${it.meta || ""}</div>
                 </div>
                 <div class="card-actions">
-                  ${it.status === 'open'
+                  ${isOpen
                     ? `<a class="btn btn-primary" href="${it.url}">ابدأ الآن</a>`
-                    : `<span class="btn btn-disabled">قريباً</span>`}
-                  ${it.status === 'open'
+                    : `<span class="btn btn-disabled">${isScheduled ? 'مجدول' : 'قريباً'}</span>`}
+                  ${isOpen
                     ? `<button class="btn btn-copy" title="نسخ رابط الطالب" onclick="copyStudentLink('${it.url}')">🔗</button>`
                     : ``}
                 </div>
               </div>
-            `).join("") : `<div style="color:#6b7280;font-size:0.9rem;">لا توجد عناصر مطابقة في هذا الفولدر.</div>`}
+            `;
+            }).join("") : `<div style="color:#6b7280;font-size:0.9rem;">لا توجد عناصر مطابقة في هذا الفولدر.</div>`}
           </div>
         `;
         container.appendChild(el);
@@ -509,7 +519,7 @@
           </div>
           ${f.items.map(it => `
             <div class="admin-list-item" style="margin-right:16px;">
-              <span>${it.type === 'hw' ? '📘' : '📝'} ${it.title}</span>
+              <span>${it.type === 'hw' ? '📘' : '📝'} ${it.title}${it.publishAt ? ` <small style="color:#d97706;">(${it.publishAt.replace('T',' ')})</small>` : ''}</span>
               <div style="display:flex;gap:6px;">
                 <button class="mini-btn mini-copy" onclick="copyStudentLink('${it.url}')">🔗 نسخ الرابط</button>
                 <button class="mini-btn mini-del" onclick="deleteItem('${f.id}','${it.id}')">حذف</button>
@@ -542,11 +552,13 @@
         title,
         url,
         meta: document.getElementById("itemMeta").value.trim(),
-        status: document.getElementById("itemStatus").value
+        status: document.getElementById("itemStatus").value,
+        publishAt: document.getElementById("itemPublishAt").value || ""
       });
       document.getElementById("itemTitle").value = "";
       document.getElementById("itemUrl").value = "";
       document.getElementById("itemMeta").value = "";
+      document.getElementById("itemPublishAt").value = "";
       renderAdmin(); renderFolders(); showToast("تمت إضافة العنصر");
     }
 
