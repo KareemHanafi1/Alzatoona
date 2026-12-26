@@ -78,6 +78,7 @@
     .explain-box { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #eff6ff; border-right: 4px solid #2563eb; color: #1e3a8a; font-size: 13px; }
     .chem { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .err-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; font-weight: 700; }
     .sync-status { font-size: 13px; font-weight: 700; text-align: center; padding: 8px; border-radius: 8px; margin-bottom: 12px; background: #ecfdf5; color: #065f46; }
     @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } }
   </style>
@@ -97,6 +98,7 @@
   <div id="startScreen" class="card">
     <h2 style="font-size:18px;margin-bottom:6px;">بيانات الطالب</h2>
     <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">أدخل بياناتك بدقة قبل بدء الحل لتُسجَّل نتيجتك لدى المعلم.</p>
+    <div id="loginError" class="err-box hidden"></div>
     <div class="field"><label for="stName">اسم الطالب الثلاثي</label><input type="text" id="stName" placeholder="مثال: أحمد محمد علي"></div>
     <div class="field"><label for="stPhone">رقم واتساب الطالب</label><input type="tel" id="stPhone" placeholder="مثال: 010xxxxxxxx أو 05xxxxxxxx"></div>
     <div class="field"><label for="parentPhone">رقم واتساب ولي الأمر</label><input type="tel" id="parentPhone" placeholder="مثال: 010xxxxxxxx أو 05xxxxxxxx"></div>
@@ -208,8 +210,10 @@ function startQuiz() {
   const name = document.getElementById("stName").value.trim();
   const stPhone = document.getElementById("stPhone").value.trim();
   const parentPhone = document.getElementById("parentPhone").value.trim();
+  const err = document.getElementById("loginError"); err.classList.add("hidden");
   if (name.length < 3 || stPhone.replace(/\D/g,"").length < 8 || parentPhone.replace(/\D/g,"").length < 8) {
-    alert("من فضلك أدخل اسم الطالب وأرقام الواتساب بشكل صحيح.");
+    err.textContent = "من فضلك أدخل اسم الطالب وأرقام الواتساب بشكل صحيح.";
+    err.classList.remove("hidden");
     return;
   }
   currentStudent = { code: "-", name, stPhone, parentPhone };
