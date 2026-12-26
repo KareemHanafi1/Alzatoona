@@ -12,695 +12,128 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7f6;
-      --surface: #ffffff;
-      --primary: #0b4f4a;
-      --primary-dark: #073632;
-      --primary-light: #e6f2f1;
-      --accent: #d97706;
-      --accent-light: #fef3c7;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --danger: #dc2626;
-      --success: #059669;
-      --radius: 14px;
-      --shadow: 0 4px 20px rgba(11, 79, 74, 0.06);
-      --shadow-hover: 0 10px 28px rgba(11, 79, 74, 0.12);
+      --bg-dark: #06131a;
+      --bg-card: rgba(12, 29, 38, 0.72);
+      --bg-card-solid: #0c1d26;
+      --primary: #14b8a6;
+      --primary-glow: rgba(20, 184, 166, 0.35);
+      --primary-dark: #0d9488;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+      --text: #f0fdfa;
+      --muted: #94a3b8;
+      --border: rgba(45, 212, 191, 0.2);
+      --danger: #ef4444;
+      --success: #10b981;
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
-    /* Header */
-    .hero {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #116b64 100%);
-      color: #fff;
-      padding: 28px 20px 36px;
+    body {
+      background: radial-gradient(circle at 15% 15%, #0d3b3e 0%, var(--bg-dark) 45%, #040b0f 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
       position: relative;
+    }
+
+    /* Animated 3D Floating Hexagons Background */
+    .chem-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
     }
-    .hero::after {
-      content: "";
+    .hex {
       position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
-      background-size: 22px 22px;
-      pointer-events: none;
+      width: 110px;
+      height: 110px;
+      border: 1.5px solid rgba(45, 212, 191, 0.14);
+      clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.06), transparent);
+      animation: float3d 14s ease-in-out infinite;
+    }
+    .hex:nth-child(1) { top: 8%; left: 6%; width: 140px; height: 140px; animation-duration: 16s; }
+    .hex:nth-child(2) { top: 55%; right: 4%; width: 180px; height: 180px; animation-duration: 20s; animation-delay: -4s; }
+    .hex:nth-child(3) { bottom: 10%; left: 18%; width: 90px; height: 90px; animation-duration: 12s; animation-delay: -2s; }
+    .hex:nth-child(4) { top: 28%; right: 28%; width: 70px; height: 70px; animation-duration: 15s; animation-delay: -7s; }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-28px) rotate(18deg) scale(1.08); opacity: 0.85; }
+    }
+
+    /* Header / Hero */
+    .hero {
+      position: relative;
+      z-index: 2;
+      padding: 36px 20px 54px;
+      background: linear-gradient(180deg, rgba(13, 148, 136, 0.22) 0%, rgba(6, 19, 26, 0) 100%);
+      border-bottom: 1px solid var(--border);
     }
     .hero-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 20px; }
+    .logo-wrap {
       position: relative;
-      z-index: 1;
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      padding: 3px;
+      background: linear-gradient(135deg, #2dd4bf, #f59e0b);
+      box-shadow: 0 0 28px var(--primary-glow);
+      flex-shrink: 0;
     }
-    .brand { display: flex; align-items: center; gap: 16px; }
-    .brand img {
-      width: 68px; height: 68px;
-      border-radius: 16px;
+    .logo-wrap img {
+      width: 100%; height: 100%;
+      border-radius: 17px;
       object-fit: cover;
-      border: 2px solid rgba(255,255,255,0.35);
-      background: #fff;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      background: #06131a;
+      display: block;
     }
-    .brand h1 { font-size: 1.65rem; font-weight: 900; letter-spacing: -0.3px; }
-    .brand p { font-size: 0.92rem; opacity: 0.9; margin-top: 2px; }
-    .admin-trigger {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
+    .brand h1 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #5eead4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
     }
-    .admin-trigger:hover { background: rgba(255,255,255,0.22); }
+    .brand p { font-size: 0.95rem; color: #cbd5e1; margin-top: 4px; }
 
-    /* Container */
-    .container { max-width: 1040px; width: 100%; margin: -18px auto 40px; padding: 0 18px; flex: 1; position: relative; z-index: 2; }
+    .hero-right { display: flex; align-items: center; gap: 18px; }
 
-    /* Toolbar */
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
+    /* 3D Rotating Atom */
+    .atom-3d {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      perspective: 600px;
+      transform-style: preserve-3d;
     }
-    .search-box { flex: 1; min-width: 220px; position: relative; }
-    .search-box input {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.92rem;
-      background: #f9fafb;
-      outline: none;
-      transition: 0.2s;
+    .nucleus {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 14px; height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b);
+      box-shadow: 0 0 18px #f59e0b;
     }
-    .search-box input:focus { border-color: var(--primary); background: #fff; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-btn {
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* Folders */
-    .folder {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .folder-header {
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      user-select: none;
-      background: #fff;
-      border-bottom: 1px solid transparent;
-      transition: 0.2s;
-    }
-    .folder.open .folder-header { border-bottom-color: var(--border); background: #fbfdfd; }
-    .folder-title-wrap { display: flex; align-items: center; gap: 12px; }
-    .folder-icon {
-      width: 42px; height: 42px;
-      border-radius: 11px;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-    }
-    .folder-title { font-size: 1.08rem; font-weight: 800; color: var(--text); }
-    .folder-sub { font-size: 0.82rem; color: var(--muted); }
-    .folder-meta { display: flex; align-items: center; gap: 10px; }
-    .count-badge {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .chevron { font-size: 0.9rem; color: var(--muted); transition: transform 0.25s; }
-    .folder.open .chevron { transform: rotate(180deg); }
-
-    .folder-body { display: none; padding: 18px 20px; }
-    .folder.open .folder-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-
-    /* Item Card */
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: 0.22s;
-    }
-    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: #cbd5e1; }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .type-badge {
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 7px;
-    }
-    .type-hw { background: #e0f2fe; color: #0369a1; }
-    .type-quiz { background: var(--accent-light); color: var(--accent); }
-    .status-dot { font-size: 0.74rem; font-weight: 700; color: var(--success); }
-    .status-soon { color: var(--muted); }
-    .status-sched { color: var(--accent); }
-    .card h3 { font-size: 1rem; font-weight: 800; color: var(--text); margin-top: 8px; line-height: 1.4; }
-    .card-meta { font-size: 0.8rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
-    .card-actions { display: flex; gap: 8px; }
-    .btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      padding: 9px 12px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-disabled { background: #f3f4f6; color: #9ca3af; pointer-events: none; }
-    .btn-copy {
-      flex: 0 0 auto;
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 9px 12px;
-    }
-    .btn-copy:hover { background: #d1e8e6; }
-
-    /* Admin Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 720px;
-      max-height: 88vh;
-      overflow-y: auto;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .modal-head h2 { font-size: 1.15rem; font-weight: 900; color: var(--primary); }
-    .close-btn { background: #f3f4f6; border: none; width: 34px; height: 34px; border-radius: 8px; font-weight: 900; cursor: pointer; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
-    .field input, .field select {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem;
-    }
-    .admin-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
-    .admin-box h4 { font-size: 0.92rem; margin-bottom: 10px; color: var(--primary); }
-    .admin-list-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 8px 10px; background: #fff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; font-size: 0.84rem;
-    }
-    .mini-btn { padding: 4px 8px; border-radius: 6px; border: none; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
-    .mini-del { background: #fee2e2; color: var(--danger); }
-    .mini-copy { background: var(--primary-light); color: var(--primary); }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #111827; color: #fff; padding: 10px 18px; border-radius: 10px;
-      font-size: 0.86rem; font-weight: 700; display: none; z-index: 200;
-    }
-    .toast.show { display: block; }
-
-    footer { text-align: center; padding: 18px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; }
-  </style>
-</head>
-<body>
-
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="brand">
-        <img src="logo.jpg" alt="الزتونة في الكيمياء" onerror="this.style.display='none'">
-        <div>
-          <h1>الزتونة في الكيمياء</h1>
-          <p>بوابة الواجبات والاختبارات الإلكترونية — إعداد أ/ كريم نصر حنفي</p>
-        </div>
-      </div>
-      <button class="admin-trigger" onclick="openAdmin()">⚙️ إدارة المنصة</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="toolbar">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن واجب أو اختبار أو باب..." oninput="renderFolders()">
-      </div>
-      <div class="filters">
-        <button class="filter-btn active" onclick="setFilter('all', this)">الكل</button>
-        <button class="filter-btn" onclick="setFilter('hw', this)">الواجبات</button>
-        <button class="filter-btn" onclick="setFilter('quiz', this)">الاختبارات</button>
-      </div>
-    </div>
-
-    <div id="foldersContainer"></div>
-  </main>
-
-  <footer>
-    © <span id="year"></span> منصة الزتونة في الكيمياء — أ/ كريم نصر حنفي
-  </footer>
-
-  <!-- Admin Modal -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>⚙️ لوحة إدارة المنصة وإضافة الفولدرات</h2>
-        <button class="close-btn" onclick="closeAdmin()">×</button>
-      </div>
-
-      <div class="admin-box">
-        <h4>➕ إضافة فولدر (باب / وحدة) جديد</h4>
-        <div class="form-grid">
-          <div class="field"><label>اسم الفولدر</label><input id="newFolderTitle" placeholder="مثال: الباب الرابع: الكيمياء الكهربية"></div>
-          <div class="field"><label>وصف مختصر</label><input id="newFolderSub" placeholder="مثال: الخلايا الجلفانية والتحليلية"></div>
-        </div>
-        <button class="btn btn-primary" onclick="addFolder()">إضافة الفولدر</button>
-      </div>
-
-      <div class="admin-box">
-        <h4>📝 إضافة واجب أو اختبار داخل فولدر</h4>
-        <div class="form-grid">
-          <div class="field"><label>اختر الفولدر</label><select id="itemFolder"></select></div>
-          <div class="field"><label>النوع</label><select id="itemType"><option value="hw">واجب</option><option value="quiz">اختبار</option></select></div>
-          <div class="field"><label>العنوان</label><input id="itemTitle" placeholder="مثال: اختبار الخلايا الجلفانية"></div>
-          <div class="field"><label>اسم الملف أو الرابط</label><input id="itemUrl" placeholder="مثال: galvanic_quiz.html"></div>
-          <div class="field"><label>عدد الأسئلة / المدة</label><input id="itemMeta" placeholder="مثال: 15 سؤال • 20 دقيقة"></div>
-          <div class="field"><label>الحالة</label><select id="itemStatus"><option value="open">مفتوح</option><option value="soon">قريباً</option></select></div>
-          <div class="field"><label>وقت النشر التلقائي (اختياري)</label><input type="datetime-local" id="itemPublishAt"></div>
-        </div>
-        <button class="btn btn-primary" onclick="addItem()">إضافة العنصر</button>
-      </div>
-
-      <div class="admin-box">
-        <h4>📋 المحتوى الحالي (نسخ رابط الطالب / حذف)</h4>
-        <div id="adminList"></div>
-      </div>
-
-      <div class="admin-box">
-        <h4>📊 تقارير الطلاب (من Google Sheets)</h4>
-        <div class="form-grid">
-          <div class="field" style="grid-column: span 2;">
-            <label>رابط Google Apps Script (Web App URL)</label>
-            <input id="reportsSheetUrl" placeholder="https://script.google.com/macros/s/.../exec">
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <button class="btn btn-primary" onclick="loadStudentReports()">🔄 جلب أحدث النتائج</button>
-          <input id="reportSearch" placeholder="ابحث باسم الطالب أو الاختبار..." oninput="renderReports()"
-            style="flex:1; min-width:180px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem;">
-        </div>
-        <div id="reportsList" style="max-height:260px; overflow-y:auto;"></div>
-      </div>
-
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="exportIndexHtml()">📥 تحميل ملف index.html المحدّث لرفعه على GitHub</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script id="portalDataScript">
-    const ADMIN_PASS = "12345678kk";
-    const BASE_URL = window.location.origin + window.location.pathname.replace(/index\.html$/i, "");
-
-    let PORTAL_DATA = /*PORTAL_DATA_START*/[
-      {
-        id: "ch3",
-        title: "الباب الثالث: الاتزان الكيميائي",
-        subtitle: "حاصل الإذابة (Ksp) وتطبيقاته",
-        open: true,
-        items: [
-          {
-            id: "ksp_hw",
-            type: "hw",
-            title: "واجب حاصل الإذابة (Ksp)",
-            url: "ksp.html",
-            meta: "45 سؤالاً • تدريب شامل",
-            status: "open",
-            publishAt: ""
-          },
-          {
-            id: "ksp_q10",
-            type: "quiz",
-            title: "اختبار حاصل الإذابة الشامل",
-            url: "ksp_quiz10.html",
-            meta: "10 أسئلة عشوائية • 20 دقيقة",
-            status: "open",
-            publishAt: ""
-          }
-        ]
-      }
-    ]/*PORTAL_DATA_END*/;
-  </script>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    let currentFilter = "all";
-    let REPORTS_CACHE = [];
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
-    }
-
-    function copyStudentLink(url) {
-      const fullUrl = url.startsWith("http") ? url : (BASE_URL.endsWith("/") ? BASE_URL : BASE_URL + "/") + url;
-      navigator.clipboard.writeText(fullUrl).then(() => showToast("تم نسخ رابط الطالب: " + fullUrl));
-    }
-
-    function setFilter(type, btn) {
-      currentFilter = type;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderFolders();
-    }
-
-    function toggleFolder(id) {
-      const f = PORTAL_DATA.find(x => x.id === id);
-      if (f) { f.open = !f.open; renderFolders(); }
-    }
-
-    function renderFolders() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const container = document.getElementById("foldersContainer");
-      container.innerHTML = "";
-
-      PORTAL_DATA.forEach(folder => {
-        const items = folder.items.filter(it => {
-          const matchType = currentFilter === "all" || it.type === currentFilter;
-          const matchText = !q || it.title.toLowerCase().includes(q) || folder.title.toLowerCase().includes(q);
-          return matchType && matchText;
-        });
-
-        if (q && items.length === 0 && !folder.title.toLowerCase().includes(q)) return;
-
-        const el = document.createElement("div");
-        el.className = "folder" + (folder.open || q ? " open" : "");
-        el.innerHTML = `
-          <div class="folder-header" onclick="toggleFolder('${folder.id}')">
-            <div class="folder-title-wrap">
-              <div class="folder-icon">📁</div>
-              <div>
-                <div class="folder-title">${folder.title}</div>
-                <div class="folder-sub">${folder.subtitle || ""}</div>
-              </div>
-            </div>
-            <div class="folder-meta">
-              <span class="count-badge">${items.length} عناصر</span>
-              <span class="chevron">▼</span>
-            </div>
-          </div>
-          <div class="folder-body">
-            ${items.length ? items.map(it => {
-              const publishTime = it.publishAt ? new Date(it.publishAt).getTime() : 0;
-              const isScheduled = publishTime && Date.now() < publishTime;
-              const isOpen = it.status === 'open' && !isScheduled;
-              const scheduleLabel = isScheduled ? new Date(it.publishAt).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
-              return `
-              <div class="card">
-                <div>
-                  <div class="card-top">
-                    <span class="type-badge ${it.type === 'hw' ? 'type-hw' : 'type-quiz'}">
-                      ${it.type === 'hw' ? '📘 واجب' : '📝 اختبار'}
-                    </span>
-                    <span class="status-dot ${isOpen ? '' : (isScheduled ? 'status-sched' : 'status-soon')}">
-                      ${isOpen ? '● متاح الآن' : (isScheduled ? `⏳ يُتاح ${scheduleLabel}` : '○ قريباً')}
-                    </span>
-                  </div>
-                  <h3>${it.title}</h3>
-                  <div class="card-meta">${it.meta || ""}</div>
-                </div>
-                <div class="card-actions">
-                  ${isOpen
-                    ? `<a class="btn btn-primary" href="${it.url}">ابدأ الآن</a>`
-                    : `<span class="btn btn-disabled">${isScheduled ? 'مجدول' : 'قريباً'}</span>`}
-                  ${isOpen
-                    ? `<button class="btn btn-copy" title="نسخ رابط الطالب" onclick="copyStudentLink('${it.url}')">🔗</button>`
-                    : ``}
-                </div>
-              </div>
-            `;
-            }).join("") : `<div style="color:#6b7280;font-size:0.9rem;">لا توجد عناصر مطابقة في هذا الفولدر.</div>`}
-          </div>
-        `;
-        container.appendChild(el);
-      });
-    }
-
-    function openAdmin() {
-      const p = prompt("أدخل كلمة مرور المعلم:");
-      if (p !== ADMIN_PASS) return showToast("كلمة المرور غير صحيحة");
-      const savedUrl = localStorage.getItem("alzatoona_sheet_url") || "";
-      if (savedUrl) document.getElementById("reportsSheetUrl").value = savedUrl;
-      renderAdmin();
-      document.getElementById("adminModal").classList.add("show");
-    }
-    function closeAdmin() { document.getElementById("adminModal").classList.remove("show"); }
-
-    function renderAdmin() {
-      const sel = document.getElementById("itemFolder");
-      sel.innerHTML = PORTAL_DATA.map(f => `<option value="${f.id}">${f.title}</option>`).join("");
-
-      const list = document.getElementById("adminList");
-      list.innerHTML = PORTAL_DATA.map(f => `
-        <div style="margin-bottom:10px;">
-          <div class="admin-list-item" style="background:#f0fdfa;font-weight:800;">
-            <span>📁 ${f.title}</span>
-            <button class="mini-btn mini-del" onclick="deleteFolder('${f.id}')">حذف الفولدر</button>
-          </div>
-          ${f.items.map(it => `
-            <div class="admin-list-item" style="margin-right:16px;">
-              <span>${it.type === 'hw' ? '📘' : '📝'} ${it.title}${it.publishAt ? ` <small style="color:#d97706;">(${it.publishAt.replace('T',' ')})</small>` : ''}</span>
-              <div style="display:flex;gap:6px;">
-                <button class="mini-btn mini-copy" onclick="copyStudentLink('${it.url}')">🔗 نسخ الرابط</button>
-                <button class="mini-btn mini-del" onclick="deleteItem('${f.id}','${it.id}')">حذف</button>
-              </div>
-            </div>
-          `).join("")}
-        </div>
-      `).join("");
-    }
-
-    function addFolder() {
-      const title = document.getElementById("newFolderTitle").value.trim();
-      const subtitle = document.getElementById("newFolderSub").value.trim();
-      if (!title) return showToast("اكتب اسم الفولدر أولاً");
-      PORTAL_DATA.push({ id: "f_" + Date.now(), title, subtitle, open: true, items: [] });
-      document.getElementById("newFolderTitle").value = "";
-      document.getElementById("newFolderSub").value = "";
-      renderAdmin(); renderFolders(); showToast("تمت إضافة الفولدر");
-    }
-
-    function addItem() {
-      const fid = document.getElementById("itemFolder").value;
-      const folder = PORTAL_DATA.find(f => f.id === fid);
-      const title = document.getElementById("itemTitle").value.trim();
-      const url = document.getElementById("itemUrl").value.trim();
-      if (!folder || !title || !url) return showToast("أكمل العنوان واسم الملف");
-      folder.items.push({
-        id: "i_" + Date.now(),
-        type: document.getElementById("itemType").value,
-        title,
-        url,
-        meta: document.getElementById("itemMeta").value.trim(),
-        status: document.getElementById("itemStatus").value,
-        publishAt: document.getElementById("itemPublishAt").value || ""
-      });
-      document.getElementById("itemTitle").value = "";
-      document.getElementById("itemUrl").value = "";
-      document.getElementById("itemMeta").value = "";
-      document.getElementById("itemPublishAt").value = "";
-      renderAdmin(); renderFolders(); showToast("تمت إضافة العنصر");
-    }
-
-    function deleteFolder(fid) {
-      if (!confirm("حذف الفولدر وكل ما بداخله؟")) return;
-      PORTAL_DATA = PORTAL_DATA.filter(f => f.id !== fid);
-      renderAdmin(); renderFolders();
-    }
-    function deleteItem(fid, iid) {
-      const folder = PORTAL_DATA.find(f => f.id === fid);
-      if (folder) folder.items = folder.items.filter(i => i.id !== iid);
-      renderAdmin(); renderFolders();
-    }
-
-    function exportIndexHtml() {
-      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const updated = fullHtml.replace(
-        /\/\*PORTAL_DATA_START\*\/[\s\S]*?\/\*PORTAL_DATA_END\*\//,
-        "/*PORTAL_DATA_START*/" + JSON.stringify(PORTAL_DATA, null, 2) + "/*PORTAL_DATA_END*/"
-      );
-      const blob = new Blob([updated], { type: "text/html;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "index.html";
-      a.click();
-      showToast("تم تحميل index.html المحدّث — ارفعه على GitHub!");
-    }
-
-    function loadStudentReports() {
-      const urlInput = document.getElementById("reportsSheetUrl");
-      const url = (urlInput.value || localStorage.getItem("alzatoona_sheet_url") || "").trim();
-      if (!url || !url.startsWith("https://")) return showToast("أدخل رابط Google Apps Script أولاً");
-      localStorage.setItem("alzatoona_sheet_url", url);
-      urlInput.value = url;
-
-      const list = document.getElementById("reportsList");
-      list.innerHTML = `<div style="color:#6b7280;font-size:0.86rem;padding:8px;">⏳ جاري جلب البيانات من الشيت...</div>`;
-
-      fetch(url)
-        .then(r => r.json())
-        .then(res => {
-          if (res.status !== "ok") throw new Error(res.message || "خطأ في قراءة الشيت");
-          REPORTS_CACHE = (res.data || []).reverse();
-          renderReports();
-          showToast("تم جلب " + REPORTS_CACHE.length + " نتيجة بنجاح");
-        })
-        .catch(() => {
-          list.innerHTML = `<div style="color:#dc2626;font-size:0.84rem;padding:8px;">⚠️ تعذر جلب البيانات — تأكد إنك أضفت دالة doGet وعملت New version.</div>`;
-        });
-    }
-
-    function renderReports() {
-      const q = (document.getElementById("reportSearch").value || "").trim().toLowerCase();
-      const list = document.getElementById("reportsList");
-      const filtered = REPORTS_CACHE.filter(r =>
-        !q || (r.studentName || "").toLowerCase().includes(q) || (r.quizId || "").toLowerCase().includes(q)
-      );
-
-      if (!filtered.length) {
-        list.innerHTML = `<div style="color:#6b7280;font-size:0.84rem;padding:8px;">لا توجد نتائج مطابقة.</div>`;
-        return;
-      }
-
-      list.innerHTML = filtered.map((r, idx) => `
-        <div class="admin-list-item" style="flex-wrap:wrap;">
-          <div>
-            <strong>${r.studentName}</strong>
-            <div style="font-size:0.76rem;color:#6b7280;">
-              ${r.quizId} • ${r.score}/${r.total} (${r.percent}%) • ${r.timestamp}
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="mini-btn mini-copy" onclick="downloadStudentPDF(${idx})">📄 PDF</button>
-            <button class="mini-btn" style="background:#dcfce7;color:#166534;" onclick="sendStudentWA(${idx})">📲 واتساب</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function downloadStudentPDF(idx) {
-      const q = (document.getElementById("reportSearch").value || "").trim().toLowerCase();
-      const filtered = REPORTS_CACHE.filter(r =>
-        !q || (r.studentName || "").toLowerCase().includes(q) || (r.quizId || "").toLowerCase().includes(q)
-      );
-      const r = filtered[idx];
-      if (!r) return;
-
-      const win = window.open("", "_blank");
-      win.document.write(`
-        <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير الطالب - ${r.studentName}</title>
-        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
-        <style>
-          body{font-family:'Cairo',sans-serif;padding:30px;background:#f9fafb;color:#111827;}
-          .card{max-width:650px;margin:auto;background:#fff;border:2px solid #0b4f4a;border-radius:14px;padding:28px;}
-          h1{color:#0b4f4a;margin:0 0 6px;font-size:24px;}
-          .sub{color:#6b7280;margin-bottom:20px;font-size:14px;}
-          table{width:100%;border-collapse:collapse;margin-top:12px;}
-          td{padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:15px;}
-          td:first-child{font-weight:800;color:#0b4f4a;width:40%;}
-          .score{text-align:center;background:#e6f2f1;padding:14px;border-radius:10px;margin:18px 0;font-size:22px;font-weight:800;color:#0b4f4a;}
-          .footer{margin-top:22px;text-align:center;font-size:13px;color:#6b7280;}
-        </style></head><body>
-        <div class="card">
-          <h1>منصة الزتونة في الكيمياء</h1>
-          <div class="sub">تقرير أداء الطالب الرسمي — إعداد أ/ كريم نصر حنفي</div>
-          <div class="score">الدرجة: ${r.score} من ${r.total} (${r.percent}%) — ${r.grade}</div>
-          <table>
-            <tr><td>اسم الطالب</td><td>${r.studentName}</td></tr>
-            <tr><td>كود الطالب</td><td>${r.studentCode || "-"}</td></tr>
-            <tr><td>الاختبار / الواجب</td><td>${r.quizId}</td></tr>
-            <tr><td>تاريخ ووقت التسليم</td><td>${r.timestamp}</td></tr>
-            <tr><td>الزمن المستغرق</td><td>${r.duration}</td></tr>
-            <tr><td>واتساب الطالب</td><td>${r.studentPhone || "-"}</td></tr>
-            <tr><td>واتساب ولي الأمر</td><td>${r.parentPhone || "-"}</td></tr>
-          </table>
-          <div class="footer">يمكنك حفظ هذه الصفحة كملف PDF من نافذة الطباعة (Save as PDF)</div>
-        </div>
-        <script>window.onload=function(){window.print();}<\/script>
-        </body></html>
-      `);
-      win.document.close();
-    }
-
-    function sendStudentWA(idx) {
-      const q = (document.getElementById("reportSearch").value || "").trim().toLowerCase();
-      const filtered = REPORTS_CACHE.filter(r =>
-        !q || (r.studentName || "").toLowerCase().includes(q) || (r.quizId || "").toLowerCase().includes(q)
-      );
-      const r = filtered[idx];
-      if (!r) return;
-      let phone = String(r.parentPhone || "").replace(/[^0-9]/g, "");
-      if (phone.startsWith("01") && phone.length === 11) phone = "2" + phone;
-      if (phone.startsWith("05") && phone.length === 10) phone = "966" + phone.substring(1);
-      if (!phone) return showToast("لا يوجد رقم واتساب لولي الأمر");
-      const msg = `السلام عليكم ولي أمر الطالب: ${r.studentName}\nتقرير أداء الطالب في منصة الزتونة في الكيمياء:\n📌 الاختبار: ${r.quizId}\n✅ الدرجة: ${r.score} من ${r.total}\n📊 النسبة: ${r.percent}% (${r.grade})\n⏱ الزمن: ${r.duration}\nمع تحيات أ/ كريم نصر حنفي`;
-      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
-    }
-
-    renderFolders();
-  </script>
-</body>
-</html>
+    .orbit {
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(45, 212, 191, 0.7);
+      border-radius: 50%;
+      transform-style:
