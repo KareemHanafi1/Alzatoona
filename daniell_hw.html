@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>واجب كيمياء — الباب الرابع: خلية دانيال | الزتونة في الكيمياء</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f766e; --primary-dark: #115e59; --primary-light: #ccfbf1;
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; line-height: 1.65; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .top-nav { margin-bottom: 10px; }
+    .back-link { color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #0f766e); color: #fff;
+      border-radius: 18px; padding: 20px; display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.12); margin-bottom: 18px;
+    }
+    .logo-box {
+      width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+      background: #10b981; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: bold; flex-shrink: 0; border: 3px solid rgba(255,255,255,0.35);
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      display: inline-block; background: rgba(16,185,129,0.2); color: #a7f3d0;
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .header h1 { font-size: 20px; font-weight: 800; }
+    .header p { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .q-unanswered { border: 2px solid #dc2626 !important; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12) !important; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #1e293b; }
+    input[type="text"], input[type="tel"], input[type="number"] {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 12px;
+      font-size: 15px; outline: none; background: #fff;
+    }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 12px; padding: 12px 18px; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: 0.2s; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-pdf { background: #dc2626; color: #fff; width: 100%; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 9px; }
+    .hidden { display: none !important; }
+    .timer-bar {
+      position: sticky; top: 10px; z-index: 20;
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700;
+    }
+    .q-title { font-size: 15.5px; font-weight: 700; margin-bottom: 12px; }
+    .option {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 8px; cursor: pointer;
+    }
+    .option.selected { border-color: var(--primary); background: #ccfbf1; font-weight: 700; }
+    .option input { accent-color: var(--primary); transform: scale(1.15); }
+    .score-box {
+      text-align: center; padding: 20px 16px; background: linear-gradient(135deg, #f0fdfa, #ecfeff);
+      border: 2px solid #99f6e4; border-radius: 16px; margin-bottom: 14px;
+    }
+    .score-num { font-size: 38px; font-weight: 900; color: var(--primary); }
+    .review-item { padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; page-break-inside: avoid; }
+    .review-item.ok { background: #f0fdf4; border-color: #bbf7d0; }
+    .review-item.bad { background: #fef2f2; border-color: #fecaca; }
+    .explain-box { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #eff6ff; border-right: 4px solid #2563eb; color: #1e3a8a; font-size: 13px; }
+    .chem { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    .admin-toggle { text-align: center; margin-top: 20px; padding-bottom: 16px; }
+    .admin-link { background: none; border: none; color: #94a3b8; font-size: 13px; cursor: pointer; text-decoration: underline; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: #f1f5f9; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 6px; text-align: right; }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .notice { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; font-weight: 600; }
+    .err-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; font-weight: 700; }
+    .sync-status { font-size: 13px; font-weight: 700; text-align: center; padding: 8px; border-radius: 8px; margin-bottom: 12px; background: #ecfdf5; color: #065f46; }
+    @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav no-print"><a class="back-link" href="index.html">← العودة إلى بوابة الواجبات والاختبارات</a></div>
+  <div class="header">
+    <div class="logo-box"><img src="logo.jpg" alt="الزتونة في الكيمياء" onerror="this.style.display='none'"></div>
+    <div>
+      <span class="badge">الزتونة في الكيمياء</span>
+      <h1 id="hdrTitle">واجب كيمياء — خلية دانيال</h1>
+      <p id="hdrSub">الباب الرابع: الكيمياء الكهربية — الدرس الأول (35 سؤالاً)</p>
+    </div>
+  </div>
+
+  <div id="startScreen" class="card">
+    <h2 style="font-size:18px;margin-bottom:6px;">بيانات الطالب</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">أدخل بياناتك كاملة لبدء حل الواجب (35 سؤالاً).</p>
+    <div id="loginError" class="err-box hidden"></div>
+    <div class="field"><label for="stName">اسم الطالب الثلاثي</label><input type="text" id="stName" placeholder="اكتب اسمك بالكامل"></div>
+    <div class="field"><label for="stPhone">رقم واتساب الطالب</label><input type="tel" id="stPhone" placeholder="مثال: 05xxxxxxxx أو 01xxxxxxxxx"></div>
+    <div class="field"><label for="parentPhone">رقم واتساب ولي الأمر</label><input type="tel" id="parentPhone" placeholder="مثال: 05xxxxxxxx أو 01xxxxxxxxx"></div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 ابدأ حل الواجب (35 سؤالاً)</button>
+  </div>
+
+  <div id="quizScreen" class="hidden">
+    <div id="timerBar" class="timer-bar"><span id="qProgress"></span><span id="timerText">بدون وقت</span></div>
+    <div id="questionsContainer"></div>
+    <button class="btn btn-primary" style="margin-bottom:20px;" onclick="submitQuiz(false)">✅ تسليم الواجب وعرض النتيجة</button>
+  </div>
+
+  <div id="resultScreen" class="hidden card">
+    <div id="syncMsg" class="sync-status hidden no-print"></div>
+    <div class="actions-row no-print" style="margin-bottom:16px;">
+      <button class="btn btn-pdf" onclick="downloadReportPDF()">📄 تحميل إجاباتي وتقريري كـ PDF</button>
+      <button class="btn btn-primary" onclick="downloadCertificatePNG()">📥 حفظ شهادة النتيجة كصورة (PNG)</button>
+      <button class="btn btn-secondary" style="width:100%;" onclick="window.print()">🖨️ طباعة / حفظ كـ PDF بجودة عالية</button>
+    </div>
+    <div id="pdfReportArea">
+      <div class="score-box">
+        <div style="font-size:14px;color:var(--muted);font-weight:700;">تقرير أداء الطالب — الزتونة في الكيمياء</div>
+        <div id="resStudentInfo" style="font-size:16px;font-weight:800;margin-top:4px;"></div>
+        <div class="score-num" id="resScore">0 / 35</div>
+        <div id="resMeta" style="font-size:14px;font-weight:700;margin-top:4px;"></div>
+      </div>
+      <h3 style="font-size:16px;margin-bottom:10px;">مراجعة الإجابات النموذجية وشرحها</h3>
+      <div id="reviewList"></div>
+      <div style="text-align:center;font-size:13px;color:#475569;margin-top:12px;font-weight:700;">مع أطيب التمنيات بالتفوق والنجاح — مستر : كريم نصر حنفي</div>
+    </div>
+  </div>
+</div>
+<canvas id="certCanvas" width="900" height="600" class="hidden"></canvas>
+
+<script>
+const DEFAULT_CONFIG = {
+  quizId: "daniell-hw-35",
+  title: "واجب كيمياء — خلية دانيال",
+  lesson1: "الباب الرابع: الكيمياء الكهربية",
+  lesson2: "الدرس الأول (35 سؤالاً)",
+  minutes: 0,
+  sheetUrl: "https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec",
+  questions: [
+    { text: "1. في التفاعل التالي: MnO₂(s) + 4HCl(aq) → MnCl₂(aq) + 2H₂O(l) + Cl₂(g)، فإن التغيرات الحادثة هي:", options: ["Mn⁴⁺/Mn²⁺ ، Cl₂/2Cl⁻", "Mn²⁺/Mn⁴⁺ ، 2Cl⁻/Cl₂", "Mn⁴⁺/Mn²⁺ ، 2Cl⁻/Cl₂", "Mn²⁺/Mn⁴⁺ ، Cl₂/2Cl⁻"], answer: 2, explain: "اختُزل المنجنيز من Mn⁴⁺ إلى Mn²⁺، وتأكسد الكلوريد من 2Cl⁻ إلى Cl₂." },
+    { text: "2. في التفاعل التالي: Mg(s) + Cl₂(g) → MgCl₂(s)، نصف التفاعل الصحيح للأكسدة يكون:", options: ["Mg(s) → Mg²⁺(aq) + 2e⁻", "Mg²⁺(aq) → Mg(s) + 2e⁻", "Cl₂(g) + 2e⁻ → 2Cl⁻(aq)", "2Cl⁻(aq) → Cl₂(g) + 2e⁻"], answer: 0, explain: "الأكسدة عملية فقد إلكترونات، وذرة الماغنسيوم تفقد إلكترونين لتتحول إلى Mg²⁺." },
+    { text: "3. كل أنصاف التفاعلات التالية يمكن حدوثها في التفاعلات الكيميائية ما عدا:", options: ["Cu(s) → Cu²⁺(aq) + 2e⁻", "Zn(s) - 2e⁻ → Zn²⁺(aq)", "Pb⁴⁺(aq) → Pb²⁺(aq) - 2e⁻", "2Cd²⁺(aq) + 2e⁻ → 2Cd³⁺(aq)"], answer: 3, explain: "تحول Cd²⁺ إلى Cd³⁺ أكسدة (فقد إلكترونات) وليست اكتساباً للإلكترونات." },
+    { text: "4. في التفاعل التالي: Cl₂(g) + 2Br⁻(aq) → 2Cl⁻(aq) + Br₂(l)، يكون العامل المختزل هو:", options: ["أيونات البروميد", "البروم", "الكلور", "أيونات الكلوريد"], answer: 0, explain: "أيونات Br⁻ فقدت إلكترونات (تأكسدت) إلى Br₂ فهي العامل المختزل." },
+    { text: "5. أي مما يلي يُعتبر عامل مختزل؟", options: ["MnO₄⁻ → Mn²⁺", "NO₃⁻ → NO", "2Cl⁻ → Cl₂", "Cl₂ → 2Cl⁻"], answer: 2, explain: "العامل المختزل تحدث له أكسدة، وهي تحول 2Cl⁻ إلى Cl₂ بفقد إلكترونين." },
+    { text: "6. ما أقوى عامل مؤكسد من عناصر الهالوجينات؟", options: ["الفلور", "الكلور", "البروم", "اليود"], answer: 0, explain: "الفلور هو أعلى الهالوجينات سالبية كهربية وأعلى جهد اختزال قياسي." },
+    { text: "7. يتأكسد العنصر X عند وضعه في محلول أيونات الفضة: X + 2Ag⁺ → Xⁿ⁺ + 2Ag، ما مقدار شحنة الأيون n؟", options: ["1", "2", "3", "4"], answer: 1, explain: "لتحقيق اتزان الشحنات، مجموع الشحنات الموجبة = +2، فتكون n = 2." },
+    { text: "8. عند وضع شريط من الماغنسيوم في محلول نترات الفضة: Mg(s) + 2AgNO₃(aq) → Mg(NO₃)₂(aq) + 2Ag(s)، أي الاختيارات يعبر تعبيراً صحيحاً عما حدث؟", options: ["أكسدة الماغنسيوم واختزال أيونات الفضة", "أكسدة الماغنسيوم وأكسدة الفضة", "اختزال الماغنسيوم وأكسدة الفضة", "اختزال الماغنسيوم واختزال أيونات الفضة"], answer: 0, explain: "تتأكسد ذرات Mg إلى Mg²⁺ وتختزل أيونات Ag⁺ إلى Ag." },
+    { text: "9. عند وضع شريط من الخارصين في محلول نترات الفضة: Zn(s) + 2AgNO₃(aq) → Zn(NO₃)₂(aq) + 2Ag(s)، أي الاختيارات يعبر تعبيراً صحيحاً؟", options: ["أكسدة الخارصين واختزال أيونات الفضة", "اختزال الخارصين وأكسدة أيونات الفضة", "أكسدة الخارصين واختزال الفضة", "اختزال الخارصين وأكسدة الفضة"], answer: 0, explain: "تتأكسد ذرات الخارصين وتختزل أيونات الفضة Ag⁺." },
+    { text: "10. عند إضافة الماغنسيوم إلى محلول مائي من كلوريد الحديد II:", options: ["يحدث أكسدة للماغنسيوم، وتزداد أيونات الماغنسيوم", "يحدث أكسدة للماغنسيوم، وتقل أيونات الماغنسيوم", "يحدث أكسدة للحديد، وتقل أيونات الحديد", "يحدث أكسدة للحديد، وتزداد أيونات الحديد"], answer: 0, explain: "الماغنسيوم أنشط من الحديد فيحل محله، وتتأكسد ذراته فتزداد أيونات Mg²⁺." },
+    { text: "11. أي من التفاعلات التالية يمكن أن تنتج عنها سريان للتيار الكهربي؟", options: ["H₂SO₄(aq) + 2NH₃(g) → (NH₄)₂SO₄(aq)", "H₂SO₄(aq) + Na₂CO₃(aq) → Na₂SO₄(aq) + H₂O(l) + CO₂(g)", "HCl(aq) + Na₂SO₃(aq) → 2NaCl(aq) + H₂O(l) + SO₂(g)", "2H₂SO₄(l) + Cu(s) → CuSO₄(aq) + 2H₂O(l) + SO₂(g)"], answer: 3, explain: "هذا هو التفاعل الوحيد الذي يمثل أكسدة واختزال (Cu يتأكسد وS⁺⁶ يُختزل)." },
+    { text: "12. من التفاعل: 2Al + Fe₂O₃ → Al₂O₃ + 2Fe، ما تفاعل الأكسدة والاختزال النهائي له؟", options: ["Al + Fe → Al³⁺ + Fe³⁺", "Al³⁺ + Fe³⁺ → Al + Fe", "Al³⁺ + Fe → Al + Fe³⁺", "Al + Fe³⁺ → Al³⁺ + Fe"], answer: 3, explain: "الألومنيوم يتأكسد من Al إلى Al³⁺، وأيونات Fe³⁺ تُختزل إلى Fe." },
+    { text: "13. عند إضافة محلول ثاني كرومات البوتاسيوم المحمضة إلى كبريتات الحديد II، المعادلة الأيونية الموزونة هي:", options: ["Fe²⁺ + Cr₂O₇²⁻ + 14H⁺ → Fe³⁺ + 2Cr³⁺ + 7H₂O", "6Fe²⁺ + Cr₂O₇⁻ + 14H⁺ → 6Fe³⁺ + 2Cr³⁺ + 7H₂O", "Fe²⁺ + Cr₂O₇⁻ + 14H⁺ → Fe³⁺ + 2Cr³⁺ + 7H₂O", "6Fe²⁺ + Cr₂O₇²⁻ + 14H⁺ → 6Fe³⁺ + 2Cr³⁺ + 7H₂O"], answer: 3, explain: "مول واحد من Cr₂O₇²⁻ يكتسب 6 إلكترونات فيؤكسد 6 مولات من Fe²⁺." },
+    { text: "14. في التفاعل: ClO₃⁻(aq) + 5Cl⁻(aq) + 6H⁺(aq) → 3Cl₂(g) + 3H₂O(l)، ما العامل المؤكسد والعامل المختزل؟", options: ["العامل المؤكسد Cl⁻، المختزل ClO₃⁻", "العامل المؤكسد ClO₃⁻، المختزل Cl⁻", "العامل المؤكسد ClO₃⁻، المختزل H⁺", "العامل المؤكسد H⁺، المختزل Cl⁻"], answer: 1, explain: "الكلور في ClO₃⁻ (+5) يُختزل إلى 0 فهو مؤكسد، وفي Cl⁻ (-1) يتأكسد إلى 0 فهو مختزل." },
+    { text: "15. عند وضع ساق من عنصر A ثنائي التكافؤ في محلول لأيونات العنصر B أحادي التكافؤ، فأي مما يلي صحيح؟", options: ["عدد مولات A الذائبة ضعف عدد مولات B المترسبة", "عدد مولات A الذائبة نصف عدد مولات B المترسبة", "عدد مولات A الذائبة تساوي عدد مولات B المترسبة", "عدد مولات A الذائبة ثلاثة أمثال B المترسبة"], answer: 1, explain: "A + 2B⁺ → A²⁺ + 2B؛ كل مول واحد من A يرسب 2 مول من B." },
+    { text: "16. في خلية جلفانية تتكون من قطب A (في محلول A³⁺) وقطب B (في محلول B⁺)، إذا علمت أن (A) يختزل (B⁺)، أي مما يلي صحيح؟", options: ["تقل كتلة القطب (A) وتنتقل الإلكترونات إلى القطب (B)", "عدد المولات المتأكسدة يساوي عدد المولات المختزلة", "تقل كتلة القطب (B) وتنتقل الإلكترونات إلى القطب (A)", "عدد المولات المتأكسدة يساوي ثلاثة أمثال المختزلة"], answer: 0, explain: "(A) عامل مختزل (أنود) يتأكسد فتقل كتلته، وتنتقل الإلكترونات عبر السلك نحو الكاثود (B)." },
+    { text: "17. التفاعل الحادث عند أنود خلية جلفانية هو:", options: ["Ag₂O(s) + Zn(s) → ZnO(s) + 2Ag(s)", "Zn(s) + 2OH⁻(aq) → ZnO(s) + H₂O(l) + 2e⁻", "Ag₂O(s) + H₂O(l) + 2e⁻ → 2Ag(s) + 2OH⁻(aq)", "ZnO(s) + H₂O(l) + 2e⁻ → Zn(s) + 2OH⁻(aq)"], answer: 1, explain: "عند الأنود تحدث أكسدة (فقد إلكترونات)." },
+    { text: "18. من التفاعلات: (1) A + BX → AX + B، (2) C + DX → CX + D، (3) B + CX → BX + C. أي الفلزات لا يمكن أن يكون أنود مع باقي الفلزات؟", options: ["A", "B", "C", "D"], answer: 3, explain: "ترتيب النشاط: A > B > C > D، لذلك D هو الأقل نشاطاً فيكون دائماً كاثود." },
+    { text: "19. أي من الاختيارات التالية لا يمثل تفاعل كاثود؟", options: ["Fe²⁺(aq) → Fe³⁺(aq) + e⁻", "Ag⁺(aq) + e⁻ → Ag(s)", "2H⁺(aq) + 2e⁻ → H₂(g)", "Cl₂(g) + 2e⁻ → 2Cl⁻(aq)"], answer: 0, explain: "تحول Fe²⁺ إلى Fe³⁺ عملية أكسدة (تفاعل أنود)." },
+    { text: "20. خلية جلفانية موضح بها سهم الإلكترونات خارجاً من القطب A إلى القطب B: أي مما يلي يُعد صحيحاً؟", options: ["الخلية جلفانية ويزداد تركيز المحلول (A)", "الخلية جلفانية ويزداد تركيز المحلول (B)", "الخلية تحليلية ويقل تركيز المحلول (A)", "الخلية تحليلية ويقل تركيز المحلول (B)"], answer: 0, explain: "A هو الأنود الذي يتأكسد فتزداد أيوناته في المحلول (A)." },
+    { text: "21. في خلية دانيال (Zn / Zn²⁺ || Cu²⁺ / Cu)، كل ما يأتي يتسبب في توقف مرور التيار الكهربي ما عدا:", options: ["الاستهلاك الكامل لأيونات Cu²⁺", "إزالة القنطرة الملحية", "الاستهلاك الكامل لقطب Zn", "عدم استخدام الفولتميتر"], answer: 3, explain: "الفولتميتر جهاز قياس فقط، ويمكن أن يسري التيار في السلك بدونه." },
+    { text: "22. في خلية جلفانية تتكون من قطب X ثنائي التكافؤ (أنود) وقطب Y ثلاثي التكافؤ (كاثود)، التفاعل الكلي للخلية هو:", options: ["X + Y³⁺ → X²⁺ + Y", "2X³⁺ + 3Y → 2X + 3Y²⁺", "2X + 3Y³⁺ → 2X²⁺ + 3Y", "3X + 2Y³⁺ → 3X²⁺ + 2Y"], answer: 3, explain: "لوزن الإلكترونات (6e⁻): نضرب الأكسدة في 3 والاختزال في 2." },
+    { text: "23. في الخلية الجلفانية: Ni(s) + 2Ag⁺(aq) → Ni²⁺(aq) + 2Ag(s)، أي التغيرات التالية يزيد من زمن استمرار عمل الخلية؟", options: ["زيادة تركيز أيونات الفضة في نصف خلية الكاثود", "إنقاص تركيز أيونات النيكل في نصف خلية الأنود", "إنقاص كتلة الأنود", "زيادة كتلة الكاثود"], answer: 0, explain: "زيادة تركيز كاتيونات الكاثود (Ag⁺) يؤخر استهلاكها فيطيل زمن عمل الخلية." },
+    { text: "24. التفاعل التالي يحدث في خلية جلفانية: 2Cr(s) + 3Cd²⁺(aq) → 2Cr³⁺(aq) + 3Cd(s). أي العبارات تنطبق على هذه الخلية؟", options: ["تزداد كتلة قطب الكروم", "يحدث أكسدة لأيونات قطب الكروم", "تنتقل الإلكترونات من الكادميوم إلى الكروم", "تزداد كتلة قطب الكادميوم"], answer: 3, explain: "الكادميوم هو الكاثود فتترسب أيوناته على سطحه وتزداد كتلته." },
+    { text: "25. في خلية دانيال [Zn=65 , Cu=63.5]، أي مما يلي صحيح؟", options: ["النقص في كتلة الأنود = الزيادة في كتلة الكاثود", "النقص في كتلة الأنود > الزيادة في كتلة الكاثود", "النقص في كتلة الأنود < الزيادة في كتلة الكاثود", "يقل تركيز أيونات الخارصين ويزداد تركيز النحاس"], answer: 1, explain: "لأن الكتلة الذرية للخارصين (65) أكبر من النحاس (63.5)." },
+    { text: "26. أربعة أوانٍ: (1) Zn في ZnSO₄، (2) Zn في CuSO₄، (3) Cu في ZnSO₄، (4) Cu في CuSO₄. أي مما يلي صحيح؟", options: ["عند توصيل (1) مع (4) يصبح (4) أنوداً و(1) كاثوداً", "يحدث تفاعل تلقائي في (2) ويزداد تركيز أيونات النحاس", "عند توصيل (1) مع (4) تنتقل الإلكترونات تلقائياً من (1) إلى (4)", "يحدث تفاعل تلقائي في (3) ويقل تركيز أيونات الخارصين"], answer: 2, explain: "بتوصيل (1) مع (4) تتكون خلية دانيال وتنتقل الإلكترونات من الخارصين (1) إلى النحاس (4)." },
+    { text: "27. العلاقة البيانية بين كتلة الكاثود (M) في خلية دانيال والزمن (T) هي علاقة:", options: ["طردية تبدأ من الصفر", "طردية تبدأ من قيمة ثابتة (كتلة الكاثود الأولية)", "عكسية", "ثابتة لا تتغير"], answer: 1, explain: "كتلة الكاثود تزداد تدريجياً بترسب النحاس بدءاً من كتلته الأصلية قبل التشغيل." },
+    { text: "28. أي مما يلي غير صحيح عن القنطرة الملحية؟", options: ["تحافظ على مستوى السائل", "تعطي الأيونات التي تعادل الشحنات في نصفي الخلية", "تساعد على انفصال المحاليل ومنع الاتصال المباشر", "تعمل على اكتمال الدائرة الكهربية"], answer: 0, explain: "القنطرة الملحية لا علاقة لها بمستوى السائل؛ بل بتعادل الشحنات وإكمال الدائرة." },
+    { text: "29. خلية جلفانية تفاعلها: Pb(s) + 2Ag⁺(aq) → Pb²⁺(aq) + 2Ag(s). أي محلول إلكتروليتي يمكن استخدامه في القنطرة الملحية؟", options: ["KCl", "KNO₃", "NaCl", "Na₂SO₄"], answer: 1, explain: "الكلوريد والكبريتات يرسبان Pb²⁺ وAg⁺، بينما نترات البوتاسيوم KNO₃ لا تتفاعل ولا تكون رواسب." },
+    { text: "30. في الخلية: Fe(s) + Pb²⁺(aq) → Fe²⁺(aq) + Pb(s)، أي مما يلي يمكن أن يُستخدم كإلكتروليت في القنطرة الملحية؟", options: ["كلوريد الصوديوم", "كربونات الصوديوم", "نترات الصوديوم", "الكحول الإيثيلي"], answer: 2, explain: "نترات الصوديوم NaNO₃ إلكتروليت قوي لا يتفاعل مع أيونات نصفي الخلية." },
+    { text: "31. ماذا يحدث عند استخدام كلوريد الكالسيوم CaCl₂ في القنطرة الملحية لخلية دانيال؟", options: ["يقل تركيز أيونات الخارصين عند الأنود", "توقف عمل الخلية بعد فترة قصيرة جداً", "يزداد تركيز أيونات النحاس عند الكاثود", "استمرار عمل الخلية في إنتاج التيار الكهربي"], answer: 3, explain: "CaCl₂ إلكتروليت لا يترسب مع أيونات الخارصين أو النحاس (ZnCl₂ وCuCl₂ ذائبان)." },
+    { text: "32. عند إضافة قطرات من HCl(aq) إلى كل من نصفي الخلية: Zn(s) + Pb²⁺(aq) → Zn²⁺(aq) + Pb(s)، فإن:", options: ["يزداد تركيز أيونات Pb²⁺", "تزداد قيمة emf للخلية", "يقل زمن استهلاك البطارية", "يقل تركيز أيونات Zn²⁺"], answer: 2, explain: "أيونات Cl⁻ ترسب Pb²⁺ على هيئة PbCl₂، فيقل تركيز كاتيونات الكاثود ويقل زمن عمل البطارية." },
+    { text: "33. تم إضافة قطرات قليلة من محلول Na₂S إلى نصف خلية الكاثود في خلية دانيال، أي مما يلي صحيح؟", options: ["تزداد القوة الدافعة الكهربية", "يقل زمن استهلاك الخلية", "يزداد تركيز كاتيونات Cu²⁺", "ينعكس التيار وتقل قيمة emf"], answer: 1, explain: "أيونات الكبريتيد S²⁻ ترسب Cu²⁺ في صورة CuS أسود فيقل تركيزها ويقل زمن عمل الخلية." },
+    { text: "34. في الخلية: Mg(s) + Fe²⁺(aq) → Mg²⁺(aq) + Fe(s)، عند إضافة المزيد من محلول MgCl₂ في نصف خلية الأنود، فإن:", options: ["تتغير إشارة emf ويزداد زمن الاستهلاك", "تتغير إشارة emf ويقل زمن الاستهلاك", "لا تتغير إشارة emf ولا يتغير زمن الاستهلاك", "لا تتغير إشارة emf ويزداد زمن الاستهلاك"], answer: 2, explain: "زيادة Mg²⁺ لا تغير اتجاه التفاعل ولا تستهلك كاتيونات الكاثود أو كتلة الأنود." },
+    { text: "35. أيونات الكبريتات SO₄²⁻ في خلية دانيال:", options: ["تنتقل من الكاثود إلى الأنود وتتأكسد", "تنتقل من الأنود إلى الكاثود وتختزل", "تنتقل من الأنود إلى الكاثود ولا تتأكسد ولا تختزل", "تنتقل من الكاثود إلى الأنود ولا تتأكسد ولا تختزل"], answer: 3, explain: "الأنيونات تتجه نحو نصف خلية الأنود لمعادلة الزيادة في كاتيونات Zn²⁺ ولا تتأكسد أو تُختزل." }
+  ]
+};
+
+let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+let shuffledQuestions = [], startTime = 0, lastStudentResult = null;
+let currentStudent = { code: "-", name: "", stPhone: "", parentPhone: "" };
+
+function formatChem(str) {
+  if (!str) return "";
+  return String(str).replace(/([A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%]+(?:\s+[A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%]+)*)/g, m =>
+    /[A-Za-z\[\]=⇌→√∛×÷≈⇒]/.test(m) ? `<span class="chem" dir="ltr">${m}</span>` : m
+  );
+}
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startQuiz() {
+  const name = document.getElementById("stName").value.trim();
+  const stPhone = document.getElementById("stPhone").value.trim();
+  const parentPhone = document.getElementById("parentPhone").value.trim();
+  const err = document.getElementById("loginError"); err.classList.add("hidden");
+  if (name.length < 3 || stPhone.replace(/\D/g,"").length < 8 || parentPhone.replace(/\D/g,"").length < 8) {
+    err.textContent = "من فضلك أدخل اسم الطالب وأرقام الواتساب بشكل صحيح."; err.classList.remove("hidden"); return;
+  }
+  currentStudent = { code: "-", name, stPhone, parentPhone };
+  shuffledQuestions = config.questions.map((q, idx) => ({ ...q, shuffledOpts: shuffle(q.options.map((t, oi) => ({ text: t, isCorrect: oi === q.answer }))), origIdx: idx }));
+  document.getElementById("questionsContainer").innerHTML = shuffledQuestions.map((q, i) => `
+    <div class="card" id="qcard-${i}">
+      <div class="q-title">${formatChem(q.text)}</div>
+      ${q.shuffledOpts.map((o, oi) => `<label class="option" onclick="selectOpt(this, ${i})"><input type="radio" name="q${i}" value="${oi}" /><span>${formatChem(o.text)}</span></label>`).join("")}
+    </div>`).join("");
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  document.getElementById("qProgress").textContent = `الطالب: ${name} | الأسئلة: ${shuffledQuestions.length}`;
+  startTime = Date.now();
+}
+function selectOpt(el, qIdx) {
+  el.parentElement.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+  el.classList.add("selected");
+  document.getElementById("qcard-" + qIdx)?.classList.remove("q-unanswered");
+}
+function getGrade(p) { return p >= 90 ? "ممتاز" : p >= 80 ? "جيد جداً" : p >= 65 ? "جيد" : p >= 50 ? "مقبول" : "يحتاج مراجعة"; }
+function formatDuration(s) { return s < 60 ? `${s} ثانية` : `${Math.floor(s/60)} دقيقة${s%60 ? ` و ${s%60} ثانية` : ""}`; }
+function submitQuiz(forceSubmit = false) {
+  if (!forceSubmit) {
+    const unanswered = []; let firstMissing = null;
+    shuffledQuestions.forEach((q, i) => {
+      const card = document.getElementById("qcard-" + i); card?.classList.remove("q-unanswered");
+      if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+        unanswered.push(i + 1);
+        if (card) { card.classList.add("q-unanswered"); if (!firstMissing) firstMissing = card; }
+      }
+    });
+    if (unanswered.length > 0) {
+      alert("⚠️ لا يمكن تسليم الواجب قبل الإجابة على جميع الأسئلة!\nالأسئلة المتبقية: " + unanswered.join("، "));
+      firstMissing?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+  }
+  const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+  let score = 0;
+  const reviewHTML = shuffledQuestions.map((q, i) => {
+    const checked = document.querySelector(`input[name="q${i}"]:checked`);
+    const sel = checked ? Number(checked.value) : -1;
+    const ok = sel >= 0 && q.shuffledOpts[sel].isCorrect;
+    if (ok) score++;
+    return `<div class="review-item ${ok ? "ok" : "bad"}"><div style="font-weight:700;margin-bottom:4px;">${formatChem(q.text)}</div><div style="font-size:13px;">إجابتك: ${sel >= 0 ? formatChem(q.shuffledOpts[sel].text) : "لم تتم الإجابة"} ${ok ? "✅" : "❌"}</div>${!ok ? `<div style="font-size:13px;color:#15803d;font-weight:700;">الإجابة الصحيحة: ${formatChem(q.shuffledOpts.find(o => o.isCorrect).text)}</div>` : ""}<div class="explain-box"><b>الشرح:</b> ${formatChem(q.explain)}</div></div>`;
+  }).join("");
+  const total = shuffledQuestions.length, percent = Math.round((score / total) * 100), grade = getGrade(percent);
+  const rec = {
+    quizId: config.quizId, quizTitle: config.title, studentCode: "-", studentName: currentStudent.name,
+    studentPhone: currentStudent.stPhone, parentPhone: currentStudent.parentPhone,
+    score, total, percent, grade, duration: formatDuration(elapsedSec), timestamp: new Date().toLocaleString("ar-EG")
+  };
+  lastStudentResult = rec;
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  document.getElementById("resStudentInfo").textContent = `الطالب/ة: ${rec.studentName} — ${config.lesson2}`;
+  document.getElementById("resScore").textContent = `${score} من ${total}`;
+  document.getElementById("resMeta").textContent = `النسبة: ${percent}% — التقدير: ${grade} — الزمن: ${rec.duration}`;
+  document.getElementById("reviewList").innerHTML = reviewHTML;
+  const syncMsg = document.getElementById("syncMsg"); syncMsg.classList.remove("hidden");
+  syncMsg.textContent = "⏳ جارٍ تسجيل النتيجة لدى المعلم...";
+  fetch(config.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec) })
+    .then(() => { syncMsg.textContent = "✅ تم تسجيل نتيجتك وإرسالها إلى المعلم بنجاح."; })
+    .catch(() => { syncMsg.textContent = "⚠️ تعذر الإرسال التلقائي — احتفظ بالتقرير PDF."; });
+}
+function downloadReportPDF() {
+  if (!lastStudentResult) return;
+  const el = document.getElementById("pdfReportArea");
+  if (typeof html2pdf !== "undefined") html2pdf().set({ margin: 8, filename: `تقرير_واجب_دانيال_${lastStudentResult.studentName}.pdf`, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: "mm", format: "a4" } }).from(el).save();
+  else window.print();
+}
+function downloadCertificatePNG() {
+  if (!lastStudentResult) return;
+  const r = lastStudentResult, c = document.getElementById("certCanvas"), ctx = c.getContext("2d");
+  ctx.fillStyle = "#f0fdfa"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 14; ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
+  ctx.fillStyle = "#0f172a"; ctx.textAlign = "center"; ctx.font = "bold 36px Tahoma"; ctx.fillText("الزتونة في الكيمياء", 450, 100);
+  ctx.fillStyle = "#0f766e"; ctx.font = "bold 28px Tahoma"; ctx.fillText(config.title, 450, 160);
+  ctx.fillStyle = "#1e293b"; ctx.font = "bold 34px Tahoma"; ctx.fillText(`الطالب/ة: ${r.studentName}`, 450, 240);
+  ctx.fillStyle = "#0f766e"; ctx.font = "bold 56px Tahoma"; ctx.fillText(`${r.score} من ${r.total} (${r.percent}%)`, 450, 330);
+  ctx.fillStyle = "#334155"; ctx.font = "bold 26px Tahoma"; ctx.fillText(`التقدير: ${r.grade} | الزمن: ${r.duration}`, 450, 410);
+  ctx.fillStyle = "#475569"; ctx.font = "22px Tahoma"; ctx.fillText("مع أطيب التمنيات بالتفوق والنجاح — مستر : كريم نصر حنفي", 450, 500);
+  const a = document.createElement("a"); a.download = `نتيجة_${r.studentName}.png`; a.href = c.toDataURL("image/png"); a.click();
+}
+</script>
+</body></html>
