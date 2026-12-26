@@ -225,6 +225,11 @@
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .modal-head h2 { font-size: 1.15rem; font-weight: 900; color: #5eead4; }
+    .role-pill {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 800; margin-right: 8px;
+      background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.35);
+    }
     .close-btn { background: rgba(148,163,184,0.16); color: #fff; border: none; width: 34px; height: 34px; border-radius: 8px; font-weight: 900; cursor: pointer; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: #94a3b8; }
@@ -243,6 +248,7 @@
     .mini-copy { background: rgba(20,184,166,0.2); color: #5eead4; }
     .mini-wa-student { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.32); }
     .mini-wa-parent { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+    .assistant-only .admin-only-section { display: none !important; }
 
     .report-title-row {
       display: flex;
@@ -301,7 +307,7 @@
     <div class="hero-inner">
       <div class="brand">
         <div class="logo-wrap">
-          <img src="logo.jpg" alt="الزتونة في الكيمياء" onerror="this.style.display='none'">
+          <img src="logo.png" alt="الزتونة في الكيمياء" onerror="this.src='logo.jpg'; this.onerror=function(){this.style.display='none';};">
         </div>
         <div>
           <h1>الزتونة في الكيمياء</h1>
@@ -342,13 +348,16 @@
 
   <!-- Admin Modal -->
   <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
+    <div class="modal" id="adminModalBox">
       <div class="modal-head">
-        <h2>⚙️ لوحة إدارة المنصة وإضافة الفولدرات</h2>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+          <h2>⚙️ لوحة إدارة المنصة</h2>
+          <span class="role-pill" id="sessionRoleBadge">مدير</span>
+        </div>
         <button class="close-btn" onclick="closeAdmin()">×</button>
       </div>
 
-      <div class="admin-box">
+      <div class="admin-box admin-only-section">
         <h4>➕ إضافة فولدر (باب / وحدة) جديد</h4>
         <div class="form-grid">
           <div class="field"><label>اسم الفولدر</label><input id="newFolderTitle" placeholder="مثال: الباب الرابع: الكيمياء الكهربية"></div>
@@ -369,7 +378,7 @@
         <button class="btn btn-primary" onclick="addFolder()">إضافة الفولدر</button>
       </div>
 
-      <div class="admin-box">
+      <div class="admin-box admin-only-section">
         <h4>📝 إضافة واجب أو اختبار داخل فولدر</h4>
         <div class="form-grid">
           <div class="field"><label>اختر الفولدر</label><select id="itemFolder"></select></div>
@@ -383,14 +392,14 @@
         <button class="btn btn-primary" onclick="addItem()">إضافة العنصر</button>
       </div>
 
-      <div class="admin-box">
+      <div class="admin-box admin-only-section">
         <h4>📋 المحتوى الحالي (تبديل الترتيب / نسخ الرابط / حذف)</h4>
         <div id="adminList"></div>
       </div>
 
       <div class="admin-box">
         <h4>📊 تقارير الطلاب (من Google Sheets)</h4>
-        <div class="form-grid">
+        <div class="form-grid admin-only-section">
           <div class="field" style="grid-column: span 2;">
             <label>رابط Google Apps Script (Web App URL)</label>
             <input id="reportsSheetUrl" value="https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec">
@@ -408,7 +417,7 @@
         <div id="reportsList" style="max-height:260px; overflow-y:auto;"></div>
       </div>
 
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <div class="admin-only-section" style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="exportIndexHtml()">📥 تحميل ملف index.html المحدّث لرفعه على GitHub</button>
       </div>
     </div>
@@ -418,6 +427,7 @@
 
   <script id="portalDataScript">
     const ADMIN_PASS = "12345678kk";
+    const ASSIST_PASS = "assist2026";
     const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec";
     const BASE_URL = window.location.origin + window.location.pathname.replace(/index\.html$/i, "");
 
@@ -483,6 +493,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     let currentFilter = "all";
     let REPORTS_CACHE = [];
+    let currentPortalRole = null;
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -600,14 +611,38 @@
       });
     }
 
+    function applyRoleUI(role) {
+      currentPortalRole = role;
+      const box = document.getElementById("adminModalBox");
+      const badge = document.getElementById("sessionRoleBadge");
+      if (role === "assistant") {
+        box.classList.add("assistant-only");
+        badge.textContent = "مساعد (تقارير فقط)";
+      } else {
+        box.classList.remove("assistant-only");
+        badge.textContent = "مدير";
+      }
+    }
+
     function openAdmin() {
-      const p = prompt("أدخل كلمة مرور المعلم:");
-      if (p !== ADMIN_PASS) return showToast("كلمة المرور غير صحيحة");
+      const p = prompt("أدخل كلمة مرور المدير أو المساعد:");
+      if (p === null) return;
+      const entered = p.trim();
+      if (entered === ADMIN_PASS) {
+        applyRoleUI("admin");
+      } else if (entered === ASSIST_PASS) {
+        applyRoleUI("assistant");
+      } else {
+        return showToast("كلمة المرور غير صحيحة");
+      }
+
       const savedUrl = localStorage.getItem("alzatoona_sheet_url") || DEFAULT_SHEET_URL;
       document.getElementById("reportsSheetUrl").value = savedUrl;
-      renderAdmin();
+      if (currentPortalRole === "admin") renderAdmin();
       document.getElementById("adminModal").classList.add("show");
+      if (currentPortalRole === "assistant") loadStudentReports();
     }
+
     function closeAdmin() { document.getElementById("adminModal").classList.remove("show"); }
 
     function renderAdmin() {
@@ -637,6 +672,7 @@
     }
 
     function moveItem(fid, idx, dir) {
+      if (currentPortalRole !== "admin") return;
       const folder = PORTAL_DATA.find(f => f.id === fid);
       if (!folder) return;
       const newIdx = idx + dir;
@@ -650,6 +686,7 @@
     }
 
     function addFolder() {
+      if (currentPortalRole !== "admin") return;
       const title = document.getElementById("newFolderTitle").value.trim();
       const subtitle = document.getElementById("newFolderSub").value.trim();
       const icon = document.getElementById("newFolderIcon").value || "🧪";
@@ -661,6 +698,7 @@
     }
 
     function addItem() {
+      if (currentPortalRole !== "admin") return;
       const fid = document.getElementById("itemFolder").value;
       const folder = PORTAL_DATA.find(f => f.id === fid);
       const title = document.getElementById("itemTitle").value.trim();
@@ -683,20 +721,25 @@
     }
 
     function deleteFolder(fid) {
+      if (currentPortalRole !== "admin") return;
       if (!confirm("حذف الفولدر وكل ما بداخله؟")) return;
       PORTAL_DATA = PORTAL_DATA.filter(f => f.id !== fid);
       renderAdmin(); renderFolders();
     }
     function deleteItem(fid, iid) {
+      if (currentPortalRole !== "admin") return;
       const folder = PORTAL_DATA.find(f => f.id === fid);
       if (folder) folder.items = folder.items.filter(i => i.id !== iid);
       renderAdmin(); renderFolders();
     }
 
     function exportIndexHtml() {
+      if (currentPortalRole !== "admin") return;
       const clone = document.documentElement.cloneNode(true);
       const modal = clone.querySelector("#adminModal");
       if (modal) modal.classList.remove("show");
+      const box = clone.querySelector("#adminModalBox");
+      if (box) box.classList.remove("assistant-only");
       clone.querySelectorAll(".folder").forEach(el => el.classList.remove("open"));
       const dataToSave = PORTAL_DATA.map(f => ({ ...f, open: false }));
       const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
@@ -848,7 +891,7 @@
       if (!r) return;
 
       const label = arabicQuizLabel(getReportLabel(r));
-      const logoUrl = (BASE_URL.endsWith("/") ? BASE_URL : BASE_URL + "/") + "logo.jpg";
+      const logoUrl = (BASE_URL.endsWith("/") ? BASE_URL : BASE_URL + "/") + "logo.png";
       const win = window.open("", "_blank");
       if (!win) return showToast("يرجى السماح بالنوافذ المنبثقة لفتح التقرير");
       win.document.write(`
