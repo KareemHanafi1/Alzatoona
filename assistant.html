@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>بوابة المساعد — الزتونة في الكيمياء (أ/ كريم حنفي)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #06131a;
+      --bg-card: rgba(12, 29, 38, 0.85);
+      --primary: #14b8a6;
+      --primary-glow: rgba(20, 184, 166, 0.35);
+      --text: #f0fdfa;
+      --muted: #94a3b8;
+      --border: rgba(45, 212, 191, 0.22);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
+    body {
+      background: radial-gradient(circle at 15% 15%, #0d3b3e 0%, var(--bg-dark) 45%, #040b0f 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 148, 136, 0.16);
+    }
+    .head-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      width: 58px; height: 58px; border-radius: 15px; object-fit: cover;
+      border: 2px solid #2dd4bf; background: #06131a;
+    }
+    .brand h1 { font-size: 1.45rem; font-weight: 900; color: #5eead4; }
+    .brand p { font-size: 0.88rem; color: #cbd5e1; }
+    .badge {
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: #99f6e4;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    main { max-width: 980px; width: 100%; margin: 26px auto 50px; padding: 0 18px; flex: 1; }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .login-box { max-width: 420px; margin: 40px auto; text-align: center; }
+    .login-box h2 { color: #5eead4; font-size: 1.25rem; margin-bottom: 10px; }
+    .login-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    input, select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #06131a;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #042f2e;
+      width: 100%;
+    }
+    .btn-primary:hover { box-shadow: 0 0 18px var(--primary-glow); }
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 220px auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) { .toolbar { grid-template-columns: 1fr; } }
+    .report-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: rgba(6, 19, 26, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .report-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-btn { padding: 6px 11px; border-radius: 8px; border: none; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+    .btn-pdf { background: rgba(20, 184, 166, 0.2); color: #5eead4; }
+    .btn-parent { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .btn-student { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #14b8a6; color: #042f2e; padding: 10px 18px; border-radius: 10px;
+      font-weight: 800; font-size: 0.88rem; display: none; z-index: 200;
+    }
+    .toast.show { display: block; }
+    footer {
+      text-align: center; padding: 18px; font-size: 0.84rem; color: var(--muted);
+      border-top: 1px solid var(--border); background: rgba(6, 19, 26, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <div class="brand">
+        <img src="logo.jpg" alt="الزتونة في الكيمياء" onerror="this.style.display='none'">
+        <div>
+          <h1>بوابة المساعد — الزتونة في الكيمياء</h1>
+          <p>إرسال تقارير الطلاب وأولياء الأمور — أ/ كريم حنفي</p>
+        </div>
+      </div>
+      <span class="badge">صلاحية إرسال التقارير فقط</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="loginPanel" class="panel login-box">
+      <h2>تسجيل دخول المساعد</h2>
+      <p>أدخل كلمة المرور المخصصة للمساعد للوصول إلى التقارير.</p>
+      <input type="password" id="passInput" placeholder="كلمة مرور المساعد" style="margin-bottom:12px;">
+      <button class="btn btn-primary" onclick="loginAssistant()">دخول</button>
+    </div>
+
+    <div id="appPanel" class="panel" style="display:none;">
+      <div class="toolbar">
+        <input id="searchInput" placeholder="ابحث باسم الطالب أو الكود..." oninput="renderReports()">
+        <select id="quizFilter" onchange="renderReports()">
+          <option value="all">كل الواجبات والاختبارات</option>
+          <option value="ksp-quiz-10">اختبار: حاصل الإذابة - الباب الثالث</option>
+          <option value="ksp-hw">واجب: حاصل الإذابة - الباب الثالث</option>
+          <option value="daniell-quiz-15">اختبار: خلية دانيال الشامل - الباب الرابع</option>
+          <option value="daniell-hw-35">واجب: خلية دانيال - الباب الرابع</option>
+        </select>
+        <button class="btn btn-primary" style="width:auto;" onclick="loadReports()">🔄 تحديث</button>
+      </div>
+      <div id="reportsList"></div>
+    </div>
+  </main>
+
+  <footer>© <span id="year"></span> منصة الزتونة في الكيمياء — أ/ كريم حنفي</footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ASSISTANT_PASS = "assist2026";
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec";
+    const BASE_URL = window.location.origin + window.location.pathname.replace(/assistant\.html$/i, "");
+    let REPORTS = [];
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function loginAssistant() {
+      const val = document.getElementById("passInput").value.trim();
+      if (val !== ASSISTANT_PASS) return showToast("كلمة المرور غير صحيحة");
+      document.getElementById("loginPanel").style.display = "none";
+      document.getElementById("appPanel").style.display = "block";
+      loadReports();
+    }
+
+    function formatQuizLabel(quizId, customLabel) {
+      if (customLabel && String(customLabel).trim()) return String(customLabel).trim();
+      const map = {
+        "ksp-quiz-10": "اختبار: حاصل الإذابة - الباب الثالث",
+        "ksp-hw": "واجب: حاصل الإذابة - الباب الثالث",
+        "daniell-quiz-15": "اختبار: خلية دانيال الشامل - الباب الرابع",
+        "daniell-hw-35": "واجب: خلية دانيال - الباب الرابع"
+      };
+      return map[quizId] || quizId || "-";
+    }
+
+    function normalizePhone(raw) {
+      let phone = String(raw || "").replace(/[^0-9]/g, "");
+      if (phone.startsWith("01") && phone.length === 11) phone = "2" + phone;
+      if (phone.startsWith("05") && phone.length === 10) phone = "966" + phone.substring(1);
+      return phone;
+    }
+
+    function buildReportMessage(r, target) {
+      const quizLabel = formatQuizLabel(r.quizId, r.quizLabel);
+      const greeting = target === "student"
+        ? `\uD83C\uDF1F \u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643 \u064A\u0627 \u0628\u0637\u0644: ${r.studentName}`
+        : `\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC66 \u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064A\u0643\u0645 \u0648\u0644\u064A \u0623\u0645\u0631 \u0627\u0644\u0637\u0627\u0644\u0628: ${r.studentName}`;
+
+      return [
+        "\u2728 \u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064A\u0643\u0645 \u0648\u0631\u062D\u0645\u0629 \u0627\u0644\u0644\u0647 \u0648\u0628\u0631\u0643\u0627\u062A\u0647",
+        greeting,
+        "\uD83E\uDDEA \u062A\u0642\u0631\u064A\u0631 \u0623\u062F\u0627\u0621 \u0641\u064A \u0645\u0646\u0635\u0629 \u0627\u0644\u0632\u062A\u0648\u0646\u0629 \u0641\u064A \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621:",
+        `\uD83D\uDCCC ${quizLabel}`,
+        `\u2705 \u0627\u0644\u062F\u0631\u062C\u0629: ${r.score} \u0645\u0646 ${r.total}`,
+        `\uD83D\uDCCA \u0627\u0644\u0646\u0633\u0628\u0629: ${r.percent}% (${r.grade})`,
+        `\u23F1\uFE0F \u0627\u0644\u0632\u0645\u0646: ${r.duration}`,
+        "\uD83D\uDC4B \u0645\u0639 \u062A\u062D\u064A\u0627\u062A \u0623/ \u0643\u0631\u064A\u0645 \u062D\u0646\u0641\u064A"
+      ].join("\n");
+    }
+
+    function loadReports() {
+      const list = document.getElementById("reportsList");
+      list.innerHTML = `<div style="color:#94a3b8;padding:10px;">⏳ جاري تحميل النتائج...</div>`;
+      fetch(SHEET_URL)
+        .then(r => r.json())
+        .then(res => {
+          if (res.status !== "ok") throw new Error("خطأ");
+          REPORTS = (res.data || []).reverse();
+          renderReports();
+        })
+        .catch(() => {
+          list.innerHTML = `<div style="color:#fca5a5;padding:10px;">⚠️ تعذر جلب البيانات من الشيت.</div>`;
+        });
+    }
+
+    function getFiltered() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const quiz = document.getElementById("quizFilter").value;
+      return REPORTS.filter(r => {
+        const matchQuiz = quiz === "all" || r.quizId === quiz;
+        const matchText = !q || (r.studentName || "").toLowerCase().includes(q) || (r.studentCode || "").toLowerCase().includes(q);
+        return matchQuiz && matchText;
+      });
+    }
+
+    function renderReports() {
+      const filtered = getFiltered();
+      const list = document.getElementById("reportsList");
+      if (!filtered.length) {
+        list.innerHTML = `<div style="color:#94a3b8;padding:10px;">لا توجد نتائج مطابقة.</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map((r, i) => `
+        <div class="report-item">
+          <div>
+            <strong>${r.studentName}</strong>
+            <div class="report-meta">${formatQuizLabel(r.quizId, r.quizLabel)} • ${r.score}/${r.total} (${r.percent}%) • ${r.timestamp}</div>
+          </div>
+          <div class="actions">
+            <button class="mini-btn btn-pdf" onclick="openPDF(${i})">📄 PDF</button>
+            <button class="mini-btn btn-parent" onclick="sendWA(${i}, 'parent')">📲 ولي الأمر</button>
+            <button class="mini-btn btn-student" onclick="sendWA(${i}, 'student')">📱 الطالب</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function sendWA(i, target) {
+      const r = getFiltered()[i];
+      if (!r) return;
+      const raw = target === "student" ? r.studentPhone : r.parentPhone;
+      const phone = normalizePhone(raw);
+      if (!phone) return showToast(target === "student" ? "لا يوجد رقم واتساب للطالب" : "لا يوجد رقم واتساب لولي الأمر");
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(buildReportMessage(r, target)), "_blank");
+    }
+
+    function openPDF(i) {
+      const r = getFiltered()[i];
+      if (!r) return;
+      const logoUrl = (BASE_URL.endsWith("/") ? BASE_URL : BASE_URL + "/") + "logo.jpg";
+      const quizLabel = formatQuizLabel(r.quizId, r.quizLabel);
+      const win = window.open("", "_blank");
+      win.document.write(`
+        <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير الطالب - ${r.studentName}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+        <style>
+          body{font-family:'Cairo',sans-serif;padding:30px;background:#f9fafb;color:#111827;}
+          .card{max-width:650px;margin:auto;background:#fff;border:2px solid #0b4f4a;border-radius:14px;padding:28px;}
+          .head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+          .head img{width:64px;height:64px;border-radius:14px;object-fit:cover;border:1.5px solid #0b4f4a;}
+          h1{color:#0b4f4a;margin:0 0 4px;font-size:24px;}
+          .sub{color:#6b7280;font-size:14px;}
+          table{width:100%;border-collapse:collapse;margin-top:12px;}
+          td{padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:15px;}
+          td:first-child{font-weight:800;color:#0b4f4a;width:40%;}
+          .score{text-align:center;background:#e6f2f1;padding:14px;border-radius:10px;margin:18px 0;font-size:22px;font-weight:800;color:#0b4f4a;}
+        </style></head><body>
+        <div class="card">
+          <div class="head">
+            <img src="${logoUrl}" alt="الزتونة في الكيمياء" onerror="this.style.display='none'">
+            <div>
+              <h1>منصة الزتونة في الكيمياء</h1>
+              <div class="sub">تقرير أداء الطالب الرسمي — إعداد أ/ كريم حنفي</div>
+            </div>
+          </div>
+          <div class="score">الدرجة: ${r.score} من ${r.total} (${r.percent}%) — ${r.grade}</div>
+          <table>
+            <tr><td>اسم الطالب</td><td>${r.studentName}</td></tr>
+            <tr><td>كود الطالب</td><td>${r.studentCode || "-"}</td></tr>
+            <tr><td>الاختبار / الواجب</td><td>${quizLabel}</td></tr>
+            <tr><td>تاريخ ووقت التسليم</td><td>${r.timestamp}</td></tr>
+            <tr><td>الزمن المستغرق</td><td>${r.duration}</td></tr>
+            <tr><td>واتساب الطالب</td><td>${r.studentPhone || "-"}</td></tr>
+            <tr><td>واتساب ولي الأمر</td><td>${r.parentPhone || "-"}</td></tr>
+          </table>
+        </div>
+        <script>window.onload=function(){window.print();}<\/script>
+        </body></html>
+      `);
+      win.document.close();
+    }
+  </script>
+</body>
+</html>
