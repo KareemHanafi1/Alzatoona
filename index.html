@@ -131,7 +131,6 @@
       color: #042f2e; border-color: transparent; box-shadow: 0 0 16px var(--primary-glow);
     }
 
-    /* Folders Grid (side by side initially) */
     #foldersContainer {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -647,6 +646,8 @@
 
     function exportIndexHtml() {
       const clone = document.documentElement.cloneNode(true);
+      const modal = clone.querySelector("#adminModal");
+      if (modal) modal.classList.remove("show");
       clone.querySelectorAll(".folder").forEach(el => el.classList.remove("open"));
       const dataToSave = PORTAL_DATA.map(f => ({ ...f, open: false }));
       const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
