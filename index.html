@@ -69,11 +69,14 @@
     }
     .brand { display: flex; align-items: center; gap: 20px; }
     .logo-wrap {
-      position: relative; width: 78px; height: 78px; border-radius: 20px; padding: 3px;
-      background: linear-gradient(135deg, #2dd4bf, #f59e0b);
-      box-shadow: 0 0 28px var(--primary-glow); flex-shrink: 0;
+      position: relative; width: 82px; height: 82px; border-radius: 20px; padding: 0;
+      background: transparent;
+      box-shadow: none; flex-shrink: 0; overflow: hidden;
     }
-    .logo-wrap img { width: 100%; height: 100%; border-radius: 17px; object-fit: cover; background: #06131a; display: block; }
+    .logo-wrap img {
+      width: 100%; height: 100%; border-radius: 18px; object-fit: cover;
+      background: transparent; display: block;
+    }
     .brand h1 {
       font-size: 1.9rem; font-weight: 900;
       background: linear-gradient(90deg, #ffffff, #5eead4);
@@ -217,7 +220,7 @@
     .modal-backdrop.show { display: flex; }
     .modal {
       background: var(--bg-card-solid); border: 1px solid var(--border); color: var(--text);
-      width: 100%; max-width: 740px; max-height: 88vh; overflow-y: auto; border-radius: 18px;
+      width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto; border-radius: 18px;
       padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
@@ -235,11 +238,12 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       padding: 9px 12px; background: rgba(12, 29, 38, 0.9); border: 1px solid var(--border); border-radius: 9px; margin-bottom: 6px; font-size: 0.84rem;
     }
-    .mini-btn { padding: 5px 9px; border-radius: 7px; border: none; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .mini-btn { padding: 5px 9px; border-radius: 7px; border: none; font-size: 0.76rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .mini-del { background: rgba(239,68,68,0.2); color: #fca5a5; }
     .mini-copy { background: rgba(20,184,166,0.2); color: #5eead4; }
+    .mini-wa-student { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.32); }
+    .mini-wa-parent { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
 
-    /* شارة نوع النتيجة (واجب / اختبار) */
     .report-title-row {
       display: flex;
       align-items: center;
@@ -264,6 +268,11 @@
       background: rgba(245, 158, 11, 0.18);
       color: #fbbf24;
       border-color: rgba(251, 191, 36, 0.4);
+    }
+    .result-meta {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-top: 3px;
     }
 
     .toast {
@@ -703,6 +712,17 @@
       showToast("تم تحميل index.html المحدّث — ارفعه على GitHub!");
     }
 
+    function arabicQuizLabel(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "غير محدد";
+      return s
+        .replace(/واجب\s*KSP\s*\(45\)/i, "واجب حاصل الإذابة (45 سؤال)")
+        .replace(/اختبار\s*KSP\s*\(10\)/i, "اختبار حاصل الإذابة (10 أسئلة)")
+        .replace(/واجب\s*دانيال\s*\(35\)/i, "واجب خلية دانيال (35 سؤال)")
+        .replace(/اختبار\s*دانيال\s*\(15\)/i, "اختبار خلية دانيال (15 سؤال)")
+        .replace(/\bKSP\b/gi, "حاصل الإذابة");
+    }
+
     function getReportLabel(r) {
       if (!r) return "-";
       return String(
@@ -714,6 +734,23 @@
         formatQuizLabel(r.quizId) ||
         "-"
       ).trim();
+    }
+
+    function formatTimestampDisplay(raw) {
+      if (!raw) return "";
+      const s = String(raw).trim();
+      const gmtIdx = s.indexOf(" GMT");
+      return gmtIdx !== -1 ? s.slice(0, gmtIdx) : s;
+    }
+
+    function normalizeWhatsAppPhone(raw) {
+      let phone = String(raw ?? "").replace(/[^0-9]/g, "");
+      if (!phone) return "";
+      if (phone.startsWith("00")) phone = phone.slice(2);
+      if (phone.startsWith("01") && phone.length === 11) phone = "2" + phone;
+      else if (phone.startsWith("05") && phone.length === 10) phone = "966" + phone.slice(1);
+      else if (phone.startsWith("5") && phone.length === 9) phone = "966" + phone;
+      return phone;
     }
 
     function getFilteredReports() {
@@ -781,6 +818,10 @@
         const label = getReportLabel(r);
         const isQuiz = r.examType === "اختبار" || label.includes("اختبار");
         const badgeCls = isQuiz ? "report-badge-quiz" : "report-badge-hw";
+        const ts = escapeHtml(formatTimestampDisplay(r.timestamp || r["وقت التسليم"]));
+        const studentPhone = normalizeWhatsAppPhone(r.studentPhone || r["واتساب الطالب"]);
+        const parentPhone = normalizeWhatsAppPhone(r.parentPhone || r["واتساب ولي الأمر"]);
+
         return `
         <div class="admin-list-item" style="flex-wrap:wrap;">
           <div>
@@ -788,13 +829,14 @@
               <strong>${escapeHtml(r.studentName || r["اسم الطالب"] || "-")}</strong>
               <span class="report-badge ${badgeCls}">${escapeHtml(label)}</span>
             </div>
-            <div style="font-size:0.76rem;color:#94a3b8;margin-top:3px;">
-              ${escapeHtml(r.score)}/${escapeHtml(r.total)} (${escapeHtml(r.percent)}%) • ${escapeHtml(r.timestamp)}
+            <div class="result-meta">
+              ${escapeHtml(r.score)}/${escapeHtml(r.total)} · (${escapeHtml(r.percent)}%) · <span dir="ltr" style="unicode-bidi:isolate;">${ts}</span>
             </div>
           </div>
-          <div style="display:flex;gap:6px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="mini-btn mini-copy" onclick="downloadStudentPDF(${idx})">📄 PDF</button>
-            <button class="mini-btn" style="background:rgba(16,185,129,0.2);color:#6ee7b7;" onclick="sendStudentWA(${idx})">📲 واتساب</button>
+            <button class="mini-btn mini-wa-student" ${studentPhone ? "" : "disabled style='opacity:0.45;cursor:not-allowed;'"} onclick="sendStudentWA(${idx}, 'student')">📲 واتساب الطالب</button>
+            <button class="mini-btn mini-wa-parent" ${parentPhone ? "" : "disabled style='opacity:0.45;cursor:not-allowed;'"} onclick="sendStudentWA(${idx}, 'parent')">👨‍👩‍👧 واتساب ولي الأمر</button>
           </div>
         </div>
       `;
@@ -805,7 +847,7 @@
       const r = getFilteredReports()[idx];
       if (!r) return;
 
-      const label = getReportLabel(r);
+      const label = arabicQuizLabel(getReportLabel(r));
       const logoUrl = (BASE_URL.endsWith("/") ? BASE_URL : BASE_URL + "/") + "logo.jpg";
       const win = window.open("", "_blank");
       if (!win) return showToast("يرجى السماح بالنوافذ المنبثقة لفتح التقرير");
@@ -838,7 +880,7 @@
             <tr><td>اسم الطالب</td><td>${escapeHtml(r.studentName)}</td></tr>
             <tr><td>كود الطالب</td><td>${escapeHtml(r.studentCode || "-")}</td></tr>
             <tr><td>الاختبار / الواجب</td><td>${escapeHtml(label)}</td></tr>
-            <tr><td>تاريخ ووقت التسليم</td><td>${escapeHtml(r.timestamp)}</td></tr>
+            <tr><td>تاريخ ووقت التسليم</td><td>${escapeHtml(formatTimestampDisplay(r.timestamp))}</td></tr>
             <tr><td>الزمن المستغرق</td><td>${escapeHtml(r.duration || "-")}</td></tr>
             <tr><td>واتساب الطالب</td><td>${escapeHtml(r.studentPhone || "-")}</td></tr>
             <tr><td>واتساب ولي الأمر</td><td>${escapeHtml(r.parentPhone || "-")}</td></tr>
@@ -853,37 +895,70 @@
 
     function formatQuizLabel(quizId) {
       const map = {
-        "ksp-quiz-10": "اختبار: حاصل الإذابة - الباب الثالث",
-        "ksp-hw": "واجب: حاصل الإذابة - الباب الثالث",
-        "ksp-hw-wafi-2027-45": "واجب: حاصل الإذابة - الوافي 2027 (45 سؤالاً)",
-        "daniell-quiz-15": "اختبار: خلية دانيال الشامل - الباب الرابع",
-        "daniell-hw-35": "واجب: خلية دانيال - الباب الرابع"
+        "ksp-quiz-10": "اختبار حاصل الإذابة (10 أسئلة)",
+        "ksp-hw": "واجب حاصل الإذابة (45 سؤال)",
+        "ksp-hw-wafi-2027-45": "واجب حاصل الإذابة - الوافي 2027 (45 سؤال)",
+        "daniell-quiz-15": "اختبار خلية دانيال (15 سؤال)",
+        "daniell-hw-35": "واجب خلية دانيال (35 سؤال)"
       };
       return map[quizId] || quizId || "-";
     }
 
-    function sendStudentWA(idx) {
-      const r = getFilteredReports()[idx];
-      if (!r) return;
-      let phone = String(r.parentPhone || "").replace(/[^0-9]/g, "");
-      if (phone.startsWith("01") && phone.length === 11) phone = "2" + phone;
-      if (phone.startsWith("05") && phone.length === 10) phone = "966" + phone.substring(1);
-      if (!phone) return showToast("لا يوجد رقم واتساب لولي الأمر");
-
-      const quizLabel = getReportLabel(r);
+    function buildWhatsAppMessage(r, target) {
+      const quizLabel = arabicQuizLabel(getReportLabel(r));
+      const studentName = r.studentName || r["اسم الطالب"] || "الطالب";
+      const score = r.score ?? r["الدرجة"] ?? 0;
+      const total = r.total ?? r["الإجمالي"] ?? 0;
+      const percent = r.percent ?? r["النسبة %"] ?? 0;
+      const grade = r.grade || r["التقدير"] || "-";
+      const duration = r.duration || r["الزمن"] || "-";
       const rlm = "\u200F";
       const lrm = "\u200E";
-      const msg =
+
+      if (target === "student") {
+        return (
+          rlm + "أهلاً بك يا *" + studentName + "* 👋\n" +
+          rlm + "تم تسجيل نتيجتك في *" + quizLabel + "*:\n" +
+          "━━━━━━━━━━━━━━\n" +
+          rlm + "• الدرجة: " + lrm + score + " / " + total + " (" + percent + "%)\n" +
+          rlm + "• التقدير: *" + grade + "*\n" +
+          rlm + "• الزمن المستغرق: " + lrm + duration + "\n" +
+          "━━━━━━━━━━━━━━\n" +
+          rlm + "استمر في المتابعة والتفوق — أ/ كريم نصر حنفي"
+        );
+      }
+
+      return (
         rlm + "السلام عليكم ورحمة الله وبركاته\n" +
-        rlm + "ولي أمر الطالب/ة: *" + (r.studentName || "") + "*\n" +
+        rlm + "ولي أمر الطالب/ة: *" + studentName + "*\n" +
         rlm + "نتيجة الطالب في *" + quizLabel + "*:\n" +
         "━━━━━━━━━━━━━━\n" +
-        rlm + "• الدرجة: " + lrm + r.score + " / " + r.total + " (" + r.percent + "%)\n" +
-        rlm + "• التقدير: *" + (r.grade || "-") + "*\n" +
-        rlm + "• الزمن المستغرق: " + lrm + (r.duration || "-") + "\n" +
+        rlm + "• الدرجة: " + lrm + score + " / " + total + " (" + percent + "%)\n" +
+        rlm + "• التقدير: *" + grade + "*\n" +
+        rlm + "• الزمن المستغرق: " + lrm + duration + "\n" +
         "━━━━━━━━━━━━━━\n" +
-        rlm + "منصة الزتونة في الكيمياء — أ/ كريم نصر حنفي";
+        rlm + "منصة الزتونة في الكيمياء — أ/ كريم نصر حنفي"
+      );
+    }
 
+    function sendStudentWA(idx, target = "parent") {
+      const r = getFilteredReports()[idx];
+      if (!r) return;
+
+      const rawPhone = target === "student"
+        ? (r.studentPhone || r["واتساب الطالب"])
+        : (r.parentPhone || r["واتساب ولي الأمر"]);
+      const phone = normalizeWhatsAppPhone(rawPhone);
+
+      if (!phone) {
+        return showToast(
+          target === "student"
+            ? "لا يوجد رقم واتساب للطالب"
+            : "لا يوجد رقم واتساب لولي الأمر"
+        );
+      }
+
+      const msg = buildWhatsAppMessage(r, target);
       window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
     }
 
