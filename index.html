@@ -706,6 +706,16 @@
       win.document.close();
     }
 
+    function formatQuizLabel(quizId) {
+      const map = {
+        "ksp-quiz-10": "حاصل الإذابة - الباب الثالث",
+        "ksp-hw": "واجب حاصل الإذابة - الباب الثالث",
+        "daniell-quiz-15": "اختبار خلية دانيال الشامل - الباب الرابع",
+        "daniell-hw-35": "واجب خلية دانيال - الباب الرابع"
+      };
+      return map[quizId] || quizId || "-";
+    }
+
     function sendStudentWA(idx) {
       const q = (document.getElementById("reportSearch").value || "").trim().toLowerCase();
       const filtered = REPORTS_CACHE.filter(r =>
@@ -717,7 +727,18 @@
       if (phone.startsWith("01") && phone.length === 11) phone = "2" + phone;
       if (phone.startsWith("05") && phone.length === 10) phone = "966" + phone.substring(1);
       if (!phone) return showToast("لا يوجد رقم واتساب لولي الأمر");
-      const msg = `السلام عليكم ولي أمر الطالب: ${r.studentName}\nتقرير أداء الطالب في منصة الزتونة في الكيمياء:\n📌 الاختبار: ${r.quizId}\n✅ الدرجة: ${r.score} من ${r.total}\n📊 النسبة: ${r.percent}% (${r.grade})\n⏱ الزمن: ${r.duration}\nمع تحيات أ/ كريم نصر حنفي`;
+
+      const quizLabel = formatQuizLabel(r.quizId);
+      const msg =
+        "السلام عليكم ورحمة الله وبركاته\n" +
+        `السلام عليكم ولي أمر الطالب: ${r.studentName}\n` +
+        "تقرير أداء الطالب في منصة الزتونة في الكيمياء:\n" +
+        `- الاختبار: ${quizLabel}\n` +
+        `- الدرجة: ${r.score} من ${r.total}\n` +
+        `- النسبة: ${r.percent}% (${r.grade})\n` +
+        `- الزمن: ${r.duration}\n` +
+        "مع تحيات أ/ كريم نصر حنفي";
+
       window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
     }
 
