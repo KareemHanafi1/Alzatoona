@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>بوابة المساعد — الزتونة في الكيمياء (أ/ كريم حنفي)</title>
+  <title>بوابة المساعد — الزتونة في الكيمياء (أ/ كريم نصر حنفي)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -98,7 +98,7 @@
     .btn-primary:hover { box-shadow: 0 0 18px var(--primary-glow); }
     .toolbar {
       display: grid;
-      grid-template-columns: 1fr 220px auto;
+      grid-template-columns: 1fr 240px auto;
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -140,7 +140,7 @@
         <img src="logo.jpg" alt="الزتونة في الكيمياء" onerror="this.style.display='none'">
         <div>
           <h1>بوابة المساعد — الزتونة في الكيمياء</h1>
-          <p>إرسال تقارير الطلاب وأولياء الأمور — أ/ كريم حنفي</p>
+          <p>إرسال تقارير الطلاب وأولياء الأمور — أ/ كريم نصر حنفي</p>
         </div>
       </div>
       <span class="badge">صلاحية إرسال التقارير فقط</span>
@@ -151,7 +151,7 @@
     <div id="loginPanel" class="panel login-box">
       <h2>تسجيل دخول المساعد</h2>
       <p>أدخل كلمة المرور المخصصة للمساعد للوصول إلى التقارير.</p>
-      <input type="password" id="passInput" placeholder="كلمة مرور المساعد" style="margin-bottom:12px;">
+      <input type="password" id="passInput" placeholder="كلمة مرور المساعد" style="margin-bottom:12px;" onkeydown="if(event.key==='Enter')loginAssistant()">
       <button class="btn btn-primary" onclick="loginAssistant()">دخول</button>
     </div>
 
@@ -161,7 +161,8 @@
         <select id="quizFilter" onchange="renderReports()">
           <option value="all">كل الواجبات والاختبارات</option>
           <option value="ksp-quiz-10">اختبار: حاصل الإذابة - الباب الثالث</option>
-          <option value="ksp-hw">واجب: حاصل الإذابة - الباب الثالث</option>
+          <option value="ksp-hw">واجب: حاصل الإذابة - الباب الثالث (القديم)</option>
+          <option value="ksp-hw-wafi-2027-45">واجب: حاصل الإذابة - الوافي 2027 (45 سؤالاً)</option>
           <option value="daniell-quiz-15">اختبار: خلية دانيال الشامل - الباب الرابع</option>
           <option value="daniell-hw-35">واجب: خلية دانيال - الباب الرابع</option>
         </select>
@@ -171,7 +172,7 @@
     </div>
   </main>
 
-  <footer>© <span id="year"></span> منصة الزتونة في الكيمياء — أ/ كريم حنفي</footer>
+  <footer>© <span id="year"></span> منصة الزتونة في الكيمياء — أ/ كريم نصر حنفي</footer>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -181,6 +182,15 @@
     let REPORTS = [];
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -202,6 +212,7 @@
       const map = {
         "ksp-quiz-10": "اختبار: حاصل الإذابة - الباب الثالث",
         "ksp-hw": "واجب: حاصل الإذابة - الباب الثالث",
+        "ksp-hw-wafi-2027-45": "واجب: حاصل الإذابة - الوافي 2027 (45 سؤالاً)",
         "daniell-quiz-15": "اختبار: خلية دانيال الشامل - الباب الرابع",
         "daniell-hw-35": "واجب: خلية دانيال - الباب الرابع"
       };
@@ -218,18 +229,18 @@
     function buildReportMessage(r, target) {
       const quizLabel = formatQuizLabel(r.quizId, r.quizLabel);
       const greeting = target === "student"
-        ? `\uD83C\uDF1F \u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643 \u064A\u0627 \u0628\u0637\u0644: ${r.studentName}`
-        : `\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC66 \u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064A\u0643\u0645 \u0648\u0644\u064A \u0623\u0645\u0631 \u0627\u0644\u0637\u0627\u0644\u0628: ${r.studentName}`;
+        ? `🌟 مرحباً بك يا بطل: ${r.studentName}`
+        : `👨‍👩‍👦 السلام عليكم ولي أمر الطالب: ${r.studentName}`;
 
       return [
-        "\u2728 \u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064A\u0643\u0645 \u0648\u0631\u062D\u0645\u0629 \u0627\u0644\u0644\u0647 \u0648\u0628\u0631\u0643\u0627\u062A\u0647",
+        "✨ السلام عليكم ورحمة الله وبركاته",
         greeting,
-        "\uD83E\uDDEA \u062A\u0642\u0631\u064A\u0631 \u0623\u062F\u0627\u0621 \u0641\u064A \u0645\u0646\u0635\u0629 \u0627\u0644\u0632\u062A\u0648\u0646\u0629 \u0641\u064A \u0627\u0644\u0643\u064A\u0645\u064A\u0627\u0621:",
-        `\uD83D\uDCCC ${quizLabel}`,
-        `\u2705 \u0627\u0644\u062F\u0631\u062C\u0629: ${r.score} \u0645\u0646 ${r.total}`,
-        `\uD83D\uDCCA \u0627\u0644\u0646\u0633\u0628\u0629: ${r.percent}% (${r.grade})`,
-        `\u23F1\uFE0F \u0627\u0644\u0632\u0645\u0646: ${r.duration}`,
-        "\uD83D\uDC4B \u0645\u0639 \u062A\u062D\u064A\u0627\u062A \u0623/ \u0643\u0631\u064A\u0645 \u062D\u0646\u0641\u064A"
+        "🧪 تقرير أداء في منصة الزتونة في الكيمياء:",
+        `📌 ${quizLabel}`,
+        `✅ الدرجة: ${r.score} من ${r.total}`,
+        `📊 النسبة: ${r.percent}% (${r.grade})`,
+        `⏱️ الزمن: ${r.duration}`,
+        "👋 مع تحيات أ/ كريم نصر حنفي"
       ].join("\n");
     }
 
@@ -239,8 +250,8 @@
       fetch(SHEET_URL)
         .then(r => r.json())
         .then(res => {
-          if (res.status !== "ok") throw new Error("خطأ");
-          REPORTS = (res.data || []).reverse();
+          if (!res || res.status !== "ok") throw new Error("خطأ");
+          REPORTS = (res.data || []).slice().reverse();
           renderReports();
         })
         .catch(() => {
@@ -268,8 +279,8 @@
       list.innerHTML = filtered.map((r, i) => `
         <div class="report-item">
           <div>
-            <strong>${r.studentName}</strong>
-            <div class="report-meta">${formatQuizLabel(r.quizId, r.quizLabel)} • ${r.score}/${r.total} (${r.percent}%) • ${r.timestamp}</div>
+            <strong>${escapeHtml(r.studentName)}</strong>
+            <div class="report-meta">${escapeHtml(formatQuizLabel(r.quizId, r.quizLabel))} • ${escapeHtml(r.score)}/${escapeHtml(r.total)} (${escapeHtml(r.percent)}%) • ${escapeHtml(r.timestamp)}</div>
           </div>
           <div class="actions">
             <button class="mini-btn btn-pdf" onclick="openPDF(${i})">📄 PDF</button>
@@ -286,17 +297,18 @@
       const raw = target === "student" ? r.studentPhone : r.parentPhone;
       const phone = normalizePhone(raw);
       if (!phone) return showToast(target === "student" ? "لا يوجد رقم واتساب للطالب" : "لا يوجد رقم واتساب لولي الأمر");
-      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(buildReportMessage(r, target)), "_blank");
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(buildReportMessage(r, target)), "_blank", "noopener,noreferrer");
     }
 
     function openPDF(i) {
       const r = getFiltered()[i];
       if (!r) return;
       const logoUrl = (BASE_URL.endsWith("/") ? BASE_URL : BASE_URL + "/") + "logo.jpg";
-      const quizLabel = formatQuizLabel(r.quizId, r.quizLabel);
+      const quizLabel = escapeHtml(formatQuizLabel(r.quizId, r.quizLabel));
       const win = window.open("", "_blank");
+      if (!win) return showToast("يرجى السماح بالنوافذ المنبثقة لفتح التقرير");
       win.document.write(`
-        <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير الطالب - ${r.studentName}</title>
+        <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير الطالب - ${escapeHtml(r.studentName)}</title>
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
         <style>
           body{font-family:'Cairo',sans-serif;padding:30px;background:#f9fafb;color:#111827;}
@@ -312,21 +324,21 @@
         </style></head><body>
         <div class="card">
           <div class="head">
-            <img src="${logoUrl}" alt="الزتونة في الكيمياء" onerror="this.style.display='none'">
+            <img src="${escapeHtml(logoUrl)}" alt="الزتونة في الكيمياء" onerror="this.style.display='none'">
             <div>
               <h1>منصة الزتونة في الكيمياء</h1>
-              <div class="sub">تقرير أداء الطالب الرسمي — إعداد أ/ كريم حنفي</div>
+              <div class="sub">تقرير أداء الطالب الرسمي — إعداد أ/ كريم نصر حنفي</div>
             </div>
           </div>
-          <div class="score">الدرجة: ${r.score} من ${r.total} (${r.percent}%) — ${r.grade}</div>
+          <div class="score">الدرجة: ${escapeHtml(r.score)} من ${escapeHtml(r.total)} (${escapeHtml(r.percent)}%) — ${escapeHtml(r.grade)}</div>
           <table>
-            <tr><td>اسم الطالب</td><td>${r.studentName}</td></tr>
-            <tr><td>كود الطالب</td><td>${r.studentCode || "-"}</td></tr>
+            <tr><td>اسم الطالب</td><td>${escapeHtml(r.studentName)}</td></tr>
+            <tr><td>كود الطالب</td><td>${escapeHtml(r.studentCode || "-")}</td></tr>
             <tr><td>الاختبار / الواجب</td><td>${quizLabel}</td></tr>
-            <tr><td>تاريخ ووقت التسليم</td><td>${r.timestamp}</td></tr>
-            <tr><td>الزمن المستغرق</td><td>${r.duration}</td></tr>
-            <tr><td>واتساب الطالب</td><td>${r.studentPhone || "-"}</td></tr>
-            <tr><td>واتساب ولي الأمر</td><td>${r.parentPhone || "-"}</td></tr>
+            <tr><td>تاريخ ووقت التسليم</td><td>${escapeHtml(r.timestamp)}</td></tr>
+            <tr><td>الزمن المستغرق</td><td>${escapeHtml(r.duration)}</td></tr>
+            <tr><td>واتساب الطالب</td><td>${escapeHtml(r.studentPhone || "-")}</td></tr>
+            <tr><td>واتساب ولي الأمر</td><td>${escapeHtml(r.parentPhone || "-")}</td></tr>
           </table>
         </div>
         <script>window.onload=function(){window.print();}<\/script>
