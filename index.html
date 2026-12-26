@@ -296,3 +296,598 @@
         </div>
         <div>
           <h1>الزتونة في الكيمياء</h1>
+          <p>بوابة الواجبات والاختبارات الإلكترونية — إعداد أ/ كريم نصر حنفي</p>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="atom-3d" aria-hidden="true">
+          <div class="nucleus"></div>
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-3"></div>
+        </div>
+        <button class="admin-trigger" onclick="openAdmin()">⚙️ إدارة المنصة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن واجب أو اختبار أو باب..." oninput="renderFolders()">
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">الكل</button>
+        <button class="filter-btn" onclick="setFilter('hw', this)">الواجبات</button>
+        <button class="filter-btn" onclick="setFilter('quiz', this)">الاختبارات</button>
+      </div>
+    </div>
+
+    <div id="foldersContainer"></div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> منصة الزتونة في الكيمياء — أ/ كريم نصر حنفي
+  </footer>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>⚙️ لوحة إدارة المنصة وإضافة الفولدرات</h2>
+        <button class="close-btn" onclick="closeAdmin()">×</button>
+      </div>
+
+      <div class="admin-box">
+        <h4>➕ إضافة فولدر (باب / وحدة) جديد</h4>
+        <div class="form-grid">
+          <div class="field"><label>اسم الفولدر</label><input id="newFolderTitle" placeholder="مثال: الباب الرابع: الكيمياء الكهربية"></div>
+          <div class="field"><label>وصف مختصر</label><input id="newFolderSub" placeholder="مثال: الخلايا الجلفانية والتحليلية"></div>
+          <div class="field">
+            <label>أيقونة الباب</label>
+            <select id="newFolderIcon">
+              <option value="⚖️">⚖️ اتزان كيميائي</option>
+              <option value="🔋">🔋 كيمياء كهربية</option>
+              <option value="🧪">🧪 تجارب وتفاعلات</option>
+              <option value="🌡️">🌡️ حرارية وديناميكا</option>
+              <option value="🧬">🧬 عضوية وجزيئات</option>
+              <option value="⚛️">⚛️ ذرات وعناصر</option>
+              <option value="📁">📁 عام</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addFolder()">إضافة الفولدر</button>
+      </div>
+
+      <div class="admin-box">
+        <h4>📝 إضافة واجب أو اختبار داخل فولدر</h4>
+        <div class="form-grid">
+          <div class="field"><label>اختر الفولدر</label><select id="itemFolder"></select></div>
+          <div class="field"><label>النوع</label><select id="itemType"><option value="hw">واجب</option><option value="quiz">اختبار</option></select></div>
+          <div class="field"><label>العنوان</label><input id="itemTitle" placeholder="مثال: اختبار الخلايا الجلفانية"></div>
+          <div class="field"><label>اسم الملف أو الرابط</label><input id="itemUrl" placeholder="مثال: galvanic_quiz.html"></div>
+          <div class="field"><label>عدد الأسئلة / المدة</label><input id="itemMeta" placeholder="مثال: 15 سؤال • 20 دقيقة"></div>
+          <div class="field"><label>الحالة</label><select id="itemStatus"><option value="open">مفتوح</option><option value="soon">قريباً</option></select></div>
+          <div class="field"><label>وقت النشر التلقائي (اختياري)</label><input type="datetime-local" id="itemPublishAt"></div>
+        </div>
+        <button class="btn btn-primary" onclick="addItem()">إضافة العنصر</button>
+      </div>
+
+      <div class="admin-box">
+        <h4>📋 المحتوى الحالي (تبديل الترتيب / نسخ الرابط / حذف)</h4>
+        <div id="adminList"></div>
+      </div>
+
+      <div class="admin-box">
+        <h4>📊 تقارير الطلاب (من Google Sheets)</h4>
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 2;">
+            <label>رابط Google Apps Script (Web App URL)</label>
+            <input id="reportsSheetUrl" value="https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-primary" style="flex:0 0 auto;" onclick="loadStudentReports()">🔄 جلب أحدث النتائج</button>
+          <select id="reportQuizFilter" onchange="renderReports()"
+            style="min-width:175px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.84rem; background:#06131a; color:#fff;">
+            <option value="__ALL__">كل الاختبارات والواجبات</option>
+          </select>
+          <input id="reportSearch" placeholder="ابحث باسم الطالب أو الاختبار..." oninput="renderReports()"
+            style="flex:1; min-width:160px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem; background:#06131a; color:#fff;">
+        </div>
+        <div id="reportsList" style="max-height:260px; overflow-y:auto;"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="exportIndexHtml()">📥 تحميل ملف index.html المحدّث لرفعه على GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="portalDataScript">
+    const ADMIN_PASS = "12345678kk";
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec";
+    const BASE_URL = window.location.origin + window.location.pathname.replace(/index\.html$/i, "");
+
+    let PORTAL_DATA = /*PORTAL_DATA_START*/[
+      {
+        id: "ch3",
+        title: "الباب الثالث: الاتزان الكيميائي",
+        subtitle: "حاصل الإذابة (Ksp) وتطبيقاته",
+        icon: "⚖️",
+        open: false,
+        items: [
+          {
+            id: "ksp_hw",
+            type: "hw",
+            title: "واجب حاصل الإذابة (Ksp)",
+            url: "ksp.html",
+            meta: "45 سؤالاً • تدريب شامل",
+            status: "open",
+            publishAt: ""
+          },
+          {
+            id: "ksp_q10",
+            type: "quiz",
+            title: "اختبار حاصل الإذابة الشامل",
+            url: "ksp_quiz10.html",
+            meta: "10 أسئلة عشوائية • 20 دقيقة",
+            status: "open",
+            publishAt: ""
+          }
+        ]
+      },
+      {
+        id: "ch4",
+        title: "الباب الرابع: الكيمياء الكهربية",
+        subtitle: "الخلايا الجلفانية وخلية دانيال",
+        icon: "🔋",
+        open: false,
+        items: [
+          {
+            id: "daniell_hw",
+            type: "hw",
+            title: "واجب خلية دانيال",
+            url: "daniell_hw.html",
+            meta: "35 سؤالاً • تدريب شامل",
+            status: "open",
+            publishAt: "2026-12-27T20:00"
+          },
+          {
+            id: "daniell_quiz15",
+            type: "quiz",
+            title: "اختبار خلية دانيال الشامل",
+            url: "daniell_quiz15.html",
+            meta: "15 سؤالاً • 25 دقيقة",
+            status: "open",
+            publishAt: "2026-12-29T17:00"
+          }
+        ]
+      }
+    ]/*PORTAL_DATA_END*/;
+  </script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    let currentFilter = "all";
+    let REPORTS_CACHE = [];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function copyStudentLink(url) {
+      const fullUrl = url.startsWith("http") ? url : (BASE_URL.endsWith("/") ? BASE_URL : BASE_URL + "/") + url;
+      navigator.clipboard.writeText(fullUrl).then(() => showToast("تم نسخ رابط الطالب: " + fullUrl));
+    }
+
+    function setFilter(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderFolders();
+    }
+
+    function toggleFolder(id) {
+      const f = PORTAL_DATA.find(x => x.id === id);
+      if (!f) return;
+      const nextState = !f.open;
+      PORTAL_DATA.forEach(x => x.open = false);
+      f.open = nextState;
+      renderFolders();
+    }
+
+    function getFolderIcon(folder) {
+      if (folder.icon) return folder.icon;
+      const t = (folder.title || "").toLowerCase();
+      if (t.includes("اتزان") || t.includes("إذابة")) return "⚖️";
+      if (t.includes("كهرب")) return "🔋";
+      if (t.includes("حرار")) return "🌡️";
+      if (t.includes("عضو")) return "🧬";
+      return "🧪";
+    }
+
+    function renderFolders() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("foldersContainer");
+      container.innerHTML = "";
+
+      PORTAL_DATA.forEach(folder => {
+        const items = folder.items.filter(it => {
+          const matchType = currentFilter === "all" || it.type === currentFilter;
+          const matchText = !q || it.title.toLowerCase().includes(q) || folder.title.toLowerCase().includes(q);
+          return matchType && matchText;
+        });
+
+        if (q && items.length === 0 && !folder.title.toLowerCase().includes(q)) return;
+
+        const isOpenFolder = Boolean(folder.open || q);
+        const icon = getFolderIcon(folder);
+        const el = document.createElement("div");
+        el.className = "folder" + (isOpenFolder ? " open" : "");
+        el.innerHTML = `
+          <div class="folder-header" onclick="toggleFolder('${folder.id}')">
+            <div class="folder-title-wrap">
+              <div class="folder-icon">${icon}</div>
+              <div>
+                <div class="folder-title">${escapeHtml(folder.title)}</div>
+                <div class="folder-sub">${escapeHtml(folder.subtitle || "")}</div>
+              </div>
+            </div>
+            <div class="folder-meta">
+              <span class="count-badge">${items.length} عناصر</span>
+              <span class="chevron">▼</span>
+            </div>
+          </div>
+          <div class="folder-body">
+            ${items.length ? items.map(it => {
+              const publishTime = it.publishAt ? new Date(it.publishAt).getTime() : 0;
+              const isScheduled = publishTime && Date.now() < publishTime;
+              const isOpen = it.status === 'open' && !isScheduled;
+              const scheduleLabel = isScheduled ? new Date(it.publishAt).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+              return `
+              <div class="card">
+                <div>
+                  <div class="card-top">
+                    <span class="type-badge ${it.type === 'hw' ? 'type-hw' : 'type-quiz'}">
+                      ${it.type === 'hw' ? '🧪 واجب' : '⚡ اختبار'}
+                    </span>
+                    <span class="status-dot ${isOpen ? '' : (isScheduled ? 'status-sched' : 'status-soon')}">
+                      ${isOpen ? '● متاح الآن' : (isScheduled ? `⏳ يُتاح ${escapeHtml(scheduleLabel)}` : '○ قريباً')}
+                    </span>
+                  </div>
+                  <h3>${escapeHtml(it.title)}</h3>
+                  <div class="card-meta">${escapeHtml(it.meta || "")}</div>
+                </div>
+                <div class="card-actions">
+                  ${isOpen
+                    ? `<a class="btn btn-primary" href="${escapeHtml(it.url)}">ابدأ الآن</a>`
+                    : `<span class="btn btn-disabled">${isScheduled ? 'مجدول' : 'قريباً'}</span>`}
+                  ${isOpen
+                    ? `<button class="btn btn-copy" title="نسخ رابط الطالب" onclick="copyStudentLink('${escapeHtml(it.url)}')">🔗</button>`
+                    : ``}
+                </div>
+              </div>
+            `;
+            }).join("") : `<div style="color:#94a3b8;font-size:0.9rem;">لا توجد عناصر مطابقة في هذا الفولدر.</div>`}
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    function openAdmin() {
+      const p = prompt("أدخل كلمة مرور المعلم:");
+      if (p !== ADMIN_PASS) return showToast("كلمة المرور غير صحيحة");
+      const savedUrl = localStorage.getItem("alzatoona_sheet_url") || DEFAULT_SHEET_URL;
+      document.getElementById("reportsSheetUrl").value = savedUrl;
+      renderAdmin();
+      document.getElementById("adminModal").classList.add("show");
+    }
+    function closeAdmin() { document.getElementById("adminModal").classList.remove("show"); }
+
+    function renderAdmin() {
+      const sel = document.getElementById("itemFolder");
+      sel.innerHTML = PORTAL_DATA.map(f => `<option value="${f.id}">${escapeHtml(f.title)}</option>`).join("");
+
+      const list = document.getElementById("adminList");
+      list.innerHTML = PORTAL_DATA.map(f => `
+        <div style="margin-bottom:10px;">
+          <div class="admin-list-item" style="background:rgba(20,184,166,0.14);font-weight:800;">
+            <span>${getFolderIcon(f)} ${escapeHtml(f.title)}</span>
+            <button class="mini-btn mini-del" onclick="deleteFolder('${f.id}')">حذف الفولدر</button>
+          </div>
+          ${f.items.map((it, idx) => `
+            <div class="admin-list-item" style="margin-right:16px;">
+              <span>${it.type === 'hw' ? '🧪' : '⚡'} ${escapeHtml(it.title)}${it.publishAt ? ` <small style="color:#fbbf24;">(${escapeHtml(it.publishAt.replace('T',' '))})</small>` : ''}</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="mini-btn mini-copy" title="تحريك لأعلى" onclick="moveItem('${f.id}', ${idx}, -1)">⬆️</button>
+                <button class="mini-btn mini-copy" title="تحريك لأسفل" onclick="moveItem('${f.id}', ${idx}, 1)">⬇️</button>
+                <button class="mini-btn mini-copy" onclick="copyStudentLink('${escapeHtml(it.url)}')">🔗 نسخ الرابط</button>
+                <button class="mini-btn mini-del" onclick="deleteItem('${f.id}','${it.id}')">حذف</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function moveItem(fid, idx, dir) {
+      const folder = PORTAL_DATA.find(f => f.id === fid);
+      if (!folder) return;
+      const newIdx = idx + dir;
+      if (newIdx < 0 || newIdx >= folder.items.length) return;
+      const temp = folder.items[idx];
+      folder.items[idx] = folder.items[newIdx];
+      folder.items[newIdx] = temp;
+      renderAdmin();
+      renderFolders();
+      showToast("تم تغيير الترتيب — اضغط تحميل index.html للحفظ");
+    }
+
+    function addFolder() {
+      const title = document.getElementById("newFolderTitle").value.trim();
+      const subtitle = document.getElementById("newFolderSub").value.trim();
+      const icon = document.getElementById("newFolderIcon").value || "🧪";
+      if (!title) return showToast("اكتب اسم الفولدر أولاً");
+      PORTAL_DATA.push({ id: "f_" + Date.now(), title, subtitle, icon, open: false, items: [] });
+      document.getElementById("newFolderTitle").value = "";
+      document.getElementById("newFolderSub").value = "";
+      renderAdmin(); renderFolders(); showToast("تمت إضافة الفولدر");
+    }
+
+    function addItem() {
+      const fid = document.getElementById("itemFolder").value;
+      const folder = PORTAL_DATA.find(f => f.id === fid);
+      const title = document.getElementById("itemTitle").value.trim();
+      const url = document.getElementById("itemUrl").value.trim();
+      if (!folder || !title || !url) return showToast("أكمل العنوان واسم الملف");
+      folder.items.push({
+        id: "i_" + Date.now(),
+        type: document.getElementById("itemType").value,
+        title,
+        url,
+        meta: document.getElementById("itemMeta").value.trim(),
+        status: document.getElementById("itemStatus").value,
+        publishAt: document.getElementById("itemPublishAt").value || ""
+      });
+      document.getElementById("itemTitle").value = "";
+      document.getElementById("itemUrl").value = "";
+      document.getElementById("itemMeta").value = "";
+      document.getElementById("itemPublishAt").value = "";
+      renderAdmin(); renderFolders(); showToast("تمت إضافة العنصر");
+    }
+
+    function deleteFolder(fid) {
+      if (!confirm("حذف الفولدر وكل ما بداخله؟")) return;
+      PORTAL_DATA = PORTAL_DATA.filter(f => f.id !== fid);
+      renderAdmin(); renderFolders();
+    }
+    function deleteItem(fid, iid) {
+      const folder = PORTAL_DATA.find(f => f.id === fid);
+      if (folder) folder.items = folder.items.filter(i => i.id !== iid);
+      renderAdmin(); renderFolders();
+    }
+
+    function exportIndexHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const modal = clone.querySelector("#adminModal");
+      if (modal) modal.classList.remove("show");
+      clone.querySelectorAll(".folder").forEach(el => el.classList.remove("open"));
+      const dataToSave = PORTAL_DATA.map(f => ({ ...f, open: false }));
+      const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const updated = fullHtml.replace(
+        /\/\*PORTAL_DATA_START\*\/[\s\S]*?\/\*PORTAL_DATA_END\*\//,
+        "/*PORTAL_DATA_START*/" + JSON.stringify(dataToSave, null, 2) + "/*PORTAL_DATA_END*/"
+      );
+      const blob = new Blob([updated], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      showToast("تم تحميل index.html المحدّث — ارفعه على GitHub!");
+    }
+
+    function getReportLabel(r) {
+      if (!r) return "-";
+      return String(
+        r.tabShort ||
+        r.quizLabel ||
+        r["الاختبار / الواجب"] ||
+        r.tab ||
+        r["التبويب"] ||
+        formatQuizLabel(r.quizId) ||
+        "-"
+      ).trim();
+    }
+
+    function getFilteredReports() {
+      const q = (document.getElementById("reportSearch").value || "").trim().toLowerCase();
+      const selected = document.getElementById("reportQuizFilter")?.value || "__ALL__";
+      return REPORTS_CACHE.filter(r => {
+        const label = getReportLabel(r);
+        const matchTab = selected === "__ALL__" || label === selected || (r.tab || "") === selected;
+        const hay = [
+          r.studentName,
+          r["اسم الطالب"],
+          label,
+          r.quizId,
+          r.quizLabel,
+          r.tab
+        ].join(" ").toLowerCase();
+        return matchTab && (!q || hay.includes(q));
+      });
+    }
+
+    function populateReportFilter() {
+      const sel = document.getElementById("reportQuizFilter");
+      if (!sel) return;
+      const prev = sel.value || "__ALL__";
+      const labels = [...new Set(REPORTS_CACHE.map(r => getReportLabel(r)).filter(v => v && v !== "-"))];
+      sel.innerHTML = '<option value="__ALL__">كل الاختبارات والواجبات</option>' +
+        labels.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join("");
+      sel.value = labels.includes(prev) ? prev : "__ALL__";
+    }
+
+    function loadStudentReports() {
+      const urlInput = document.getElementById("reportsSheetUrl");
+      const url = (urlInput.value || localStorage.getItem("alzatoona_sheet_url") || DEFAULT_SHEET_URL).trim();
+      if (!url || !url.startsWith("https://")) return showToast("أدخل رابط Google Apps Script أولاً");
+      localStorage.setItem("alzatoona_sheet_url", url);
+      urlInput.value = url;
+
+      const list = document.getElementById("reportsList");
+      list.innerHTML = `<div style="color:#94a3b8;font-size:0.86rem;padding:8px;">⏳ جاري جلب البيانات من الشيت...</div>`;
+
+      fetch(url)
+        .then(r => r.json())
+        .then(res => {
+          if (res.status !== "ok") throw new Error(res.message || "خطأ في قراءة الشيت");
+          REPORTS_CACHE = (res.data || res.results || []).reverse();
+          populateReportFilter();
+          renderReports();
+          showToast("تم جلب " + REPORTS_CACHE.length + " نتيجة بنجاح");
+        })
+        .catch(() => {
+          list.innerHTML = `<div style="color:#fca5a5;font-size:0.84rem;padding:8px;">⚠️ تعذر جلب البيانات — تأكد إنك أضفت دالة doGet وعملت New version.</div>`;
+        });
+    }
+
+    function renderReports() {
+      const list = document.getElementById("reportsList");
+      const filtered = getFilteredReports();
+
+      if (!filtered.length) {
+        list.innerHTML = `<div style="color:#94a3b8;font-size:0.84rem;padding:8px;">لا توجد نتائج مطابقة.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((r, idx) => {
+        const label = getReportLabel(r);
+        const isQuiz = r.examType === "اختبار" || label.includes("اختبار");
+        const badgeCls = isQuiz ? "report-badge-quiz" : "report-badge-hw";
+        return `
+        <div class="admin-list-item" style="flex-wrap:wrap;">
+          <div>
+            <div class="report-title-row">
+              <strong>${escapeHtml(r.studentName || r["اسم الطالب"] || "-")}</strong>
+              <span class="report-badge ${badgeCls}">${escapeHtml(label)}</span>
+            </div>
+            <div style="font-size:0.76rem;color:#94a3b8;margin-top:3px;">
+              ${escapeHtml(r.score)}/${escapeHtml(r.total)} (${escapeHtml(r.percent)}%) • ${escapeHtml(r.timestamp)}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="mini-btn mini-copy" onclick="downloadStudentPDF(${idx})">📄 PDF</button>
+            <button class="mini-btn" style="background:rgba(16,185,129,0.2);color:#6ee7b7;" onclick="sendStudentWA(${idx})">📲 واتساب</button>
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    function downloadStudentPDF(idx) {
+      const r = getFilteredReports()[idx];
+      if (!r) return;
+
+      const label = getReportLabel(r);
+      const logoUrl = (BASE_URL.endsWith("/") ? BASE_URL : BASE_URL + "/") + "logo.jpg";
+      const win = window.open("", "_blank");
+      if (!win) return showToast("يرجى السماح بالنوافذ المنبثقة لفتح التقرير");
+      win.document.write(`
+        <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير الطالب - ${escapeHtml(r.studentName)}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+        <style>
+          body{font-family:'Cairo',sans-serif;padding:30px;background:#f9fafb;color:#111827;}
+          .card{max-width:650px;margin:auto;background:#fff;border:2px solid #0b4f4a;border-radius:14px;padding:28px;}
+          .head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+          .head img{width:64px;height:64px;border-radius:14px;object-fit:cover;border:1.5px solid #0b4f4a;}
+          h1{color:#0b4f4a;margin:0 0 4px;font-size:24px;}
+          .sub{color:#6b7280;font-size:14px;}
+          table{width:100%;border-collapse:collapse;margin-top:12px;}
+          td{padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:15px;}
+          td:first-child{font-weight:800;color:#0b4f4a;width:40%;}
+          .score{text-align:center;background:#e6f2f1;padding:14px;border-radius:10px;margin:18px 0;font-size:22px;font-weight:800;color:#0b4f4a;}
+          .footer{margin-top:22px;text-align:center;font-size:13px;color:#6b7280;}
+        </style></head><body>
+        <div class="card">
+          <div class="head">
+            <img src="${escapeHtml(logoUrl)}" alt="الزتونة في الكيمياء" onerror="this.style.display='none'">
+            <div>
+              <h1>منصة الزتونة في الكيمياء</h1>
+              <div class="sub">تقرير أداء الطالب الرسمي — إعداد أ/ كريم نصر حنفي</div>
+            </div>
+          </div>
+          <div class="score">الدرجة: ${escapeHtml(r.score)} من ${escapeHtml(r.total)} (${escapeHtml(r.percent)}%) — ${escapeHtml(r.grade || "")}</div>
+          <table>
+            <tr><td>اسم الطالب</td><td>${escapeHtml(r.studentName)}</td></tr>
+            <tr><td>كود الطالب</td><td>${escapeHtml(r.studentCode || "-")}</td></tr>
+            <tr><td>الاختبار / الواجب</td><td>${escapeHtml(label)}</td></tr>
+            <tr><td>تاريخ ووقت التسليم</td><td>${escapeHtml(r.timestamp)}</td></tr>
+            <tr><td>الزمن المستغرق</td><td>${escapeHtml(r.duration || "-")}</td></tr>
+            <tr><td>واتساب الطالب</td><td>${escapeHtml(r.studentPhone || "-")}</td></tr>
+            <tr><td>واتساب ولي الأمر</td><td>${escapeHtml(r.parentPhone || "-")}</td></tr>
+          </table>
+          <div class="footer">يمكنك حفظ هذه الصفحة كملف PDF من نافذة الطباعة (Save as PDF)</div>
+        </div>
+        <script>window.onload=function(){window.print();}<\/script>
+        </body></html>
+      `);
+      win.document.close();
+    }
+
+    function formatQuizLabel(quizId) {
+      const map = {
+        "ksp-quiz-10": "اختبار: حاصل الإذابة - الباب الثالث",
+        "ksp-hw": "واجب: حاصل الإذابة - الباب الثالث",
+        "ksp-hw-wafi-2027-45": "واجب: حاصل الإذابة - الوافي 2027 (45 سؤالاً)",
+        "daniell-quiz-15": "اختبار: خلية دانيال الشامل - الباب الرابع",
+        "daniell-hw-35": "واجب: خلية دانيال - الباب الرابع"
+      };
+      return map[quizId] || quizId || "-";
+    }
+
+    function sendStudentWA(idx) {
+      const r = getFilteredReports()[idx];
+      if (!r) return;
+      let phone = String(r.parentPhone || "").replace(/[^0-9]/g, "");
+      if (phone.startsWith("01") && phone.length === 11) phone = "2" + phone;
+      if (phone.startsWith("05") && phone.length === 10) phone = "966" + phone.substring(1);
+      if (!phone) return showToast("لا يوجد رقم واتساب لولي الأمر");
+
+      const quizLabel = getReportLabel(r);
+      const rlm = "\u200F";
+      const lrm = "\u200E";
+      const msg =
+        rlm + "السلام عليكم ورحمة الله وبركاته\n" +
+        rlm + "ولي أمر الطالب/ة: *" + (r.studentName || "") + "*\n" +
+        rlm + "نتيجة الطالب في *" + quizLabel + "*:\n" +
+        "━━━━━━━━━━━━━━\n" +
+        rlm + "• الدرجة: " + lrm + r.score + " / " + r.total + " (" + r.percent + "%)\n" +
+        rlm + "• التقدير: *" + (r.grade || "-") + "*\n" +
+        rlm + "• الزمن المستغرق: " + lrm + (r.duration || "-") + "\n" +
+        "━━━━━━━━━━━━━━\n" +
+        rlm + "منصة الزتونة في الكيمياء — أ/ كريم نصر حنفي";
+
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    }
+
+    renderFolders();
+  </script>
+</body>
+</html>
