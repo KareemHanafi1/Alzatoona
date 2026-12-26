@@ -119,7 +119,7 @@
       </div>
       <h3 style="font-size:16px;margin-bottom:10px;">مراجعة الإجابات النموذجية وشرحها</h3>
       <div id="reviewList"></div>
-      <div style="text-align:center;font-size:13px;color:#475569;margin-top:12px;font-weight:700;">مع أطيب التمنيات بالتفوق والنجاح — مستر : كريم نصر حنفي</div>
+      <div style="text-align:center;font-size:13px;color:#475569;margin-top:12px;font-weight:700;">مع أطيب التمنيات بالتفوق والنجاح — أ/ كريم نصر حنفي</div>
     </div>
   </div>
 </div>
@@ -128,6 +128,7 @@
 <script>
 const DEFAULT_CONFIG = {
   quizId: "daniell-quiz-15",
+  quizLabel: "اختبار: خلية دانيال الشامل - الباب الرابع",
   title: "اختبار كيمياء — خلية دانيال (15 سؤالاً)",
   lesson1: "الباب الرابع: الكيمياء الكهربية",
   lesson2: "15 سؤالاً — 25 دقيقة",
@@ -237,7 +238,7 @@ function submitQuiz(forceSubmit = false) {
   }).join("");
   const total = shuffledQuestions.length, percent = Math.round((score / total) * 100), grade = getGrade(percent);
   const rec = {
-    quizId: config.quizId, quizTitle: config.title, studentCode: "-", studentName: currentStudent.name,
+    quizId: config.quizId, quizLabel: config.quizLabel, quizTitle: config.title, studentCode: "-", studentName: currentStudent.name,
     studentPhone: currentStudent.stPhone, parentPhone: currentStudent.parentPhone,
     score, total, percent, grade, duration: formatDuration(elapsedSec), timestamp: new Date().toLocaleString("ar-EG")
   };
@@ -270,7 +271,7 @@ function downloadCertificatePNG() {
   ctx.fillStyle = "#1e293b"; ctx.font = "bold 34px Tahoma"; ctx.fillText(`الطالب/ة: ${r.studentName}`, 450, 240);
   ctx.fillStyle = "#0f766e"; ctx.font = "bold 56px Tahoma"; ctx.fillText(`${r.score} من ${r.total} (${r.percent}%)`, 450, 330);
   ctx.fillStyle = "#334155"; ctx.font = "bold 26px Tahoma"; ctx.fillText(`التقدير: ${r.grade} | الزمن: ${r.duration}`, 450, 410);
-  ctx.fillStyle = "#475569"; ctx.font = "22px Tahoma"; ctx.fillText("مع أطيب التمنيات بالتفوق والنجاح — مستر : كريم نصر حنفي", 450, 500);
+  ctx.fillStyle = "#475569"; ctx.font = "22px Tahoma"; ctx.fillText("مع أطيب التمنيات بالتفوق والنجاح — أ/ كريم نصر حنفي", 450, 500);
   const a = document.createElement("a"); a.download = `نتيجة_${r.studentName}.png`; a.href = c.toDataURL("image/png"); a.click();
 }
 </script>
