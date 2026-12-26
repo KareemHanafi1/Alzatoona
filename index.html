@@ -340,6 +340,22 @@
         <div id="adminList"></div>
       </div>
 
+      <div class="admin-box">
+        <h4>📊 تقارير الطلاب (من Google Sheets)</h4>
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 2;">
+            <label>رابط Google Apps Script (Web App URL)</label>
+            <input id="reportsSheetUrl" placeholder="https://script.google.com/macros/s/.../exec">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-primary" onclick="loadStudentReports()">🔄 جلب أحدث النتائج</button>
+          <input id="reportSearch" placeholder="ابحث باسم الطالب أو الاختبار..." oninput="renderReports()"
+            style="flex:1; min-width:180px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem;">
+        </div>
+        <div id="reportsList" style="max-height:260px; overflow-y:auto;"></div>
+      </div>
+
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="exportIndexHtml()">📥 تحميل ملف index.html المحدّث لرفعه على GitHub</button>
       </div>
@@ -383,6 +399,7 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     let currentFilter = "all";
+    let REPORTS_CACHE = [];
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -472,6 +489,8 @@
     function openAdmin() {
       const p = prompt("أدخل كلمة مرور المعلم:");
       if (p !== ADMIN_PASS) return showToast("كلمة المرور غير صحيحة");
+      const savedUrl = localStorage.getItem("alzatoona_sheet_url") || "";
+      if (savedUrl) document.getElementById("reportsSheetUrl").value = savedUrl;
       renderAdmin();
       document.getElementById("adminModal").classList.add("show");
     }
@@ -554,6 +573,116 @@
       a.download = "index.html";
       a.click();
       showToast("تم تحميل index.html المحدّث — ارفعه على GitHub!");
+    }
+
+    function loadStudentReports() {
+      const urlInput = document.getElementById("reportsSheetUrl");
+      const url = (urlInput.value || localStorage.getItem("alzatoona_sheet_url") || "").trim();
+      if (!url || !url.startsWith("https://")) return showToast("أدخل رابط Google Apps Script أولاً");
+      localStorage.setItem("alzatoona_sheet_url", url);
+      urlInput.value = url;
+
+      const list = document.getElementById("reportsList");
+      list.innerHTML = `<div style="color:#6b7280;font-size:0.86rem;padding:8px;">⏳ جاري جلب البيانات من الشيت...</div>`;
+
+      fetch(url)
+        .then(r => r.json())
+        .then(res => {
+          if (res.status !== "ok") throw new Error(res.message || "خطأ في قراءة الشيت");
+          REPORTS_CACHE = (res.data || []).reverse();
+          renderReports();
+          showToast("تم جلب " + REPORTS_CACHE.length + " نتيجة بنجاح");
+        })
+        .catch(() => {
+          list.innerHTML = `<div style="color:#dc2626;font-size:0.84rem;padding:8px;">⚠️ تعذر جلب البيانات — تأكد إنك أضفت دالة doGet وعملت New version.</div>`;
+        });
+    }
+
+    function renderReports() {
+      const q = (document.getElementById("reportSearch").value || "").trim().toLowerCase();
+      const list = document.getElementById("reportsList");
+      const filtered = REPORTS_CACHE.filter(r =>
+        !q || (r.studentName || "").toLowerCase().includes(q) || (r.quizId || "").toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = `<div style="color:#6b7280;font-size:0.84rem;padding:8px;">لا توجد نتائج مطابقة.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((r, idx) => `
+        <div class="admin-list-item" style="flex-wrap:wrap;">
+          <div>
+            <strong>${r.studentName}</strong>
+            <div style="font-size:0.76rem;color:#6b7280;">
+              ${r.quizId} • ${r.score}/${r.total} (${r.percent}%) • ${r.timestamp}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="mini-btn mini-copy" onclick="downloadStudentPDF(${idx})">📄 PDF</button>
+            <button class="mini-btn" style="background:#dcfce7;color:#166534;" onclick="sendStudentWA(${idx})">📲 واتساب</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function downloadStudentPDF(idx) {
+      const q = (document.getElementById("reportSearch").value || "").trim().toLowerCase();
+      const filtered = REPORTS_CACHE.filter(r =>
+        !q || (r.studentName || "").toLowerCase().includes(q) || (r.quizId || "").toLowerCase().includes(q)
+      );
+      const r = filtered[idx];
+      if (!r) return;
+
+      const win = window.open("", "_blank");
+      win.document.write(`
+        <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير الطالب - ${r.studentName}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+        <style>
+          body{font-family:'Cairo',sans-serif;padding:30px;background:#f9fafb;color:#111827;}
+          .card{max-width:650px;margin:auto;background:#fff;border:2px solid #0b4f4a;border-radius:14px;padding:28px;}
+          h1{color:#0b4f4a;margin:0 0 6px;font-size:24px;}
+          .sub{color:#6b7280;margin-bottom:20px;font-size:14px;}
+          table{width:100%;border-collapse:collapse;margin-top:12px;}
+          td{padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:15px;}
+          td:first-child{font-weight:800;color:#0b4f4a;width:40%;}
+          .score{text-align:center;background:#e6f2f1;padding:14px;border-radius:10px;margin:18px 0;font-size:22px;font-weight:800;color:#0b4f4a;}
+          .footer{margin-top:22px;text-align:center;font-size:13px;color:#6b7280;}
+        </style></head><body>
+        <div class="card">
+          <h1>منصة الزتونة في الكيمياء</h1>
+          <div class="sub">تقرير أداء الطالب الرسمي — إعداد أ/ كريم نصر حنفي</div>
+          <div class="score">الدرجة: ${r.score} من ${r.total} (${r.percent}%) — ${r.grade}</div>
+          <table>
+            <tr><td>اسم الطالب</td><td>${r.studentName}</td></tr>
+            <tr><td>كود الطالب</td><td>${r.studentCode || "-"}</td></tr>
+            <tr><td>الاختبار / الواجب</td><td>${r.quizId}</td></tr>
+            <tr><td>تاريخ ووقت التسليم</td><td>${r.timestamp}</td></tr>
+            <tr><td>الزمن المستغرق</td><td>${r.duration}</td></tr>
+            <tr><td>واتساب الطالب</td><td>${r.studentPhone || "-"}</td></tr>
+            <tr><td>واتساب ولي الأمر</td><td>${r.parentPhone || "-"}</td></tr>
+          </table>
+          <div class="footer">يمكنك حفظ هذه الصفحة كملف PDF من نافذة الطباعة (Save as PDF)</div>
+        </div>
+        <script>window.onload=function(){window.print();}<\/script>
+        </body></html>
+      `);
+      win.document.close();
+    }
+
+    function sendStudentWA(idx) {
+      const q = (document.getElementById("reportSearch").value || "").trim().toLowerCase();
+      const filtered = REPORTS_CACHE.filter(r =>
+        !q || (r.studentName || "").toLowerCase().includes(q) || (r.quizId || "").toLowerCase().includes(q)
+      );
+      const r = filtered[idx];
+      if (!r) return;
+      let phone = String(r.parentPhone || "").replace(/[^0-9]/g, "");
+      if (phone.startsWith("01") && phone.length === 11) phone = "2" + phone;
+      if (phone.startsWith("05") && phone.length === 10) phone = "966" + phone.substring(1);
+      if (!phone) return showToast("لا يوجد رقم واتساب لولي الأمر");
+      const msg = `السلام عليكم ولي أمر الطالب: ${r.studentName}\nتقرير أداء الطالب في منصة الزتونة في الكيمياء:\n📌 الاختبار: ${r.quizId}\n✅ الدرجة: ${r.score} من ${r.total}\n📊 النسبة: ${r.percent}% (${r.grade})\n⏱ الزمن: ${r.duration}\nمع تحيات أ/ كريم نصر حنفي`;
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
     }
 
     renderFolders();
