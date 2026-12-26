@@ -2,131 +2,64 @@
 <html lang="ar" dir="rtl"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>واجب كيمياء — الباب الرابع: خلية دانيال | الزتونة في الكيمياء</title>
+  <title>واجب كيمياء — خلية دانيال | الزتونة في الكيمياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
       --primary: #0f766e; --primary-dark: #115e59; --primary-light: #ccfbf1;
       --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
       --border: #e2e8f0; --danger: #dc2626;
+      --font-ar: "Cairo", "IBM Plex Sans Arabic", sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; line-height: 1.65; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-ar); }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
     .container { max-width: 780px; margin: 0 auto; }
     .top-nav { margin-bottom: 10px; }
     .back-link { color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 700; }
-    .header {
-      background: linear-gradient(135deg, #0f172a, #0f766e); color: #fff;
-      border-radius: 18px; padding: 20px; display: flex; align-items: center; gap: 16px;
-      box-shadow: 0 10px 25px rgba(15,23,42,0.12); margin-bottom: 18px;
-    }
-    .logo-box {
-      width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
-      background: #10b981; display: flex; align-items: center; justify-content: center;
-      font-size: 26px; font-weight: bold; flex-shrink: 0; border: 3px solid rgba(255,255,255,0.35);
-    }
+    .header { background: linear-gradient(135deg, #0f172a, #0f766e); color: #fff; border-radius: 18px; padding: 20px; display: flex; align-items: center; gap: 16px; box-shadow: 0 10px 25px rgba(15,23,42,0.12); margin-bottom: 18px; }
+    .logo-box { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #10b981; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; flex-shrink: 0; border: 3px solid rgba(255,255,255,0.35); }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-    .badge {
-      display: inline-block; background: rgba(16,185,129,0.2); color: #a7f3d0;
-      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 4px;
-    }
+    .badge { display: inline-block; background: rgba(16,185,129,0.2); color: #a7f3d0; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 4px; }
     .header h1 { font-size: 20px; font-weight: 800; }
     .header p { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); transition: border-color 0.2s, box-shadow 0.2s; }
     .q-unanswered { border: 2px solid #dc2626 !important; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12) !important; }
     .field { margin-bottom: 14px; }
     label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #1e293b; }
-    input[type="text"], input[type="tel"], input[type="number"] {
-      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 12px;
-      font-size: 15px; outline: none; background: #fff;
-    }
+    input[type="text"], input[type="tel"], input[type="number"] { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; outline: none; background: #fff; }
     input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      border: none; border-radius: 12px; padding: 12px 18px; font-size: 15px; font-weight: 700;
-      cursor: pointer; transition: 0.2s; text-decoration: none;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 12px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; text-decoration: none; }
     .btn-primary { background: var(--primary); color: #fff; width: 100%; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-pdf { background: #dc2626; color: #fff; width: 100%; }
     .btn-secondary { background: #e2e8f0; color: #0f172a; }
     .hidden { display: none !important; }
-    .timer-bar {
-      position: sticky; top: 10px; z-index: 20;
-      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px;
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700;
-    }
+    .timer-bar { position: sticky; top: 10px; z-index: 20; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700; }
     .q-title { font-size: 15.5px; font-weight: 700; margin-bottom: 12px; }
-    .option {
-      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
-      border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 8px; cursor: pointer;
-    }
+    .option { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 8px; cursor: pointer; }
     .option.selected { border-color: var(--primary); background: #ccfbf1; font-weight: 700; }
     .option input { accent-color: var(--primary); transform: scale(1.15); }
-    .score-box {
-      background: linear-gradient(160deg, #0b2528 0%, #0f172a 100%);
-      border: 1px solid rgba(45, 212, 191, 0.32);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 16px;
-      color: #f0fdfa;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
-      text-align: right;
-    }
-    .report-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #5eead4;
-      background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(94, 234, 212, 0.25);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .report-hero {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-    }
-    .score-num { font-size: 36px; font-weight: 900; color: #2dd4bf; line-height: 1.1; }
+    .score-box { position: relative; overflow: hidden; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); text-align: right; }
+    .score-box::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 4px; background: linear-gradient(90deg, #0f766e, #10b981); }
+    .report-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; }
+    .report-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--primary); background: #f0fdfa; border: 1px solid #99f6e4; padding: 4px 12px; border-radius: 999px; }
+    .score-num { font-size: 28px; font-weight: 900; color: var(--primary); font-variant-numeric: tabular-nums; }
     .report-rows { display: flex; flex-direction: column; gap: 8px; }
-    .report-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 14px;
-    }
-    .report-row span:first-child { color: #94a3b8; font-weight: 700; }
-    .report-row span:last-child { color: #ffffff; font-weight: 800; }
+    .report-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 11px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14px; }
+    .report-row span:first-child { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+    .report-row span:last-child { color: var(--text); font-weight: 800; text-align: left; }
     .review-item { padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; page-break-inside: avoid; }
     .review-item.ok { background: #f0fdf4; border-color: #bbf7d0; }
     .review-item.bad { background: #fef2f2; border-color: #fecaca; }
     .explain-box { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #eff6ff; border-right: 4px solid #2563eb; color: #1e3a8a; font-size: 13px; }
-    .chem { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    .chem { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif; font-weight: 600; }
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .err-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; font-weight: 700; }
     .sync-status { font-size: 13px; font-weight: 700; text-align: center; padding: 8px; border-radius: 8px; margin-bottom: 12px; background: #ecfdf5; color: #065f46; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff; padding: 0; }
-      .score-box { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
+    @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } .score-box { box-shadow: none; } }
   </style>
 </head>
 <body>
@@ -140,7 +73,6 @@
       <p id="hdrSub">الباب الرابع: الكيمياء الكهربية — الدرس الأول (35 سؤالاً)</p>
     </div>
   </div>
-
   <div id="startScreen" class="card">
     <h2 style="font-size:18px;margin-bottom:6px;">بيانات الطالب</h2>
     <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">أدخل بياناتك كاملة لبدء حل الواجب (35 سؤالاً).</p>
@@ -150,13 +82,11 @@
     <div class="field"><label for="parentPhone">رقم واتساب ولي الأمر</label><input type="tel" id="parentPhone" placeholder="مثال: 05xxxxxxxx أو 01xxxxxxxxx"></div>
     <button class="btn btn-primary" onclick="startQuiz()">🚀 ابدأ حل الواجب (35 سؤالاً)</button>
   </div>
-
   <div id="quizScreen" class="hidden">
     <div id="timerBar" class="timer-bar"><span id="qProgress"></span><span id="timerText">بدون وقت</span></div>
     <div id="questionsContainer"></div>
     <button class="btn btn-primary" style="margin-bottom:20px;" onclick="submitQuiz(false)">✅ تسليم الواجب وعرض النتيجة</button>
   </div>
-
   <div id="resultScreen" class="hidden card">
     <div id="syncMsg" class="sync-status hidden no-print"></div>
     <div class="actions-row no-print" style="margin-bottom:16px;">
@@ -166,9 +96,8 @@
     </div>
     <div id="pdfReportArea">
       <div class="score-box">
-        <div class="report-kicker">الزتونة في الكيمياء • تقرير الأداء</div>
-        <div class="report-hero">
-          <span style="font-size:14px;color:#cbd5e1;font-weight:700;">النتيجة النهائية</span>
+        <div class="report-top">
+          <div class="report-kicker">الزتونة في الكيمياء • تقرير الأداء</div>
           <div class="score-num" id="resScore">0 / 35</div>
         </div>
         <div class="report-rows">
@@ -187,15 +116,10 @@
   </div>
 </div>
 <canvas id="certCanvas" width="900" height="600" class="hidden"></canvas>
-
 <script>
 const DEFAULT_CONFIG = {
-  quizId: "daniell-hw-35",
-  quizLabel: "واجب: خلية دانيال - الباب الرابع",
-  title: "واجب كيمياء — خلية دانيال",
-  lesson1: "الباب الرابع: الكيمياء الكهربية",
-  lesson2: "الدرس الأول (35 سؤالاً)",
-  minutes: 0,
+  quizId: "daniell-hw-35", quizLabel: "واجب: خلية دانيال - الباب الرابع", title: "واجب كيمياء — خلية دانيال",
+  lesson1: "الباب الرابع: الكيمياء الكهربية", lesson2: "الدرس الأول (35 سؤالاً)", minutes: 0,
   sheetUrl: "https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec",
   questions: [
     { text: "1. في التفاعل التالي: MnO₂(s) + 4HCl(aq) → MnCl₂(aq) + 2H₂O(l) + Cl₂(g)، فإن التغيرات الحادثة هي:", options: ["Mn⁴⁺/Mn²⁺ ، Cl₂/2Cl⁻", "Mn²⁺/Mn⁴⁺ ، 2Cl⁻/Cl₂", "Mn⁴⁺/Mn²⁺ ، 2Cl⁻/Cl₂", "Mn²⁺/Mn⁴⁺ ، Cl₂/2Cl⁻"], answer: 2, explain: "اختُزل المنجنيز من Mn⁴⁺ إلى Mn²⁺، وتأكسد الكلوريد من 2Cl⁻ إلى Cl₂." },
@@ -235,114 +159,60 @@ const DEFAULT_CONFIG = {
     { text: "35. أيونات الكبريتات SO₄²⁻ في خلية دانيال:", options: ["تنتقل من الكاثود إلى الأنود وتتأكسد", "تنتقل من الأنود إلى الكاثود وتختزل", "تنتقل من الأنود إلى الكاثود ولا تتأكسد ولا تختزل", "تنتقل من الكاثود إلى الأنود ولا تتأكسد ولا تختزل"], answer: 3, explain: "الأنيونات تتجه نحو نصف خلية الأنود لمعادلة الزيادة في كاتيونات Zn²⁺ ولا تتأكسد أو تُختزل." }
   ]
 };
-
-let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-let shuffledQuestions = [], startTime = 0, lastStudentResult = null;
-let currentStudent = { code: "-", name: "", stPhone: "", parentPhone: "" };
-
-function formatChem(str) {
-  if (!str) return "";
-  return String(str).replace(/([A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%]+(?:\s+[A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%]+)*)/g, m =>
-    /[A-Za-z\[\]=⇌→√∛×÷≈⇒]/.test(m) ? `<span class="chem" dir="ltr">${m}</span>` : m
-  );
-}
+let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG)), shuffledQuestions = [], startTime = 0, lastStudentResult = null, currentStudent = { code: "-", name: "", stPhone: "", parentPhone: "" };
+function formatChem(str) { return !str ? "" : String(str).replace(/([A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%]+(?:\s+[A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%]+)*)/g, m => /[A-Za-z\[\]=⇌→√∛×÷≈⇒]/.test(m) ? `<span class="chem" dir="ltr">${m}</span>` : m); }
 function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startQuiz() {
-  const name = document.getElementById("stName").value.trim();
-  const stPhone = document.getElementById("stPhone").value.trim();
-  const parentPhone = document.getElementById("parentPhone").value.trim();
-  const err = document.getElementById("loginError"); err.classList.add("hidden");
-  if (name.length < 3 || stPhone.replace(/\D/g,"").length < 8 || parentPhone.replace(/\D/g,"").length < 8) {
-    err.textContent = "من فضلك أدخل اسم الطالب وأرقام الواتساب بشكل صحيح."; err.classList.remove("hidden"); return;
-  }
+  const name = document.getElementById("stName").value.trim(), stPhone = document.getElementById("stPhone").value.trim(), parentPhone = document.getElementById("parentPhone").value.trim(), err = document.getElementById("loginError");
+  err.classList.add("hidden");
+  if (name.length < 3 || stPhone.replace(/\D/g,"").length < 8 || parentPhone.replace(/\D/g,"").length < 8) { err.textContent = "من فضلك أدخل اسم الطالب وأرقام الواتساب بشكل صحيح."; err.classList.remove("hidden"); return; }
   currentStudent = { code: "-", name, stPhone, parentPhone };
   shuffledQuestions = config.questions.map((q, idx) => ({ ...q, shuffledOpts: shuffle(q.options.map((t, oi) => ({ text: t, isCorrect: oi === q.answer }))), origIdx: idx }));
-  document.getElementById("questionsContainer").innerHTML = shuffledQuestions.map((q, i) => `
-    <div class="card" id="qcard-${i}">
-      <div class="q-title">${formatChem(q.text)}</div>
-      ${q.shuffledOpts.map((o, oi) => `<label class="option" onclick="selectOpt(this, ${i})"><input type="radio" name="q${i}" value="${oi}" /><span>${formatChem(o.text)}</span></label>`).join("")}
-    </div>`).join("");
-  document.getElementById("startScreen").classList.add("hidden");
-  document.getElementById("quizScreen").classList.remove("hidden");
+  document.getElementById("questionsContainer").innerHTML = shuffledQuestions.map((q, i) => `<div class="card" id="qcard-${i}"><div class="q-title">${formatChem(q.text)}</div>${q.shuffledOpts.map((o, oi) => `<label class="option" onclick="selectOpt(this, ${i})"><input type="radio" name="q${i}" value="${oi}" /><span>${formatChem(o.text)}</span></label>`).join("")}</div>`).join("");
+  document.getElementById("startScreen").classList.add("hidden"); document.getElementById("quizScreen").classList.remove("hidden");
   document.getElementById("qProgress").textContent = `الطالب: ${name} | الأسئلة: ${shuffledQuestions.length}`;
   startTime = Date.now();
 }
-function selectOpt(el, qIdx) {
-  el.parentElement.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
-  el.classList.add("selected");
-  document.getElementById("qcard-" + qIdx)?.classList.remove("q-unanswered");
-}
-function getGrade(p) { return p >= 90 ? "ممتاز" : p >= 80 ? "جيد جداً" : p >= 65 ? "جيد" : p >= 50 ? "مقبول" : "يحتاج مراجعة"; }
-function formatDuration(s) { return s < 60 ? `${s} ثانية` : `${Math.floor(s/60)} دقيقة${s%60 ? ` و ${s%60} ثانية` : ""}`; }
+function selectOpt(el, qIdx) { el.parentElement.querySelectorAll(".option").forEach(o => o.classList.remove("selected")); el.classList.add("selected"); document.getElementById("qcard-" + qIdx)?.classList.remove("q-unanswered"); }
+const getGrade = p => p >= 90 ? "ممتاز" : p >= 80 ? "جيد جداً" : p >= 65 ? "جيد" : p >= 50 ? "مقبول" : "يحتاج مراجعة";
+const formatDuration = s => s < 60 ? `${s} ثانية` : `${Math.floor(s/60)} دقيقة${s%60 ? ` و ${s%60} ثانية` : ""}`;
 function submitQuiz(forceSubmit = false) {
   if (!forceSubmit) {
     const unanswered = []; let firstMissing = null;
-    shuffledQuestions.forEach((q, i) => {
-      const card = document.getElementById("qcard-" + i); card?.classList.remove("q-unanswered");
-      if (!document.querySelector(`input[name="q${i}"]:checked`)) {
-        unanswered.push(i + 1);
-        if (card) { card.classList.add("q-unanswered"); if (!firstMissing) firstMissing = card; }
-      }
-    });
-    if (unanswered.length > 0) {
-      alert("⚠️ لا يمكن تسليم الواجب قبل الإجابة على جميع الأسئلة!\nالأسئلة المتبقية: " + unanswered.join("، "));
-      firstMissing?.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
+    shuffledQuestions.forEach((q, i) => { const card = document.getElementById("qcard-" + i); card?.classList.remove("q-unanswered"); if (!document.querySelector(`input[name="q${i}"]:checked`)) { unanswered.push(i + 1); if (card) { card.classList.add("q-unanswered"); if (!firstMissing) firstMissing = card; } } });
+    if (unanswered.length > 0) { alert("⚠️ لا يمكن تسليم الواجب قبل الإجابة على جميع الأسئلة!\nالأسئلة المتبقية: " + unanswered.join("، ")); firstMissing?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   }
   const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
   let score = 0;
   const reviewHTML = shuffledQuestions.map((q, i) => {
-    const checked = document.querySelector(`input[name="q${i}"]:checked`);
-    const sel = checked ? Number(checked.value) : -1;
-    const ok = sel >= 0 && q.shuffledOpts[sel].isCorrect;
+    const checked = document.querySelector(`input[name="q${i}"]:checked`), sel = checked ? Number(checked.value) : -1, ok = sel >= 0 && q.shuffledOpts[sel].isCorrect;
     if (ok) score++;
     return `<div class="review-item ${ok ? "ok" : "bad"}"><div style="font-weight:700;margin-bottom:4px;">${formatChem(q.text)}</div><div style="font-size:13px;">إجابتك: ${sel >= 0 ? formatChem(q.shuffledOpts[sel].text) : "لم تتم الإجابة"} ${ok ? "✅" : "❌"}</div>${!ok ? `<div style="font-size:13px;color:#15803d;font-weight:700;">الإجابة الصحيحة: ${formatChem(q.shuffledOpts.find(o => o.isCorrect).text)}</div>` : ""}<div class="explain-box"><b>الشرح:</b> ${formatChem(q.explain)}</div></div>`;
   }).join("");
   const total = shuffledQuestions.length, percent = Math.round((score / total) * 100), grade = getGrade(percent);
-  const rec = {
-    quizId: config.quizId, quizLabel: config.quizLabel, quizTitle: config.title, studentCode: "-", studentName: currentStudent.name,
-    studentPhone: currentStudent.stPhone, parentPhone: currentStudent.parentPhone,
-    score, total, percent, grade, duration: formatDuration(elapsedSec), timestamp: new Date().toLocaleString("ar-EG")
-  };
+  const rec = { quizId: config.quizId, quizLabel: config.quizLabel, quizTitle: config.title, studentCode: "-", studentName: currentStudent.name, studentPhone: currentStudent.stPhone, parentPhone: currentStudent.parentPhone, score, total, percent, grade, duration: formatDuration(elapsedSec), timestamp: new Date().toLocaleString("ar-EG") };
   lastStudentResult = rec;
   document.getElementById("quizScreen").classList.add("hidden");
-  const resultEl = document.getElementById("resultScreen");
-  resultEl.classList.remove("hidden");
+  const resultEl = document.getElementById("resultScreen"); resultEl.classList.remove("hidden");
   document.getElementById("resScore").textContent = `${score} من ${total}`;
-  document.getElementById("repStudent").textContent = rec.studentName;
-  document.getElementById("repQuiz").textContent = config.lesson2;
-  document.getElementById("repPercent").textContent = `${percent}%`;
-  document.getElementById("repGrade").textContent = grade;
-  document.getElementById("repDuration").textContent = rec.duration;
-  document.getElementById("repTime").textContent = rec.timestamp;
+  document.getElementById("repStudent").textContent = rec.studentName; document.getElementById("repQuiz").textContent = config.lesson2;
+  document.getElementById("repPercent").textContent = `${percent}%`; document.getElementById("repGrade").textContent = grade;
+  document.getElementById("repDuration").textContent = rec.duration; document.getElementById("repTime").textContent = rec.timestamp;
   document.getElementById("reviewList").innerHTML = reviewHTML;
-  requestAnimationFrame(() => {
-    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-  const syncMsg = document.getElementById("syncMsg"); syncMsg.classList.remove("hidden");
-  syncMsg.textContent = "⏳ جارٍ تسجيل النتيجة لدى المعلم...";
-  fetch(config.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec) })
-    .then(() => { syncMsg.textContent = "✅ تم تسجيل نتيجتك وإرسالها إلى المعلم بنجاح."; })
-    .catch(() => { syncMsg.textContent = "⚠️ تعذر الإرسال التلقائي — احتفظ بالتقرير PDF."; });
+  requestAnimationFrame(() => resultEl.scrollIntoView({ behavior: "smooth", block: "start" }));
+  const syncMsg = document.getElementById("syncMsg"); syncMsg.classList.remove("hidden"); syncMsg.textContent = "⏳ جارٍ تسجيل النتيجة لدى المعلم...";
+  fetch(config.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec) }).then(() => { syncMsg.textContent = "✅ تم تسجيل نتيجتك وإرسالها إلى المعلم بنجاح."; }).catch(() => { syncMsg.textContent = "⚠️ تعذر الإرسال التلقائي — احتفظ بالتقرير PDF."; });
 }
-function downloadReportPDF() {
-  if (!lastStudentResult) return;
-  const el = document.getElementById("pdfReportArea");
-  if (typeof html2pdf !== "undefined") html2pdf().set({ margin: 8, filename: `تقرير_واجب_دانيال_${lastStudentResult.studentName}.pdf`, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: "mm", format: "a4" } }).from(el).save();
-  else window.print();
-}
+function downloadReportPDF() { if (!lastStudentResult) return; const el = document.getElementById("pdfReportArea"); if (typeof html2pdf !== "undefined") html2pdf().set({ margin: 8, filename: `تقرير_واجب_دانيال_${lastStudentResult.studentName}.pdf`, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: "mm", format: "a4" } }).from(el).save(); else window.print(); }
 function downloadCertificatePNG() {
-  if (!lastStudentResult) return;
-  const r = lastStudentResult, c = document.getElementById("certCanvas"), ctx = c.getContext("2d");
-  ctx.fillStyle = "#f0fdfa"; ctx.fillRect(0, 0, c.width, c.height);
-  ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 14; ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
-  ctx.fillStyle = "#0f172a"; ctx.textAlign = "center"; ctx.font = "bold 36px Tahoma"; ctx.fillText("الزتونة في الكيمياء", 450, 100);
-  ctx.fillStyle = "#0f766e"; ctx.font = "bold 28px Tahoma"; ctx.fillText(config.title, 450, 160);
-  ctx.fillStyle = "#1e293b"; ctx.font = "bold 34px Tahoma"; ctx.fillText(`الطالب/ة: ${r.studentName}`, 450, 240);
-  ctx.fillStyle = "#0f766e"; ctx.font = "bold 56px Tahoma"; ctx.fillText(`${r.score} من ${r.total} (${r.percent}%)`, 450, 330);
-  ctx.fillStyle = "#334155"; ctx.font = "bold 26px Tahoma"; ctx.fillText(`التقدير: ${r.grade} | الزمن: ${r.duration}`, 450, 410);
-  ctx.fillStyle = "#475569"; ctx.font = "22px Tahoma"; ctx.fillText("مع أطيب التمنيات بالتفوق والنجاح — أ/ كريم نصر حنفي", 450, 500);
+  if (!lastStudentResult) return; const r = lastStudentResult, c = document.getElementById("certCanvas"), ctx = c.getContext("2d");
+  ctx.fillStyle = "#f0fdfa"; ctx.fillRect(0, 0, c.width, c.height); ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 14; ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
+  ctx.fillStyle = "#0f172a"; ctx.textAlign = "center"; ctx.font = "bold 36px Cairo, Tahoma"; ctx.fillText("الزتونة في الكيمياء", 450, 100);
+  ctx.fillStyle = "#0f766e"; ctx.font = "bold 28px Cairo, Tahoma"; ctx.fillText(config.title, 450, 160);
+  ctx.fillStyle = "#1e293b"; ctx.font = "bold 34px Cairo, Tahoma"; ctx.fillText(`الطالب/ة: ${r.studentName}`, 450, 240);
+  ctx.fillStyle = "#0f766e"; ctx.font = "bold 56px Cairo, Tahoma"; ctx.fillText(`${r.score} من ${r.total} (${r.percent}%)`, 450, 330);
+  ctx.fillStyle = "#334155"; ctx.font = "bold 26px Cairo, Tahoma"; ctx.fillText(`التقدير: ${r.grade} | الزمن: ${r.duration}`, 450, 410);
+  ctx.fillStyle = "#475569"; ctx.font = "22px Cairo, Tahoma"; ctx.fillText("مع أطيب التمنيات بالتفوق والنجاح — أ/ كريم نصر حنفي", 450, 500);
   const a = document.createElement("a"); a.download = `نتيجة_${r.studentName}.png`; a.href = c.toDataURL("image/png"); a.click();
 }
 </script>
