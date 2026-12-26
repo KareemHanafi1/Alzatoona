@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار كيمياء — حاصل الإذابة (10 أسئلة) | الزتونة في الكيمياء</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f766e; --primary-dark: #115e59; --primary-light: #ccfbf1;
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; line-height: 1.65; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .top-nav { margin-bottom: 10px; }
+    .back-link { color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #0f766e); color: #fff;
+      border-radius: 18px; padding: 20px; display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.12); margin-bottom: 18px;
+    }
+    .logo-box {
+      width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+      background: #10b981; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: bold; flex-shrink: 0; border: 3px solid rgba(255,255,255,0.35);
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      display: inline-block; background: rgba(16,185,129,0.2); color: #a7f3d0;
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .header h1 { font-size: 20px; font-weight: 800; }
+    .header p { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #1e293b; }
+    input[type="text"], input[type="tel"], input[type="number"], textarea, select {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 12px;
+      font-size: 15px; outline: none; background: #fff;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 12px; padding: 12px 18px; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: 0.2s; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-pdf { background: #dc2626; color: #fff; width: 100%; }
+    .btn-pdf:hover { background: #b91c1c; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 9px; }
+    .hidden { display: none !important; }
+    .timer-bar {
+      position: sticky; top: 10px; z-index: 20;
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700;
+    }
+    .timer-bar.urgent { background: var(--danger); }
+    .q-title { font-size: 15.5px; font-weight: 700; margin-bottom: 12px; }
+    .option {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 8px; cursor: pointer;
+    }
+    .option.selected { border-color: var(--primary); background: #ccfbf1; font-weight: 700; }
+    .option input { accent-color: var(--primary); transform: scale(1.15); }
+    .score-box {
+      text-align: center; padding: 20px 16px; background: linear-gradient(135deg, #f0fdfa, #ecfeff);
+      border: 2px solid #99f6e4; border-radius: 16px; margin-bottom: 14px;
+    }
+    .score-num { font-size: 38px; font-weight: 900; color: var(--primary); }
+    .review-item { padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; page-break-inside: avoid; }
+    .review-item.ok { background: #f0fdf4; border-color: #bbf7d0; }
+    .review-item.bad { background: #fef2f2; border-color: #fecaca; }
+    .explain-box {
+      margin-top: 8px; padding: 8px 12px; border-radius: 8px;
+      background: #eff6ff; border-right: 4px solid #2563eb; color: #1e3a8a; font-size: 13px;
+    }
+    .chem, .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      white-space: nowrap;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    .admin-toggle { text-align: center; margin-top: 20px; padding-bottom: 16px; }
+    .admin-link { background: none; border: none; color: #94a3b8; font-size: 13px; cursor: pointer; text-decoration: underline; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: #f1f5f9; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 6px; text-align: right; }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .notice { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; font-weight: 600; }
+    .err-box { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; font-weight: 700; }
+    .sync-status { font-size: 13px; font-weight: 700; text-align: center; padding: 8px; border-radius: 8px; margin-bottom: 12px; background: #ecfdf5; color: #065f46; }
+    @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav no-print"><a class="back-link" href="index.html">← العودة إلى بوابة الواجبات والاختبارات</a></div>
+  <div class="header">
+    <div class="logo-box" id="logoBox"><img src="logo.jpg" alt="الزتونة في الكيمياء"></div>
+    <div>
+      <span class="badge">الزتونة في الكيمياء</span>
+      <h1 id="hdrTitle">اختبار كيمياء — حاصل الإذابة</h1>
+      <p id="hdrSub">الباب الثالث: الاتزان الكيميائي — اختبار شامل (10 أسئلة — 20 دقيقة)</p>
+    </div>
+  </div>
+
+  <!-- شاشة تسجيل بيانات الطالب -->
+  <div id="startScreen" class="card">
+    <h2 style="font-size:18px;margin-bottom:6px;">تسجيل بيانات الطالب</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">أدخل بياناتك كاملة لبدء الاختبار (المدة: 20 دقيقة — 10 أسئلة عشوائية).</p>
+    <div id="loginError" class="err-box hidden"></div>
+    <div class="field">
+      <label for="stName">اسم الطالب ثلاثياً</label>
+      <input type="text" id="stName" placeholder="اكتب اسمك بالكامل">
+    </div>
+    <div class="field">
+      <label for="stPhone">رقم واتساب الطالب</label>
+      <input type="tel" id="stPhone" placeholder="مثال: 05xxxxxxxx أو 01xxxxxxxxx">
+    </div>
+    <div class="field">
+      <label for="parentPhone">رقم واتساب ولي الأمر</label>
+      <input type="tel" id="parentPhone" placeholder="مثال: 05xxxxxxxx أو 01xxxxxxxxx">
+    </div>
+    <button class="btn btn-primary" id="startBtn" onclick="startQuizWithoutCode()">🚀 ابدأ الاختبار (10 أسئلة — 20 دقيقة)</button>
+  </div>
+
+  <div id="quizScreen" class="hidden">
+    <div id="timerBar" class="timer-bar"><span id="qProgress"></span><span id="timerText">⏱️ 20:00</span></div>
+    <div id="alarmBanner" class="notice hidden" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;">⏰ تنبيه: تبقى دقيقتان فقط على انتهاء الاختبار!</div>
+    <div id="questionsContainer"></div>
+    <button class="btn btn-primary" style="margin-bottom:20px;" onclick="submitQuiz()">✅ تسليم الاختبار وعرض النتيجة</button>
+  </div>
+
+  <div id="resultScreen" class="hidden card">
+    <div id="syncMsg" class="sync-status hidden no-print"></div>
+    <div class="actions-row no-print" style="margin-bottom:16px;">
+      <button class="btn btn-pdf" onclick="downloadReportPDF()">📄 تحميل إجاباتي وتقريري كـ PDF</button>
+      <button class="btn btn-primary" onclick="downloadCertificatePNG()">📥 حفظ شهادة النتيجة كصورة (PNG)</button>
+      <button class="btn btn-secondary" style="width:100%;" onclick="window.print()">🖨️ طباعة / حفظ كـ PDF بجودة عالية</button>
+    </div>
+
+    <div id="pdfReportArea">
+      <div class="score-box">
+        <div style="font-size:14px;color:var(--muted);font-weight:700;">تقرير أداء الطالب — الزتونة في الكيمياء</div>
+        <div id="resStudentInfo" style="font-size:16px;font-weight:800;margin-top:4px;color:#0f172a;"></div>
+        <div class="score-num" id="resScore">0 / 10</div>
+        <div id="resMeta" style="font-size:14px;font-weight:700;margin-top:4px;"></div>
+      </div>
+      <h3 style="font-size:16px;margin-bottom:10px;">مراجعة الإجابات النموذجية وشرحها</h3>
+      <div id="reviewList"></div>
+      <div style="text-align:center;font-size:13px;color:#475569;margin-top:12px;font-weight:700;">
+        مع أطيب التمنيات بالتفوق والنجاح — مستر : كريم حنفي
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-toggle no-print"><button class="admin-link" onclick="openAdminModal()">⚙️ إدارة الاختبار</button></div>
+
+  <div id="adminPanel" class="card no-print hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h2 style="font-size:18px;">لوحة تحكم المعلم</h2>
+      <button class="btn btn-secondary btn-sm" onclick="closeAdmin()">إغلاق ✖</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn" onclick="switchTab('results', this)">📊 النتائج وواتساب</button>
+      <button class="tab-btn active" onclick="switchTab('settings', this)">⚙️ الإعدادات و Google Sheets</button>
+    </div>
+
+    <div id="tab-results" class="hidden">
+      <div class="actions-row" style="margin-bottom:12px;">
+        <button class="btn btn-danger btn-sm" onclick="clearResults()">🗑️ مسح السجل المحلي</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>الطالب</th><th>الدرجة</th><th>الزمن</th><th>واتساب</th></tr></thead>
+          <tbody id="resultsBody"><tr><td colspan="4" style="text-align:center;color:var(--muted);">لا توجد نتائج مسجلة محلياً.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-settings" class="">
+      <div class="field"><label>🔗 رابط Google Apps Script الجديد (للشيت المنفصل)</label><input type="text" id="cfgSheetUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+      <div class="field"><label>مُعرّف الاختبار (لمنع التكرار لهذا الاختبار تحديداً)</label><input type="text" id="cfgQuizId"></div>
+      <div class="field"><label>العنوان الرئيسي</label><input type="text" id="cfgTitle"></div>
+      <div class="field"><label>عنوان الدرس — السطر الأول</label><input type="text" id="cfgLesson1"></div>
+      <div class="field"><label>عنوان الدرس — السطر الثاني</label><input type="text" id="cfgLesson2"></div>
+      <div class="field"><label>الوقت بالدقائق (0 لإلغاء المؤقت)</label><input type="number" id="cfgMinutes" min="0"></div>
+      <button class="btn btn-primary" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+      <button class="btn btn-success" style="width:100%;margin-top:10px;" onclick="exportStandaloneHTML()">📤 تصدير ملف ksp_quiz10.html المربوط بالشيت</button>
+    </div>
+  </div>
+</div>
+<canvas id="certCanvas" width="900" height="600" class="hidden"></canvas>
+
+<script>
+const ADMIN_PASS = "12345678kk";
+const DEFAULT_CONFIG = {
+  "quizId": "ksp-quiz-10",
+  "title": "اختبار كيمياء — حاصل الإذابة",
+  "lesson1": "الباب الثالث: الاتزان الكيميائي",
+  "lesson2": "اختبار شامل (10 أسئلة — 20 دقيقة)",
+  "minutes": 20,
+  "sheetUrl": "https://script.google.com/macros/s/AKfycbwUvUgeTvJ21VyECn90TteDrKd9lm0hML2qmj9O8K82fnTtNoCaxtZxjDemDI6EX42R/exec",
+  "logo": "logo.jpg",
+  "questions": [
+    {
+      "text": "1. ما معادلة حاصل الإذابة لكربونات الألومنيوم Al₂(CO₃)₃؟",
+      "options": [
+        "Ksp = [Al³⁺]² [CO₃²⁻]³",
+        "Ksp = 2[Al³⁺]³ · 3[CO₃²⁻]²",
+        "Ksp = [2Al][3CO₃]",
+        "Ksp = [3Al³⁺][2CO₃²⁻]"
+      ],
+      "answer": 0,
+      "explain": "يتفكك الملح إلى 2Al³⁺ + 3CO₃²⁻، فيُرفع تركيز كل أيون لأس يساوي عدد مولاته في المعادلة الموزونة."
+    },
+    {
+      "text": "2. ماذا يحدث عند وصول مركب شحيح الذوبان في الماء إلى حالة الاتزان مع ثبوت درجة الحرارة؟",
+      "options": [
+        "يزداد معدل الترسيب عن معدل الذوبان",
+        "يزداد معدل الذوبان عن معدل الترسيب",
+        "تتوقف عمليتا الذوبان والترسيب",
+        "تستمر عمليتا الذوبان والترسيب بنفس المعدل"
+      ],
+      "answer": 3,
+      "explain": "الاتزان الأيوني اتزان ديناميكي تستمر فيه عمليتا الذوبان والترسيب بنفس السرعة."
+    },
+    {
+      "text": "3. ما الترتيب الصحيح للأملاح التالية من الأقل إلى الأعلى ذوبانية في الماء عند 25°C؟ (CuS: 8.5×10⁻⁴⁵، AgBr: 5×10⁻¹³، AgCl: 1.6×10⁻¹⁰، BaSO₄: 2.3×10⁻⁸)",
+      "options": [
+        "BaSO₄ > AgCl > AgBr > CuS",
+        "AgCl > BaSO₄ > AgBr > CuS",
+        "AgBr > CuS > AgCl > BaSO₄",
+        "CuS > AgBr > AgCl > BaSO₄"
+      ],
+      "answer": 0,
+      "explain": "جميع الأملاح من النوع ثنائي الأيونات (AB)، فتزداد الذوبانية بزيادة قيمة Ksp؛ لذلك CuS هو الأقل وBaSO₄ هو الأعلى."
+    },
+    {
+      "text": "4. ملح شحيح الذوبان يتكون من اتحاد كاتيون X⁴⁺ وأنيون أحادي Y⁻ (صيغته XY₄)، فإن درجة ذوبانه تُحسب من العلاقة:",
+      "options": [
+        "⁵√(Ksp / 256)",
+        "⁵√(Ksp / 108)",
+        "⁴√(Ksp / 27)",
+        "³√(Ksp / 4)"
+      ],
+      "answer": 0,
+      "explain": "Ksp = (x)(4x)⁴ = 256x⁵، وبأخذ الجذر الخامس تكون x = ⁵√(Ksp / 256)."
+    },
+    {
+      "text": "5. عند إضافة HCl إلى النظام المتزن: AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq)، فإن التغير الحادث هو:",
+      "options": [
+        "يزداد تركيز Ag⁺ وتقل كمية AgCl(s)",
+        "تزداد قيمة Kc",
+        "تقل قيمة Kc",
+        "يقل تركيز Ag⁺ وتزداد كمية AgCl(s)"
+      ],
+      "answer": 3,
+      "explain": "إضافة HCl تزيد تركيز أيون Cl⁻ المشترك، فينشط التفاعل عكسياً فيقل [Ag⁺] ويزداد الراسب AgCl."
+    },
+    {
+      "text": "6. في المحلول المشبع: AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq)، كل مما يأتي يقلل من ذوبانية AgCl عند إضافته إليه ما عدا:",
+      "options": [
+        "NH₄OH(aq)",
+        "NaCl(aq)",
+        "AgNO₃(aq)",
+        "HCl(aq)"
+      ],
+      "answer": 0,
+      "explain": "محلول النشادر (NH₄OH) يذيب راسب كلوريد الفضة AgCl مكوناً متراكب ذائب، بينما الباقي يوفر أيوناً مشتركاً."
+    },
+    {
+      "text": "7. إذا كانت درجة الذوبانية لكرومات الفضة Ag₂CrO₄ تساوي 6.62×10⁻⁵ M، فإن حاصل الإذابة له يساوي:",
+      "options": [
+        "0.58 × 10⁻¹²",
+        "1.16 × 10⁻¹²",
+        "2.32 × 10⁻¹²",
+        "3.48 × 10⁻¹²"
+      ],
+      "answer": 1,
+      "explain": "Ksp = 4x³ = 4 × (6.62×10⁻⁵)³ ≈ 1.16×10⁻¹²."
+    },
+    {
+      "text": "8. محلول مشبع من المادة X(OH)₂ قيمة pOH له تساوي 4، فإن قيمة Ksp تساوي:",
+      "options": [
+        "5 × 10⁻⁵",
+        "5 × 10⁻¹³",
+        "1 × 10⁻⁴",
+        "4 × 10⁻¹²"
+      ],
+      "answer": 1,
+      "explain": "[OH⁻] = 10⁻⁴ M = 2x ⇒ x = 5×10⁻⁵ M، وKsp = x·[OH⁻]² = 5×10⁻⁵ × 10⁻⁸ = 5×10⁻¹³."
+    },
+    {
+      "text": "9. ما درجة ذوبان ملح ZY₂ بوحدة (g/L) إذا كان Ksp = 3.9×10⁻¹¹ وكتلته المولية 78 g/mol؟",
+      "options": [
+        "1.67 × 10⁻² g/L",
+        "2.14 × 10⁻⁴ g/L",
+        "4.28 × 10⁻⁴ g/L",
+        "8.35 × 10⁻³ g/L"
+      ],
+      "answer": 0,
+      "explain": "x = ∛(3.9×10⁻¹¹ / 4) = 2.14×10⁻⁴ M، ثم بالضرب في 78 g/mol ≈ 1.67×10⁻² g/L."
+    },
+    {
+      "text": "10. 500 mL من محلول مشبع من MgCO₃ (84 g/mol، Ksp = 4×10⁻⁵) بُخِّرت حتى 120 mL. ما كتلة الملح المترسبة؟",
+      "options": [
+        "0.0013 g",
+        "0.064 g",
+        "0.2 g",
+        "0.27 g"
+      ],
+      "answer": 2,
+      "explain": "x = √(4×10⁻⁵) = 6.32×10⁻³ M، والكتلة المترسبة في الحجم المتبخر (0.38 L) = 6.32×10⁻³ × 0.38 × 84 ≈ 0.2 g."
+    }
+  ]
+};
+
+let config = JSON.parse(localStorage.getItem("zatoon_ksp10_cfg") || "null") || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+if (!config.quizId) config.quizId = "ksp-quiz-10";
+let results = JSON.parse(localStorage.getItem("zatoon_ksp10_res") || "[]");
+let shuffledQuestions = [], startTime = 0, timerInterval = null, alarmPlayed = false, lastStudentResult = null;
+let currentStudent = { code: "", name: "", stPhone: "", parentPhone: "" };
+
+function formatChem(str) {
+  if (!str) return "";
+  return String(str).replace(
+    /([A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%()]+(?:\s+[A-Za-z0-9\[\]\+\-×÷=≈⇒⇌<>·√∛°\/:.,_⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀₁₂₃₄₅₆₇₈₉%()]+)*)/g,
+    function(m) {
+      if (/[A-Za-z\[\]=⇌√∛×÷≈⇒]/.test(m)) {
+        let prefix = "", suffix = "", core = m;
+        while (core.startsWith("(") && !core.includes(")")) { prefix += "("; core = core.slice(1); }
+        while (core.endsWith(")") && !core.includes("(")) { suffix = ")" + suffix; core = core.slice(0, -1); }
+        return prefix + '<span class="chem" dir="ltr">' + core + '</span>' + suffix;
+      }
+      return m;
+    }
+  );
+}
+
+function applyConfigUI() {
+  document.getElementById("hdrTitle").textContent = config.title;
+  document.getElementById("hdrSub").textContent = config.lesson1 + " — " + config.lesson2;
+  document.getElementById("adminPanel").classList.add("hidden");
+}
+
+function showLoginError(msg) {
+  const box = document.getElementById("loginError");
+  box.textContent = msg;
+  box.classList.remove("hidden");
+}
+
+function startQuizWithoutCode() {
+  const name = document.getElementById("stName").value.trim();
+  const stPhone = document.getElementById("stPhone").value.trim();
+  const parentPhone = document.getElementById("parentPhone").value.trim();
+  document.getElementById("loginError").classList.add("hidden");
+
+  if (!name || name.length < 3) {
+    showLoginError("من فضلك اكتب اسم الطالب بشكل صحيح.");
+    return;
+  }
+  if (!stPhone || stPhone.replace(/\D/g, "").length < 8) {
+    showLoginError("من فضلك أدخل رقم واتساب الطالب بشكل صحيح.");
+    return;
+  }
+  if (!parentPhone || parentPhone.replace(/\D/g, "").length < 8) {
+    showLoginError("من فضلك أدخل رقم واتساب ولي الأمر بشكل صحيح.");
+    return;
+  }
+
+  currentStudent = {
+    code: "-",
+    name: name,
+    stPhone: stPhone,
+    parentPhone: parentPhone
+  };
+  startQuizUI();
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function startQuizUI() {
+  // عشوائية ترتيب الأسئلة + عشوائية ترتيب الاختيارات
+  const randomized = shuffle(config.questions);
+  shuffledQuestions = randomized.map((q, idx) => ({
+    ...q,
+    text: q.text.replace(/^\d+\.\s*/, (idx + 1) + ". "),
+    shuffledOpts: shuffle(q.options.map((t, oi) => ({ text: t, isCorrect: oi === q.answer }))),
+    origIdx: idx
+  }));
+
+  document.getElementById("questionsContainer").innerHTML = shuffledQuestions.map((q, i) => `
+    <div class="card">
+      <div class="q-title">${formatChem(q.text)}</div>
+      ${q.shuffledOpts.map((o, oi) => `<label class="option" onclick="selectOpt(this)"><input type="radio" name="q${i}" value="${oi}" /><span>${formatChem(o.text)}</span></label>`).join("")}
+    </div>
+  `).join("");
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  document.getElementById("qProgress").textContent = `الطالب: ${currentStudent.name} | الأسئلة: ${shuffledQuestions.length}`;
+  startTime = Date.now(); alarmPlayed = false;
+
+  const mins = Number(config.minutes) > 0 ? Number(config.minutes) : 20;
+  let remaining = mins * 60;
+  const tb = document.getElementById("timerBar");
+  tb.classList.remove("hidden");
+  updateTimerText(remaining);
+  timerInterval = setInterval(() => {
+    remaining--; updateTimerText(remaining);
+    if (remaining <= 120 && remaining > 0 && !alarmPlayed) {
+      alarmPlayed = true;
+      tb.classList.add("urgent");
+      document.getElementById("alarmBanner").classList.remove("hidden");
+    }
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerText(sec) {
+  document.getElementById("timerText").textContent = `⏱️ ${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
+}
+function selectOpt(el) { el.parentElement.querySelectorAll(".option").forEach(o => o.classList.remove("selected")); el.classList.add("selected"); }
+function getGrade(p) { return p >= 90 ? "ممتاز" : p >= 80 ? "جيد جداً" : p >= 65 ? "جيد" : p >= 50 ? "مقبول" : "يحتاج مراجعة"; }
+function formatDuration(s) { return s < 60 ? `${s} ثانية` : `${Math.floor(s/60)} دقيقة${s%60 ? ` و ${s%60} ثانية` : ""}`; }
+function formatWaNumber(num) {
+  let d = String(num).replace(/\D/g, "");
+  if (d.startsWith("01") && d.length === 11) d = "2" + d;
+  else if (d.startsWith("05") && d.length === 10) d = "966" + d.slice(1);
+  return d;
+}
+
+function buildParentMessage(r) {
+  const star = "\u2B50";
+  const line = "━━━━━━━━━━━━━━";
+  return [
+    "السلام عليكم ورحمة الله وبركاته",
+    `ولي أمر الطالب/ة: *${r.name}*`,
+    `تحية طيبة من منصة *الزتونة في الكيمياء*`,
+    line,
+    `*${config.title}*`,
+    `${config.lesson1} | ${config.lesson2}`,
+    line,
+    `• *الدرجة:* ${r.score} من ${r.total}`,
+    `• *النسبة:* ${r.pct}%`,
+    `• *التقدير:* ${r.grade}`,
+    `• *الزمن:* ${r.duration}`,
+    line,
+    `مع أطيب التمنيات بالتفوق والنجاح ${star}`,
+    `*مستر : كريم حنفي*`
+  ].join("\n");
+}
+
+function submitQuiz() {
+  if (timerInterval) clearInterval(timerInterval);
+  const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+  let score = 0;
+  const reviewHTML = shuffledQuestions.map((q, i) => {
+    const checked = document.querySelector(`input[name="q${i}"]:checked`);
+    const sel = checked ? Number(checked.value) : -1;
+    const ok = sel >= 0 && q.shuffledOpts[sel].isCorrect;
+    if (ok) score++;
+    return `
+      <div class="review-item ${ok ? "ok" : "bad"}">
+        <div style="font-weight:700;margin-bottom:4px;">${formatChem(q.text)}</div>
+        <div style="font-size:13px;">إجابتك: ${sel >= 0 ? formatChem(q.shuffledOpts[sel].text) : "لم تتم الإجابة"} ${ok ? "✅" : "❌"}</div>
+        ${!ok ? `<div style="font-size:13px;color:#15803d;font-weight:700;">الإجابة الصحيحة: ${formatChem(q.shuffledOpts.find(o => o.isCorrect).text)}</div>` : ""}
+        ${q.explain ? `<div class="explain-box"><b>الشرح:</b> ${formatChem(q.explain)}</div>` : ""}
+      </div>`;
+  }).join("");
+
+  const total = shuffledQuestions.length, pct = Math.round((score / total) * 100), grade = getGrade(pct);
+  const rec = {
+    action: "submit",
+    quizId: config.quizId,
+    quizTitle: config.title,
+    code: currentStudent.code,
+    name: currentStudent.name,
+    stPhone: currentStudent.stPhone,
+    parentPhone: currentStudent.parentPhone,
+    score, total, pct, grade, duration: formatDuration(elapsedSec), date: new Date().toLocaleString("ar-EG")
+  };
+  rec.waUrl = `https://wa.me/${formatWaNumber(rec.parentPhone)}?text=${encodeURIComponent(buildParentMessage(rec))}`;
+  lastStudentResult = rec; results.unshift(rec);
+  localStorage.setItem("zatoon_ksp10_res", JSON.stringify(results));
+
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  document.getElementById("resStudentInfo").textContent = `الطالب/ة: ${rec.name} — ${config.lesson2}`;
+  document.getElementById("resScore").textContent = `${score} من ${total}`;
+  document.getElementById("resMeta").textContent = `النسبة: ${pct}% — التقدير: ${grade} — الزمن: ${rec.duration}`;
+  document.getElementById("reviewList").innerHTML = reviewHTML;
+
+  setTimeout(() => { downloadReportPDF(); }, 800);
+
+  if (config.sheetUrl && config.sheetUrl.startsWith("https://")) {
+    const syncMsg = document.getElementById("syncMsg"); syncMsg.classList.remove("hidden");
+    syncMsg.textContent = "⏳ جارٍ تسجيل النتيجة لدى المعلم...";
+    fetch(config.sheetUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(rec)
+    })
+      .then(() => { syncMsg.textContent = "✅ تم تسجيل نتيجتك وإرسالها إلى المعلم بنجاح."; })
+      .catch(() => { syncMsg.textContent = "⚠️ تعذر الإرسال التلقائي — احتفظ بالتقرير PDF."; });
+  }
+}
+
+function downloadReportPDF() {
+  if (!lastStudentResult) return;
+  const el = document.getElementById("pdfReportArea");
+  const opt = {
+    margin: 8,
+    filename: `تقرير_اختبار_${lastStudentResult.name}.pdf`,
+    image: { type: "jpeg", quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+    jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+  };
+  if (typeof html2pdf !== "undefined") html2pdf().set(opt).from(el).save();
+  else window.print();
+}
+
+function downloadCertificatePNG() {
+  if (!lastStudentResult) return;
+  const r = lastStudentResult, c = document.getElementById("certCanvas"), ctx = c.getContext("2d");
+  ctx.fillStyle = "#f0fdfa"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = "#0f766e"; ctx.lineWidth = 14; ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
+  ctx.fillStyle = "#0f172a"; ctx.textAlign = "center";
+  ctx.font = "bold 36px Tahoma, Arial"; ctx.fillText("الزتونة في الكيمياء", c.width / 2, 100);
+  ctx.fillStyle = "#0f766e"; ctx.font = "bold 28px Tahoma, Arial"; ctx.fillText(`${config.title}`, c.width / 2, 160);
+  ctx.fillStyle = "#1e293b"; ctx.font = "bold 34px Tahoma, Arial"; ctx.fillText(`الطالب/ة: ${r.name}`, c.width / 2, 240);
+  ctx.fillStyle = "#0f766e"; ctx.font = "bold 56px Tahoma, Arial"; ctx.fillText(`${r.score} من ${r.total}  (${r.pct}%)`, c.width / 2, 330);
+  ctx.fillStyle = "#334155"; ctx.font = "bold 26px Tahoma, Arial"; ctx.fillText(`التقدير: ${r.grade}   |   الزمن: ${r.duration}`, c.width / 2, 410);
+  ctx.fillStyle = "#475569"; ctx.font = "22px Tahoma, Arial"; ctx.fillText("مع أطيب التمنيات بالتفوق والنجاح — مستر : كريم حنفي", c.width / 2, 500);
+  const link = document.createElement("a"); link.download = `نتيجة_اختبار_${r.name}.png`; link.href = c.toDataURL("image/png"); link.click();
+}
+
+function openAdminModal() {
+  const pass = prompt("أدخل كلمة مرور المعلم:");
+  if (pass !== ADMIN_PASS) { if (pass !== null) alert("كلمة المرور غير صحيحة."); return; }
+  document.getElementById("adminPanel").classList.remove("hidden");
+  document.getElementById("cfgSheetUrl").value = config.sheetUrl || "";
+  document.getElementById("cfgQuizId").value = config.quizId || "ksp-quiz-10";
+  document.getElementById("cfgTitle").value = config.title;
+  document.getElementById("cfgLesson1").value = config.lesson1;
+  document.getElementById("cfgLesson2").value = config.lesson2;
+  document.getElementById("cfgMinutes").value = config.minutes;
+  renderAdminResults();
+}
+function closeAdmin() { document.getElementById("adminPanel").classList.add("hidden"); }
+function switchTab(id, btn) {
+  ["results", "settings"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
+  document.getElementById("tab-" + id).classList.remove("hidden");
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
+}
+function renderAdminResults() {
+  const body = document.getElementById("resultsBody");
+  if (!results.length) { body.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);">لا توجد نتائج مسجلة محلياً.</td></tr>`; return; }
+  body.innerHTML = results.map(r => `<tr><td><b>${r.name}</b><br><span style="font-size:11px;color:#64748b;">${r.parentPhone}</span></td><td>${r.score}/${r.total} (${r.pct}%)</td><td>${r.duration}</td><td><a class="btn btn-success btn-sm" target="_blank" href="${r.waUrl}">واتساب</a></td></tr>`).join("");
+}
+function clearResults() { if (!confirm("مسح جميع النتائج المحلية؟")) return; results = []; localStorage.setItem("zatoon_ksp10_res", "[]"); renderAdminResults(); }
+function saveSettings() {
+  config.sheetUrl = document.getElementById("cfgSheetUrl").value.trim();
+  config.quizId = document.getElementById("cfgQuizId").value.trim() || "ksp-quiz-10";
+  config.title = document.getElementById("cfgTitle").value.trim() || "اختبار كيمياء";
+  config.lesson1 = document.getElementById("cfgLesson1").value.trim();
+  config.lesson2 = document.getElementById("cfgLesson2").value.trim();
+  config.minutes = Number(document.getElementById("cfgMinutes").value) || 20;
+  localStorage.setItem("zatoon_ksp10_cfg", JSON.stringify(config));
+  alert("تم حفظ الإعدادات!");
+}
+function exportStandaloneHTML() {
+  document.getElementById("adminPanel").classList.add("hidden");
+  const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
+    /const DEFAULT_CONFIG = [\s\S]*?\n\};/,
+    "const DEFAULT_CONFIG = " + JSON.stringify(config, null, 2) + ";"
+  );
+  const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ksp_quiz10.html"; a.click();
+}
+applyConfigUI();
+</script>
+
+</body></html>
